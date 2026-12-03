@@ -3,7 +3,7 @@
 import { t } from "./i18n.js";
 import { startState } from "./trace.js";
 
-export function createRunner({ workspace, board, trace, evaluateNow, mission, mapIndex, showMap, columns, finish, status, delay }) {
+export function createRunner({ workspace, board, trace, evaluateNow, mission, mapIndex, picked = () => false, showMap, columns, finish, status, delay }) {
   let session = null;
   let token = 0;
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -21,7 +21,8 @@ export function createRunner({ workspace, board, trace, evaluateNow, mission, ma
       finish(evaluation, null);
       return false;
     }
-    const index = evaluation.failedIndex ?? mapIndex();
+    // Jump to the first failing map unless the student picked a map tab themselves (to debug that one).
+    const index = picked() ? mapIndex() : evaluation.failedIndex ?? mapIndex();
     showMap(index); // redraws the board and cancels any older session
     session = { evaluation, index, frames: evaluation.maps[index].frames, cursor: 0 };
     trace.load(session.frames, startState(mission(), index), columns(mission(), index));

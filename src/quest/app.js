@@ -19,7 +19,8 @@ import { addFriendLevel } from "./missions/maker.js";
 const $ = (selector) => document.querySelector(selector);
 const progress = loadProgress();
 const board = createBoard($("#board"));
-const view = { unit: 0, mission: 0, map: 0, results: null };
+// picked: the student chose a map tab, so Run/Step plays that map even when another one failed.
+const view = { unit: 0, mission: 0, map: 0, results: null, picked: false };
 let workspace = null;
 let loading = false;
 let quickAdd = null;
@@ -66,7 +67,8 @@ const renderNav = () => {
   renderMissionDots($("#missionDots"), { unit: currentUnit(), current: view.mission, stars: progress.stars,
     onSelect: (index) => selectMission(view.unit, index) });
 };
-const renderMaps = () => renderMapTabs($("#mapTabs"), { count: currentMission().maps.length, current: view.map, results: view.results, onSelect: showMap });
+const renderMaps = () => renderMapTabs($("#mapTabs"), { count: currentMission().maps.length, current: view.map, results: view.results,
+  onSelect: (index) => { view.picked = true; showMap(index); } });
 
 // 🔮 A predict mission judges the chosen answer instead of checking a goal.
 function evaluateNow() {
@@ -111,6 +113,7 @@ function selectMission(unitIndex, missionIndex) {
   view.unit = unitIndex;
   view.mission = missionIndex;
   view.results = null;
+  view.picked = false;
   const mission = currentMission();
   progress.last = { unit: currentUnit().id, mission: missionIndex };
   saveProgress(progress);
@@ -249,6 +252,7 @@ function boot() {
   workspace.addChangeListener((event) => {
     if (event.isUiEvent) return;
     runner?.cancel(); // the code changed, so an old run or step no longer matches it
+    view.picked = false;
     if (loading) return;
     progress.code[currentMission().id] = Blockly.serialization.workspaces.save(workspace);
     saveProgress(progress);
@@ -270,6 +274,7 @@ function boot() {
     evaluateNow,
     mission: currentMission,
     mapIndex: () => view.map,
+    picked: () => view.picked,
     showMap,
     columns: (mission, index) => {
       const options = boardOptions(mission, index);
