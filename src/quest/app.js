@@ -243,7 +243,7 @@ function boot() {
   }
   defineQuestBlocks();
   workspace = Blockly.inject("blocklyDiv", {
-    media: "https://unpkg.com/blockly/media/",
+    media: "https://unpkg.com/blockly@13.5.1/media/",
     trashcan: true,
     maxInstances: { q_start: 1 },
     zoom: { controls: true, wheel: false, startScale: innerWidth < 600 ? 0.9 : 1.1, maxScale: 1.8, minScale: 0.5 },

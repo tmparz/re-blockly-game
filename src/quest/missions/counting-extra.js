@@ -33,6 +33,8 @@ export const countingExtra = [
     maps: [[">..G"]],
     blocks: ["move", "set", "change", "say"],
     expect: "steps",
+    // One map only (no loops yet), so ask for the three +1 blocks: "set counter to 3" alone must not win.
+    require: { change: 3 },
     starter: { main: [{ set: 0 }, "move", "move", "move", "say"] },
     solution: { main: [{ set: 0 }, "move", { change: 1 }, "move", { change: 1 }, "move", { change: 1 }, "say"] },
   },
@@ -47,6 +49,7 @@ export const countingExtra = [
     maps: [[">***G"]],
     blocks: ["move", "pick", "set", "change", "say"],
     expect: "gems",
+    require: { change: 3 },
     starter: {
       main: [{ set: 0 }, "move", "pick", { set: 1 }, "move", "pick", { set: 1 }, "move", "pick", { set: 1 }, "move", "say"],
     },

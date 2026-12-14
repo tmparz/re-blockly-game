@@ -244,7 +244,7 @@ function boot() {
   }
   defineStoryBlocks();
   workspace = Blockly.inject("blocklyDiv", {
-    media: "https://unpkg.com/blockly/media/",
+    media: "https://unpkg.com/blockly@13.5.1/media/",
     trashcan: true,
     zoom: { controls: true, wheel: false, startScale: innerWidth < 600 ? 0.85 : 1, maxScale: 1.8, minScale: 0.5 },
     move: { scrollbars: true, drag: true, wheel: true },
