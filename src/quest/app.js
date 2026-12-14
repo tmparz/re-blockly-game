@@ -37,6 +37,7 @@ const boardOptions = (mission, index) => ({
   label: varLabel,
   start: Array.isArray(mission.varStart) ? mission.varStart[index] : mission.varStart ?? {},
   marks: mission.ask?.marks,
+  look: mission.look ?? null,
 });
 
 function setResult(text, tone = "") {

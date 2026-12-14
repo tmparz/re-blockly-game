@@ -169,6 +169,14 @@ button, input { font: inherit; }
 .bubble { position: absolute; bottom: 92%; left: 50%; translate: -50% 0; padding: 3px 10px; border-radius: 12px; background: var(--card); box-shadow: 0 6px 16px rgba(0, 0, 0, .18); font-size: 20px; font-weight: 800; white-space: nowrap; }
 .counter-badge { max-width: calc(100% + 8px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; position: absolute; right: -8px; bottom: -14px; z-index: 3; padding: 3px 12px; border-radius: 999px; background: #fce7f6; color: #9e1b77; box-shadow: 0 3px 8px rgba(0, 0, 0, .12); font-size: 18px; font-weight: 800; }
 
+/* Part 4: number-line marks and the live bar graph above the map. */
+.board-wrap { position: relative; }
+.cell.tick::before { content: ""; position: absolute; top: -4px; bottom: -4px; left: calc(50% - 3px); width: 6px; border-radius: 3px; background: #304070; opacity: .55; }
+.data-chart { position: absolute; top: 8px; left: 12px; z-index: 2; display: flex; align-items: flex-end; gap: 10px; height: min(150px, 40cqh); padding: 8px 12px 6px; border-radius: 14px; background: rgba(255, 255, 255, .92); box-shadow: 0 3px 10px rgba(0, 0, 0, .1); }
+.bar-col { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; height: 100%; min-width: 52px; font-weight: 800; }
+.bar-col .bar { align-self: end; width: 28px; height: var(--h); min-height: 2px; border-radius: 6px 6px 0 0; background: #0f9d76; transition: height .25s ease; }
+.bar-label { font-size: 13px; white-space: nowrap; }
+
 .result-row { grid-area: result; display: flex; align-items: center; gap: 8px; padding: 0 14px 8px; }
 .result { flex: 1; min-width: 0; min-height: 44px; margin: 0; padding: 10px 12px; border-radius: 12px; background: #f5f7fa; font-size: 15px; font-weight: 700; line-height: 1.35; }
 .result[data-tone="fail"] { background: var(--fail-bg); color: var(--fail-ink); }

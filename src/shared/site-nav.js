@@ -14,6 +14,7 @@ const TEACHER = [
   ["guide", "teacher-guide.html", "📘", "老師使用說明"],
   ["course", "course.html", "🛠️", "第二階段課程"],
   ["advanced", "course-advanced.html", "💡", "第三階段課程"],
+  ["part4", "course-part4.html", "🧭", "第四階段課程"],
   ["progress", "teacher.html", "📊", "全班進度"],
   ["unplugged", "unplugged.html", "🖨️", "不插電活動卡"],
   ["answers", "answers.html", "🔑", "解答"],

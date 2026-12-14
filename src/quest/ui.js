@@ -17,6 +17,7 @@ export function describeFailure(evaluation, mission) {
 
 // A wrong number only says "bigger" or "smaller", so the answer can't simply be copied into "set counter to …".
 function failureKey(reason, failed) {
+  if (reason === "wrongStop") return failed.said < failed.want ? "stopShort" : "stopLong";
   if (reason !== "wrongSay" || typeof failed?.want !== "number" || typeof failed?.said !== "number") return reason;
   return failed.said < failed.want ? "wrongSayBigger" : "wrongSaySmaller";
 }

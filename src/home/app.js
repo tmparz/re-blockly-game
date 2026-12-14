@@ -1,4 +1,4 @@
-// The learning map: one path from the 100 levels to Part 3, with the progress saved on this iPad.
+// The learning map: one path from the 100 levels to Part 4, with the progress saved on this iPad.
 import { UNITS } from "../quest/missions/index.js";
 import { ALL_STORY_TASKS } from "../story/challenges.js";
 import { PRODUCT_TASKS } from "../story/product.js";
@@ -72,6 +72,12 @@ const STAGES = [
       storyCard("🎮", T("Game Studio", "遊戲工作室"), T("Build a full game", "做出完整的遊戲"), GAME_TASKS, "story.html?track=game"),
     ],
   },
+  {
+    id: "part4", color: "explore", badge: "5",
+    title: T("Part 4 · Code Explorers", "第四階段・Code Explorers"),
+    text: T("Use code to explore math and data: arrays, area, perimeter, bar graphs, secret codes and fractions.", "用程式探索數學和資料：陣列、面積、周長、長條圖、密碼和分數。"),
+    cards: UNITS.filter((unit) => unit.part === 4).map(questCard),
+  },
 ];
 
 function cardHtml(card) {
@@ -91,8 +97,8 @@ function render() {
   document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
   $("#heroEyebrow").textContent = T("Learning map", "學習地圖");
   $("#heroTitle").textContent = T("Your coding adventure", "你的程式冒險");
-  $("#heroText").textContent = T("Follow the path from 1 to 4. Your stars and finished challenges are saved on this iPad.",
-    "照著 1 到 4 的路線往前走。你的星星和完成的挑戰都存在這台 iPad 上。");
+  $("#heroText").textContent = T("Follow the path from 1 to 5. Your stars and finished challenges are saved on this iPad.",
+    "照著 1 到 5 的路線往前走。你的星星和完成的挑戰都存在這台 iPad 上。");
   $("#heroStars").textContent = levelStars + questStars;
   $("#heroStarsLabel").textContent = T("stars so far", "顆星星");
   const last = quest.last?.unit ? `quest.html?unit=${quest.last.unit}` : levelStars ? "levels.html" : "levels.html";
@@ -113,6 +119,7 @@ function render() {
     ["📘", "teacher-guide.html", T("Teacher guide", "老師使用說明")],
     ["🛠️", "course.html", T("Course plan · Part 2", "第二階段課程")],
     ["💡", "course-advanced.html", T("Course plan · Part 3", "第三階段課程")],
+    ["🧭", "course-part4.html", T("Course plan · Part 4", "第四階段課程")],
     ["📊", "teacher.html", T("Class progress", "全班進度")],
     ["🖨️", "unplugged.html", T("Unplugged cards", "不插電活動卡")],
     ["🔑", "answers.html", T("Answers", "解答")],

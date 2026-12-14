@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>第四階段課程規劃｜Blocky Easy</title>
+  <meta name="description" content="Coding course, part 4: use code to explore Grade 3 math and data — arrays, area, perimeter, bar graphs, secret codes, online safety and fractions. A 12-week plan." />
+  <link rel="stylesheet" href="styles/theme.css" />
+  <style>
+    :root { --muted:#5d6b82; --soft:#eef2ff; --warm:#fff3d6; --ok:#e9f9ef; color-scheme:light; }
+    * { box-sizing:border-box; }
+    a { color:#3246c9; }
+    .wrap { width:min(1080px,100%); margin:0 auto; }
+    h1 { margin:18px 0 6px; font-size:clamp(28px,5vw,46px); line-height:1.15; letter-spacing:-.02em; }
+    .lead { max-width:820px; margin:0; color:#3d4a60; font-size:18px; }
+    main { padding:10px 18px 60px; }
+    h2 { margin:42px 0 12px; font-size:clamp(22px,3vw,30px); line-height:1.3; }
+    h3 { margin:0 0 6px; font-size:20px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+    .card { padding:16px 18px; border:1px solid var(--line); border-radius:18px; background:var(--card); }
+    .card p { margin:6px 0; }
+    .done { background:var(--ok); }
+    .tag { display:inline-block; margin:2px 4px 2px 0; padding:2px 9px; border-radius:999px; background:var(--soft); color:#3246c9; font-size:13px; font-weight:700; }
+    .table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:16px; background:var(--card); }
+    table { width:100%; min-width:720px; border-collapse:collapse; }
+    th, td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    th { background:#f6f8fc; font-size:14px; }
+    tr:last-child td { border-bottom:0; }
+    td:first-child { white-space:nowrap; font-weight:800; }
+    .unit { margin-top:16px; padding:0; overflow:hidden; }
+    .unit-head { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; padding:16px 18px; border-bottom:1px solid var(--line); background:#fbfcff; }
+    .unit-head .icon { font-size:38px; line-height:1; }
+    .unit-head h3 { margin:0; }
+    .unit-head p { margin:0; color:var(--muted); }
+    .unit-head .go { margin-left:auto; display:inline-flex; align-items:center; min-height:44px; padding:0 16px; border-radius:12px; background:var(--brand); color:#fff; font-weight:800; text-decoration:none; }
+    .unit-body { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:4px 22px; padding:14px 18px 18px; }
+    .unit-body h4 { margin:10px 0 4px; font-size:15px; color:#3246c9; }
+    .unit-body ul, .unit-body ol { margin:0; padding-left:20px; }
+    .unit-body li { margin:3px 0; }
+    .en { color:#0f5132; font-weight:600; }
+    .poster { padding:18px 20px; border:3px dashed #f0b429; border-radius:18px; background:var(--warm); }
+    .poster ol { margin:6px 0 0; font-size:19px; font-weight:700; }
+    .print { display:inline-flex; align-items:center; min-height:44px; margin-top:14px; padding:0 16px; border:0; border-radius:12px; background:#1d2939; color:#fff; font:inherit; font-weight:800; cursor:pointer; }
+    .status { display:inline-block; padding:2px 10px; border-radius:999px; font-size:13px; font-weight:800; white-space:nowrap; }
+    .ready { background:var(--ok); color:#0f5132; }
+    .soon { background:var(--warm); color:#7a4b00; }
+    footer { padding:22px 18px 40px; border-top:1px solid var(--line); background:#fff; color:var(--muted); }
+    @media print { .page-hero{background:none} nav,.print,.go{display:none} body{background:#fff} .card{break-inside:avoid} }
+  </style>
+</head>
+<body>
+  <header class="site-bar" data-site-nav="teacher" data-current="advanced"></header>
+<body>
+  <header class="site-bar" data-site-nav="teacher" data-current="part4"></header>
+  <section class="page-hero teacher">
+    <div class="wrap">
+      <h1>第四階段課程：Code Explorers 🧭</h1>
+      <p class="lead">給完成第三階段（Code Inventors）的學生，特別適合美國三年級。這一階段不再學新的積木，而是把<strong>已經學會的變數、迴圈、條件、串列和函式</strong>拿來探索三年級的數學和資料：乘法陣列、面積、周長、長條圖、分數，再加上密碼與個人資料保護。每個單元都用 🔮 預測關開始和結束，地圖多半有 2～3 張，寫死答案不會過關。</p>
+      <button class="print" type="button" onclick="print()">🖨️ 列印這份課程規劃</button>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <h2>1. 程式觀念 × 三年級數學</h2>
+    <p>左欄是第二、三階段學過的程式觀念，中間是它在這個階段變成的數學工具，右欄是對應的 Common Core（CCSS）三年級數學標準與 CSTA 標準。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>程式觀念</th><th>這一階段怎麼用</th><th>單元</th><th>標準</th></tr></thead>
+        <tbody>
+        <tr><td>變數 + 迴圈</td><td>每一組都加一樣的數＝乘法；跳著數</td><td>🌱 陣列花園</td><td>3.OA.A.1, 3.OA.A.3</td></tr>
+        <tr><td>重複直到 ⚖️ 比較</td><td>加到等於總數為止＝除法（可以分幾組）</td><td>🌱 陣列花園</td><td>3.OA.A.2, 3.OA.B.6</td></tr>
+        <tr><td>當前方有路時重複</td><td>邊走邊量長和寬，算面積</td><td>🌱 陣列花園、📏 圍籬工程</td><td>3.MD.C.7</td></tr>
+        <tr><td>重複 4 次 + 規律</td><td>周長：走一圈、4 × 邊長、長 + 寬 + 長 + 寬、求不見的邊</td><td>📏 圍籬工程</td><td>3.MD.D.8</td></tr>
+        <tr><td>串列 + 如果</td><td>調查計數、長條圖、多幾個、最受歡迎、最大減最小、清理資料</td><td>📊 資料偵探</td><td>3.MD.B.3, 1B-DA-06, 1B-DA-07</td></tr>
+        <tr><td>變數改變 ± 密鑰</td><td>字母變數字、編碼與解碼、猜密碼要試幾次、迴圈裡的迴圈</td><td>🔐 密碼信差</td><td>1B-NI-05, 1B-AP-10</td></tr>
+        <tr><td>如果 + 串列</td><td>只分享安全的資料，地址和密碼不外流</td><td>🔐 密碼信差</td><td>1B-NI-05</td></tr>
+        <tr><td>函式參數</td><td>「走 輸入 📏」就是走一段；數線上的 1/2、3/4、a/b</td><td>🍕 分數小路</td><td>3.NF.A.1, 3.NF.A.2</td></tr>
+        <tr><td>函式裡的變數</td><td>1/2、2/4、3/6 停在同一個地方（等值分數）</td><td>🍕 分數小路</td><td>3.NF.A.3</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>2. 12 週總覽</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>週</th><th>單元</th><th>主要內容</th><th>標準</th></tr></thead>
+        <tbody>
+        <tr><td>第 1 週</td><td>🌱 <a href="quest.html?unit=arrays&m=1">陣列花園 1–4</a></td><td>不插電「蛋盒陣列」。相等的組、跳著數、起始值放錯位置、排數 × 每排幾個。</td><td>3.OA.A.1, 1B-AP-10</td></tr>
+        <tr><td>第 2 週</td><td>🌱 <a href="quest.html?unit=arrays&m=5">陣列花園 5–7</a></td><td>分花朵（除法）、邊走邊量長和寬算面積、花園報告：3 × 6 和 6 × 3 一樣大。</td><td>3.OA.A.2, 3.MD.C.7</td></tr>
+        <tr><td>第 3 週</td><td>📏 <a href="quest.html?unit=fences&m=1">圍籬工程 1–3</a></td><td>不插電「繞教室走一圈」。沿著籬笆走一圈、少了一個角、正方形捷徑。</td><td>3.MD.D.8</td></tr>
+        <tr><td>第 4 週</td><td>📏 <a href="quest.html?unit=fences&m=4">圍籬工程 4–6</a></td><td>長方形規則、不見的那一邊（用減法）、籬笆報告。</td><td>3.MD.D.8, 1B-AP-08</td></tr>
+        <tr><td>第 5 週</td><td>📊 <a href="quest.html?unit=data&m=1">資料偵探 1–4</a></td><td>不插電「全班水果投票」。計數一種、做長條圖、放錯盒子、多幾票。</td><td>3.MD.B.3, 1B-DA-06</td></tr>
+        <tr><td>第 6 週</td><td>📊 <a href="quest.html?unit=data&m=5">資料偵探 5–7</a></td><td>全班最愛、最高和最矮、亂糟糟的資料（0 代表沒回答）。</td><td>3.MD.B.3, 1B-DA-07</td></tr>
+        <tr><td>第 7 週</td><td>🔐 <a href="quest.html?unit=secrets&m=1">密碼信差 1–5</a></td><td>不插電「密碼轉盤」。字母就是數字、往回一步、用密鑰解碼、寫一則密碼、越解越亂。</td><td>1B-NI-05, 1B-AP-10</td></tr>
+        <tr><td>第 8 週</td><td>🔐 <a href="quest.html?unit=secrets&m=6">密碼信差 6–8</a></td><td>破解密碼鎖、兩個轉盤（為什麼長密碼比較安全）、保護個人資料。</td><td>1B-NI-05</td></tr>
+        <tr><td>第 9 週</td><td>🍕 <a href="quest.html?unit=fractions&m=1">分數小路 1–4</a></td><td>不插電「紙條摺一摺」。走到一半、四分之三、任何分數、一個整體。</td><td>3.NF.A.1, 3.NF.A.2</td></tr>
+        <tr><td>第 10 週</td><td>🍕 <a href="quest.html?unit=fractions&m=5">分數小路 5–7</a></td><td>說出分數、步數不是段數、停在同一個地方（等值分數）。</td><td>3.NF.A.2, 3.NF.A.3</td></tr>
+        <tr><td>第 11 週</td><td>🚀 期末專題：班級調查</td><td>全班選一個題目投票，把答案寫成 1、2、3，畫長條圖；用資料偵探的程式驗算，並寫下「多幾票」和「最受歡迎」。</td><td>1B-DA-06, 1B-DA-07</td></tr>
+        <tr><td>第 12 週</td><td>🚀 調查發表會</td><td>上台說明：問了什麼、怎麼計數、圖表告訴我們什麼、有沒有沒回答的資料、怎麼處理。</td><td>1B-DA-07, 1B-AP-17</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. 單元細節</h2>
+    <article class="card unit">
+      <div class="unit-head"><span class="icon">🌱</span><div><h3>單元 1：陣列花園（第 1–2 週，7 關）</h3><p>每個 🌷 花圃是一排；一排加一次 ↔️，就是乘法。最後邊走邊量長和寬，算出面積。</p></div><a class="go" href="quest.html?unit=arrays">開始 ➜</a></div>
+      <div class="unit-body">
+        <div><h4>學習目標</h4><ul><li class="en">I can use a loop to add equal groups.</li><li class="en">I can find how many rows with repeated addition.</li><li class="en">I can measure a rectangle and find its area.</li></ul></div>
+        <div><h4>不插電暖身</h4><p>「蛋盒陣列」：一盒 2 排、每排 6 顆。一排一排數和一顆一顆數，答案一樣嗎？哪個比較快？</p></div>
+        <div><h4>重點觀念</h4><ul><li>第 3 關：總和設為 0 放在迴圈裡面，每一排都會被歸零。</li><li>第 4 關：不用走到每一朵花，🔢 計數器記住加了幾排。</li><li>第 7 關：轉個方向，面積不變（3 × 6 = 6 × 3）。</li></ul></div>
+      </div>
+    </article>
+
+    <article class="card unit">
+      <div class="unit-head"><span class="icon">📏</span><div><h3>單元 2：圍籬工程（第 3–4 週，6 關）</h3><p>周長是繞一圈的長度。先一步一步數，再找規律：正方形 4 × 邊長、長方形 長 + 寬 + 長 + 寬。</p></div><a class="go" href="quest.html?unit=fences">開始 ➜</a></div>
+      <div class="unit-body">
+        <div><h4>學習目標</h4><ul><li class="en">I can find the perimeter by walking around a shape.</li><li class="en">I can use a pattern instead of counting every step.</li><li class="en">I can find a missing side.</li></ul></div>
+        <div><h4>不插電暖身</h4><p>「繞教室走一圈」：用腳步量教室的長和寬，再猜繞一圈要幾步，最後真的走一次驗證。</p></div>
+        <div><h4>重點觀念</h4><ul><li>第 2 關：重複 3 次只走了 3 個邊，Robo 回不到起點。</li><li>第 5 關：不見的邊 = 整個周長 − 走過的步數（用「改變 − 👣」）。</li></ul></div>
+      </div>
+    </article>
+
+    <article class="card unit">
+      <div class="unit-head"><span class="icon">📊</span><div><h3>單元 3：資料偵探（第 5–6 週，7 關）</h3><p>串列裡每個數字是一位同學的答案：1 = 🍎、2 = 🍌、3 = 🍇。Robo 數的時候，地圖上方的長條圖會一格一格長高。</p></div><a class="go" href="quest.html?unit=data">開始 ➜</a></div>
+      <div class="unit-body">
+        <div><h4>學習目標</h4><ul><li class="en">I can count data and show it in a bar graph.</li><li class="en">I can answer "how many more" questions.</li><li class="en">I can clean data before I use it.</li></ul></div>
+        <div><h4>不插電暖身</h4><p>「全班水果投票」：每人在便利貼寫 1、2 或 3，排成一排。老師一張一張唸，三位同學各負責一種水果畫正字。</p></div>
+        <div><h4>重點觀念</h4><ul><li>第 3 關：條件對了，盒子選錯，圖表就會說謊。</li><li>第 6 關：最小值從 10 開始，才找得到比較小的數。</li><li>第 7 關：0 代表沒回答，不能算進人數。</li></ul></div>
+      </div>
+    </article>
+
+    <article class="card unit">
+      <div class="unit-head"><span class="icon">🔐</span><div><h3>單元 4：密碼信差（第 7–8 週，8 關）</h3><p>A = 1、B = 2……對話框會把數字變成字母。用 🔑 密鑰編碼和解碼，再看看猜密碼要試幾次，最後學會不分享地址和密碼。</p></div><a class="go" href="quest.html?unit=secrets">開始 ➜</a></div>
+      <div class="unit-body">
+        <div><h4>學習目標</h4><ul><li class="en">I can encode and decode a message with a key.</li><li class="en">I can explain why a longer password is safer.</li><li class="en">I can decide what information is safe to share online.</li></ul></div>
+        <div><h4>不插電暖身</h4><p>「密碼轉盤」：兩個紙圈，外圈 A–Z、內圈 1–26。轉 2 格寫一句話，請同學用同一個密鑰解開。</p></div>
+        <div><h4>重點觀念</h4><ul><li>第 4、5 關：編碼用 + 密鑰，解碼用 − 密鑰。</li><li>第 7 關：多一個轉盤，次數從 3 次變 9 次，所以密碼越長越安全。</li><li>第 8 關：🏠 地址和 🔑 密碼永遠不分享。</li></ul></div>
+      </div>
+    </article>
+
+    <article class="card unit">
+      <div class="unit-head"><span class="icon">🍕</span><div><h3>單元 5：分數小路（第 9–10 週，7 關）</h3><p>從 🤖（0）到 🏁（1 個整體）的數線，用 | 刻度切成一樣長的段。「走 輸入 📏」就是走一段。</p></div><a class="go" href="quest.html?unit=fractions">開始 ➜</a></div>
+      <div class="unit-body">
+        <div><h4>學習目標</h4><ul><li class="en">I can show a fraction on a number line.</li><li class="en">I can name a fraction: parts walked / all parts.</li><li class="en">I can show that 1/2, 2/4 and 3/6 are equal.</li></ul></div>
+        <div><h4>不插電暖身</h4><p>「紙條摺一摺」：同樣長的紙條摺成 2、4、6 等分，把 1/2、2/4、3/6 疊在一起比較。</p></div>
+        <div><h4>重點觀念</h4><ul><li>第 3 關：分子告訴你走幾段，分母決定每段多長。</li><li>第 6 關：數的是「段」，不是「步」。</li><li>第 7 關：整體一樣長時，1/2 和 2/4 停在同一格。</li></ul></div>
+      </div>
+    </article>
+
+    <article class="card unit">
+      <div class="unit-head"><span class="icon">🚀</span><div><h3>期末專題：班級調查（第 11–12 週）</h3><p>問一個問題 → 收集資料 → 計數 → 畫圖 → 說出發現。</p></div></div>
+      <div class="unit-body">
+        <div><h4>檢查表</h4><ul><li>問題有 3 個以內的選項</li><li>每個答案寫成數字代碼</li><li>畫出長條圖</li><li>說出「多幾票」和「最受歡迎」</li><li>說明怎麼處理沒回答的資料</li></ul></div>
+        <div><h4>評量規準（每項 1–3 分）</h4><ul><li><strong>計數</strong>：每一票都放進正確的盒子。</li><li><strong>圖表</strong>：長條高度和數量一致。</li><li><strong>說明</strong>：用資料回答問題，而不是用感覺。</li><li><strong>隱私</strong>：調查不問地址、密碼等個人資料。</li></ul></div>
+      </div>
+    </article>
+  </main>
+
+  <footer><div class="wrap">CCSS Grade 3 Math：3.OA.A.1–3 乘除法與陣列、3.OA.B.6 除法是未知因數、3.MD.B.3 長條圖、3.MD.C.7 面積、3.MD.D.8 周長、3.NF.A.1–3 分數與數線、等值分數。CSTA K–12 CS Standards 1B：DA-06 整理並呈現資料、DA-07 用資料說明因果、NI-05 保護個人資訊、AP-08 比較做法、AP-10 迴圈與條件、AP-17 說明設計。</div></footer>
+  <script type="module" src="src/shared/site-nav.js"></script>
+</body>
+</html>
