@@ -1,5 +1,5 @@
 // Quest Lab navigation: unit tabs (one course part at a time), mission dots and map tabs.
-import { missionNumber } from "./missions/index.js";
+import { missionIndex, missionNumber } from "./missions/index.js";
 import { pick, t } from "./i18n.js";
 
 const button = (className, onClick) => {
@@ -59,4 +59,16 @@ export function renderMapTabs(root, { count, current, results, onSelect }) {
     tab.setAttribute("aria-pressed", String(index === current));
     root.append(tab);
   }
+}
+
+// Which mission opens first: the ?unit=&m= link, else the last mission played in that unit.
+export function initialSelection(units, progress) {
+  const params = new URLSearchParams(location.search);
+  const rawUnit = params.get("unit") ?? progress.last?.unit;
+  const unitId = rawUnit === "fngym" ? "functions" : rawUnit; // Function Gym was merged into Function Factory.
+  const unitIndex = Math.max(0, units.findIndex((unit) => unit.id === unitId));
+  const fromUrl = missionIndex(units[unitIndex], params.get("m"));
+  const fromLast = progress.last?.unit === units[unitIndex].id ? progress.last.mission : 0;
+  const index = fromUrl >= 0 ? fromUrl : fromLast;
+  return [unitIndex, Math.min(index, units[unitIndex].missions.length - 1)];
 }
