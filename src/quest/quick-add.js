@@ -58,12 +58,13 @@ export function createQuickAdd({ workspace, root, rootType, text }) {
     button("else").hidden = !(block?.getInput("ELSE") && target.mode === "inside");
     button("out").hidden = !block || (target.mode === "after" && !block.getSurroundParent());
     button("main").hidden = !block;
-    button("delete").hidden = !block || !block.isDeletable();
+    button("delete").hidden = !block || block.type === rootType || !block.isDeletable();
   }
 
+  // Tapping "▶ when Run" itself aims right under it, so a block can be added at the very top.
   function aim(block) {
-    if (!block || block.type === rootType) target = null;
-    else target = { id: block.id, mode: hasBody(block) ? "inside" : "after" };
+    if (!block) target = null;
+    else target = { id: block.id, mode: block.type !== rootType && hasBody(block) ? "inside" : "after" };
     render();
   }
 

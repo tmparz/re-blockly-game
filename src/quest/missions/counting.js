@@ -14,7 +14,7 @@ export const counting = [
       zh: "Robo 有一個會記住數字的計數器 🔢。它邊撿寶石邊數，卻忘了告訴我們！在最後加上「說出計數器」。",
     },
     hint: { en: "\"say counter\" goes after the loop, so Robo says it once at the end.", zh: "「說出計數器」放在迴圈後面，最後說一次就好。" },
-    maps: [[">.*.*.*G"]],
+    maps: [[">.*.*.*G"], [">**.*.*G"]],
     blocks: ["move", "pick", "until", "if", "set", "change", "say"],
     expect: "gems",
     starter: { main: countGems.slice(0, 2) },

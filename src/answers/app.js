@@ -95,7 +95,7 @@ function renderShell() {
 
 async function drawAll(jobs) {
   defineQuestBlocks();
-  const workspace = Blockly.inject("renderDiv", { readOnly: true, media: "https://unpkg.com/blockly/media/" });
+  const workspace = Blockly.inject("renderDiv", { readOnly: true, media: "https://unpkg.com/blockly@13.5.1/media/" });
   for (const [done, { mission, blocks }] of jobs.entries()) {
     setFunctionNames(mission.functions);
     setMissionContext(mission);

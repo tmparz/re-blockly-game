@@ -1,4 +1,4 @@
-import { UNITS, missionIndex, missionNumber, missionParam } from "./missions/index.js";
+import { UNITS, missionNumber, missionParam } from "./missions/index.js";
 import { evaluate } from "./engine.js";
 import { countBlocks, programFromState, stateFromDsl } from "./program.js";
 import { defineQuestBlocks, quickItems, setFunctionNames } from "./blocks.js";
@@ -6,7 +6,7 @@ import { setMissionContext, varLabel } from "./blocks-advanced.js";
 import { askConfirm, describeFailure } from "./ui.js";
 import { createRunner } from "./runner.js";
 import { createTrace } from "./trace.js";
-import { renderMapTabs, renderMissionDots, renderUnitTabs } from "./nav.js";
+import { initialSelection, renderMapTabs, renderMissionDots, renderUnitTabs } from "./nav.js";
 import { choiceText, isPredict, judge, lockState, rightChoice } from "./predict.js";
 import { createPredictUI } from "./predict-ui.js";
 import { createQuickAdd } from "./quick-add.js";
@@ -223,17 +223,6 @@ function bindControls() {
   });
 }
 
-function initialSelection() {
-  const params = new URLSearchParams(location.search);
-  const rawUnit = params.get("unit") ?? progress.last?.unit;
-  const unitId = rawUnit === "fngym" ? "functions" : rawUnit; // Function Gym was merged into Function Factory.
-  const unitIndex = Math.max(0, UNITS.findIndex((unit) => unit.id === unitId));
-  const fromUrl = missionIndex(UNITS[unitIndex], params.get("m"));
-  const fromLast = progress.last?.unit === UNITS[unitIndex].id ? progress.last.mission : 0;
-  const index = fromUrl >= 0 ? fromUrl : fromLast;
-  return [unitIndex, Math.min(index, UNITS[unitIndex].missions.length - 1)];
-}
-
 function boot() {
   renderStaticText();
   renderTotals();
@@ -243,7 +232,7 @@ function boot() {
   }
   defineQuestBlocks();
   workspace = Blockly.inject("blocklyDiv", {
-    media: "https://unpkg.com/blockly/media/",
+    media: "https://unpkg.com/blockly@13.5.1/media/",
     trashcan: true,
     maxInstances: { q_start: 1 },
     zoom: { controls: true, wheel: false, startScale: innerWidth < 600 ? 0.9 : 1.1, maxScale: 1.8, minScale: 0.5 },
@@ -296,7 +285,7 @@ function boot() {
   $("#makerTools").addEventListener("maker-message", (event) => setResult(event.detail)); // share feedback
   const friend = addFriendLevel(UNITS, new URLSearchParams(location.search)); // a shared ?play= link
   bindControls();
-  selectMission(...(friend ?? initialSelection()));
+  selectMission(...(friend ?? initialSelection(UNITS, progress)));
 }
 
 boot();

@@ -12,7 +12,13 @@ export function describeFailure(evaluation, mission) {
   const failed = evaluation.maps[evaluation.failedIndex];
   const multi = mission.maps.length > 1 && evaluation.failedIndex != null;
   const prefix = multi ? t("failedOnMap", { n: evaluation.failedIndex + 1 }) : "";
-  return prefix + t(evaluation.reason, { n: mission.win?.exactGems, want: show(failed?.want), said: show(failed?.said) });
+  return prefix + t(failureKey(evaluation.reason, failed), { n: mission.win?.exactGems, want: show(failed?.want), said: show(failed?.said) });
+}
+
+// A wrong number only says "bigger" or "smaller", so the answer can't simply be copied into "set counter to …".
+function failureKey(reason, failed) {
+  if (reason !== "wrongSay" || typeof failed?.want !== "number" || typeof failed?.said !== "number") return reason;
+  return failed.said < failed.want ? "wrongSayBigger" : "wrongSaySmaller";
 }
 
 // In-page confirm: window.confirm() is silently suppressed in iframes and some tablet/classroom browsers.
