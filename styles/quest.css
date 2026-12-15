@@ -208,6 +208,10 @@ button, input { font: inherit; }
   .brand, .icon-link span, .unit-tab small { display: none; }
   .unit-tab .full { display: none; }
   .unit-tab .short { display: block; }
+  /* Icon above the short name, so the whole name fits in a narrow tab. */
+  .unit-tab:not(.part-switch) { flex-direction: column; justify-content: center; gap: 0; padding: 2px 4px; text-align: center; }
+  .unit-tab:not(.part-switch) .unit-icon { font-size: 18px; line-height: 1.1; }
+  .unit-tab:not(.part-switch) strong { font-size: 13px; }
 }
 
 /* Too narrow for five labelled buttons in one row: Reset and Start over keep only their icon (the label becomes a tooltip). */

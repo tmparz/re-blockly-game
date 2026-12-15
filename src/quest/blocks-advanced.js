@@ -39,10 +39,13 @@ const label = ([icon, en, zh]) => `${icon} ${L(en, zh)}`;
 export const varLabel = (name) => label(VAR_LABELS[name] ?? TOKEN_LABELS[name] ?? ["❔", name, name]);
 
 // What the current mission offers in its dropdowns (set by the app before the workspace loads).
-let context = { vars: ["counter"], tokens: [], minus: [] };
+let context = { vars: ["counter"], tokens: [], minus: [], gem: "💎" };
 export function setMissionContext(mission) {
-  context = { vars: mission.vars?.length ? mission.vars : ["counter"], tokens: mission.tokens ?? [], minus: mission.minus ?? [] };
+  context = { vars: mission.vars?.length ? mission.vars : ["counter"], tokens: mission.tokens ?? [], minus: mission.minus ?? [], gem: mission.look?.gem ?? "💎" };
 }
+// Part 4 maps hold 🌷, 🌼 or 🍓 instead of 💎, so the blocks name what is really on the map.
+export const gemIcon = () => context.gem;
+export const onGemLabel = () => (context.gem === "💎" ? L("on a gem 💎", "站在寶石上 💎") : L(`on a ${context.gem}`, `站在 ${context.gem} 上`));
 
 const numbers = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => [String(from + i), String(from + i)]);
 const named = (prefix = "") => [...context.vars, ...context.tokens].map((name) => [`${prefix}${varLabel(name)}`, name]);
@@ -58,7 +61,7 @@ export const SENSORS = () => [
   [L("path ahead ⬆️", "前方有路 ⬆️"), "pathAhead"],
   [L("path to the left ⬅️", "左邊有路 ⬅️"), "pathLeft"],
   [L("path to the right ➡️", "右邊有路 ➡️"), "pathRight"],
-  [L("on a gem 💎", "站在寶石上 💎"), "gemHere"],
+  [onGemLabel(), "gemHere"],
   [L("at the flag 🏁", "在旗子上 🏁"), "atGoal"],
 ];
 

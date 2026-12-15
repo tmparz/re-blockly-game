@@ -1,6 +1,6 @@
 // Blockly blocks for Quest Lab. Every field is a dropdown, so no on-screen keyboard is needed.
 import { lang } from "./i18n.js";
-import { ADVANCED_LABELS, advancedChips, defineAdvancedBlocks, inputOptions } from "./blocks-advanced.js";
+import { ADVANCED_LABELS, advancedChips, defineAdvancedBlocks, gemIcon, inputOptions, onGemLabel } from "./blocks-advanced.js";
 
 const L = (en, zh) => (lang === "zh" ? zh : en);
 
@@ -53,7 +53,7 @@ const CONDITIONS = () => [
   [L("path ahead ⬆️", "前方有路 ⬆️"), "pathAhead"],
   [L("path to the left ⬅️", "左邊有路 ⬅️"), "pathLeft"],
   [L("path to the right ➡️", "右邊有路 ➡️"), "pathRight"],
-  [L("on a gem 💎", "站在寶石上 💎"), "gemHere"],
+  [onGemLabel(), "gemHere"],
 ];
 
 const COLOURS = { start: 145, move: 205, turn: 260, gem: 38, loop: 42, logic: 190, fn: 290, data: 330 };
@@ -71,7 +71,7 @@ export const BLOCK_LABELS = {
   move: () => L("move forward", "前進"),
   left: () => L("turn left ↺", "左轉 ↺"),
   right: () => L("turn right ↻", "右轉 ↻"),
-  pick: () => L("pick up 💎", "撿起 💎"),
+  pick: () => L(`pick up ${gemIcon()}`, `撿起 ${gemIcon()}`),
   say: () => L("💬 say counter", "💬 說出計數器"),
   repeat: () => L("repeat", "重複"),
   until: () => L("repeat until 🏁", "重複直到 🏁"),
@@ -93,7 +93,6 @@ export function defineQuestBlocks() {
     statement("q_move", BLOCK_LABELS.move(), COLOURS.move),
     statement("q_left", BLOCK_LABELS.left(), COLOURS.turn),
     statement("q_right", BLOCK_LABELS.right(), COLOURS.turn),
-    statement("q_pick", BLOCK_LABELS.pick(), COLOURS.gem),
     statement("q_say", BLOCK_LABELS.say(), COLOURS.data),
     container("q_repeat", L("repeat %1 times", "重複 %1 次"),
       [{ type: "field_dropdown", name: "TIMES", options: numberOptions(range(2, 10)) }], COLOURS.loop),
@@ -101,8 +100,8 @@ export function defineQuestBlocks() {
     container("q_repeat_n", L("repeat 🎛️ input times", "重複 🎛️ 輸入 次"), undefined, COLOURS.fn),
     container("q_until_count", L("repeat until 🔢 counter = %1", "重複直到 🔢 計數器 = %1"),
       [{ type: "field_dropdown", name: "N", options: numberOptions(range(0, 10)) }], COLOURS.loop),
-    container("q_if", L("if %1", "如果 %1"), [{ type: "field_dropdown", name: "COND", options: CONDITIONS() }], COLOURS.logic),
-    container("q_ifelse", L("if %1", "如果 %1"), [{ type: "field_dropdown", name: "COND", options: CONDITIONS() }],
+    container("q_if", L("if %1", "如果 %1"), [{ type: "field_dropdown", name: "COND", options: CONDITIONS }], COLOURS.logic),
+    container("q_ifelse", L("if %1", "如果 %1"), [{ type: "field_dropdown", name: "COND", options: CONDITIONS }],
       COLOURS.logic, { message2: L("else %1", "否則 %1"), args2: [{ type: "input_statement", name: "ELSE" }] }),
     statement("q_set", L("🔢 set counter to %1", "🔢 計數器設為 %1"), COLOURS.data,
       [{ type: "field_dropdown", name: "N", options: numberOptions(range(0, 10)) }]),
@@ -110,6 +109,15 @@ export function defineQuestBlocks() {
       [{ type: "field_dropdown", name: "N", options: [["+1", "1"], ["-1", "-1"], ["+2", "2"]] }]),
   ]);
 
+  // Built in init() so its text follows the current mission's item (💎, 🌷, 🍓 …).
+  Blockly.Blocks.q_pick = {
+    init() {
+      this.appendDummyInput().appendField(BLOCK_LABELS.pick());
+      this.setPreviousStatement(true);
+      this.setNextStatement(true);
+      this.setColour(COLOURS.gem);
+    },
+  };
   Blockly.Blocks.q_def = {
     init() {
       this.appendDummyInput()
@@ -161,7 +169,7 @@ const CHIP_LABEL = {
   move: () => L("⬆️ move", "⬆️ 前進"),
   left: () => L("↺ left", "↺ 左轉"),
   right: () => L("↻ right", "↻ 右轉"),
-  pick: () => L("💎 pick up", "💎 撿起"),
+  pick: () => `${gemIcon()} ${L("pick up", "撿起")}`,
   say: () => L("💬 say", "💬 說出"),
   repeat: () => L("🔁 repeat", "🔁 重複"),
   until: () => L("🔁 until 🏁", "🔁 直到 🏁"),
