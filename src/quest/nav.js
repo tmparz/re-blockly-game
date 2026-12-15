@@ -25,10 +25,13 @@ export function renderUnitTabs(root, { units, current, stars, onSelect }) {
     if (unit.part !== part) return;
     const tab = button("unit-tab", () => onSelect(index, 0));
     tab.setAttribute("aria-pressed", String(index === current));
-    tab.innerHTML = `<span class="unit-icon">${unit.icon}</span><span><strong class="full"></strong><strong class="short"></strong><small></small></span>`;
+    tab.innerHTML = `<span class="unit-icon">${unit.icon}</span><span><strong class="full"></strong><strong class="short"></strong><small><span class="concept"></span><span class="tab-stars"></span></small></span>`;
     tab.querySelector(".full").textContent = pick(unit.title);
     tab.querySelector(".short").textContent = pick(unit.short);
-    tab.querySelector("small").textContent = `${pick(unit.concept)} · ⭐ ${starsOf(unit.missions, stars)}/${unit.missions.filter((m) => !m.extra).length * 3}`;
+    // A long topic name is shortened with "…"; the stars always stay visible.
+    tab.querySelector(".concept").textContent = pick(unit.concept);
+    tab.querySelector(".tab-stars").textContent = `· ⭐ ${starsOf(unit.missions, stars)}/${unit.missions.filter((m) => !m.extra).length * 3}`;
+    tab.title = `${pick(unit.title)} · ${pick(unit.concept)}`;
     root.append(tab);
   });
 }

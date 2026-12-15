@@ -75,7 +75,8 @@ export function createBoard(element) {
   function setBadges(vars = options.start, list = options.list) {
     const parts = options.badges.map((name) => `${options.label(name)} ${vars[name] ?? 0}`);
     if (options.list) parts.push(`📦 [${(list ?? []).map(show).join(", ")}]`);
-    badges.textContent = parts.join("  ·  ");
+    // One chip per value, so a long list wraps onto a new line instead of being cut off.
+    badges.replaceChildren(...parts.map((text) => Object.assign(document.createElement("span"), { textContent: text })));
     if (chart) drawChart(vars);
   }
 
