@@ -177,7 +177,7 @@ button, input { font: inherit; }
 /* Part 4: number-line marks and the live bar graph above the map. */
 .board-wrap { position: relative; }
 .cell.tick::before { content: ""; position: absolute; top: -4px; bottom: -4px; left: calc(50% - 3px); width: 6px; border-radius: 3px; background: #304070; opacity: .55; }
-.data-chart { position: absolute; top: 8px; left: 12px; z-index: 2; display: flex; align-items: flex-end; gap: 10px; height: min(150px, 40cqh); padding: 8px 12px 6px; border-radius: 14px; background: rgba(255, 255, 255, .92); box-shadow: 0 3px 10px rgba(0, 0, 0, .1); }
+.data-chart { position: absolute; top: 8px; left: 50%; translate: -50% 0; z-index: 2; display: flex; align-items: flex-end; gap: 10px; height: min(150px, 40cqh); padding: 8px 12px 6px; border-radius: 14px; background: rgba(255, 255, 255, .92); box-shadow: 0 3px 10px rgba(0, 0, 0, .1); }
 .bar-col { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; height: 100%; min-width: 52px; font-weight: 800; }
 .bar-col .bar { align-self: end; width: 28px; height: var(--h); min-height: 2px; border-radius: 6px 6px 0 0; background: #0f9d76; transition: height .25s ease; }
 .bar-label { font-size: 13px; white-space: nowrap; }
@@ -206,12 +206,17 @@ button, input { font: inherit; }
 /* Narrower landscape screens (iPad mini, split view): keep the header on one line. */
 @media (max-width: 1180px) {
   .brand, .icon-link span, .unit-tab small { display: none; }
+  .unit-tab .full { display: none; }
+  .unit-tab .short { display: block; }
+}
+
+/* Too narrow for five labelled buttons in one row: Reset and Start over keep only their icon (the label becomes a tooltip). */
+@media (max-width: 1180px) and (orientation: landscape) {
+  #resetButton span, #restartButton span { display: none; }
 }
 
 @media (max-width: 1000px) {
   .icon-link { display: none; }
-  .unit-tab .full { display: none; }
-  .unit-tab .short { display: block; }
 }
 
 /* iPad portrait: mission + map on top, code below. The text column sits beside the map. */
@@ -253,3 +258,6 @@ button, input { font: inherit; }
 .confirm-box { width: min(360px, 100%); padding: 20px; border-radius: 18px; background: var(--card); box-shadow: 0 20px 50px rgba(16, 24, 40, .3); }
 .confirm-box p { margin: 0 0 16px; font-size: 17px; font-weight: 700; line-height: 1.5; }
 .confirm-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* Room under the board when the value chips wrap onto a second line (set by board.js). */
+.board-wrap { padding-bottom: calc(18px + var(--badge-room, 0px)); }

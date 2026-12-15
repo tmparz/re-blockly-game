@@ -50,6 +50,7 @@ function renderStaticText() {
   document.title = t("pageTitle");
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     el.textContent = t(el.dataset.i18n);
+    if (el.parentElement.classList.contains("btn")) el.parentElement.title = el.textContent; // shown when only the icon fits
   });
   document.querySelectorAll("[data-lang]").forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.lang === lang));

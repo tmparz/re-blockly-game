@@ -77,6 +77,8 @@ export function createBoard(element) {
     if (options.list) parts.push(`📦 [${(list ?? []).map(show).join(", ")}]`);
     // One chip per value, so a long list wraps onto a new line instead of being cut off.
     badges.replaceChildren(...parts.map((text) => Object.assign(document.createElement("span"), { textContent: text })));
+    // The chips start 14px above the board's bottom edge and the wrap leaves 18px below it.
+    element.parentElement?.style.setProperty("--badge-room", `${Math.max(0, badges.offsetHeight - 32)}px`);
     if (chart) drawChart(vars);
   }
 
