@@ -1,5 +1,5 @@
 // Validates 🔮 predict missions: the fixed program runs to the end, exactly one choice is right,
-// every Part 3 unit opens and closes with one, numbering skips them, and Blockly keeps every value.
+// every Part 3 and Part 4 unit opens and closes with one, numbering skips them, and Blockly keeps every value.
 import { ALL_MISSIONS, UNITS, missionIndex, missionNumber, missionParam } from "../src/quest/missions/index.js";
 import { choicesOf, choiceText, judge, lockState, rightChoice, runPredict } from "../src/quest/predict.js";
 import { parseProgram, programFromState, stateFromDsl } from "../src/quest/program.js";
@@ -20,7 +20,7 @@ for (const mission of predicts) {
   if (right.length !== 1) fail(mission, `${right.length} choices match what Robo does (${choiceText(answer)})`);
   if (mission.ask.type === "cell") {
     Object.entries(mission.ask.marks).forEach(([name, [x, y]]) => {
-      if (!".>".includes(mission.maps[0][y]?.[x] ?? "#")) fail(mission, `mark ${name} is not on an open square`);
+      if (!".>|".includes(mission.maps[0][y]?.[x] ?? "#")) fail(mission, `mark ${name} is not on an open square`);
     });
   }
   // Stars: first right guess 3, right after a miss 2, wrong 0 with the trace showing what really happened.
@@ -35,7 +35,7 @@ for (const mission of predicts) {
   if (state.blocks.blocks.some((b) => b.movable !== false || b.editable !== false)) fail(mission, "blocks should be locked");
 }
 
-for (const unit of UNITS.filter((u) => u.part === 3)) {
+for (const unit of UNITS.filter((u) => u.part >= 3)) {
   const list = unit.missions;
   if (list[0].mode !== "predict" || list.at(-1).mode !== "predict") errors.push(`${unit.id}: should open and close with a 🔮 predict mission`);
   list.forEach((mission, index) => {
@@ -48,5 +48,5 @@ if (errors.length) {
   console.error(errors.map((line) => `✗ ${line}`).join("\n"));
   process.exitCode = 1;
 } else {
-  console.log(`Validated ${predicts.length} 🔮 predict missions: each has exactly one right choice, every Part 3 unit opens and closes with one, and mission numbers stay the same.`);
+  console.log(`Validated ${predicts.length} 🔮 predict missions: each has exactly one right choice, every Part 3 and Part 4 unit opens and closes with one, and mission numbers stay the same.`);
 }

@@ -37,6 +37,7 @@ const boardOptions = (mission, index) => ({
   label: varLabel,
   start: Array.isArray(mission.varStart) ? mission.varStart[index] : mission.varStart ?? {},
   marks: mission.ask?.marks,
+  look: mission.look ?? null,
 });
 
 function setResult(text, tone = "") {
@@ -49,6 +50,7 @@ function renderStaticText() {
   document.title = t("pageTitle");
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     el.textContent = t(el.dataset.i18n);
+    if (el.parentElement.classList.contains("btn")) el.parentElement.title = el.textContent; // shown when only the icon fits
   });
   document.querySelectorAll("[data-lang]").forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.lang === lang));

@@ -99,6 +99,8 @@ export function runMap(program, level, rows, index = 0) {
     }
     if (tok === "len") return s.list.length;
     if (tok in s.vars) return s.vars[tok];
+    // Part 4: "-name" takes a variable away (change by − variable).
+    if (tok.startsWith?.("-") && tok.slice(1) in s.vars) return -s.vars[tok.slice(1)];
     throw new Error(`Unknown value "${tok}".`);
   };
   const compare = (node, ctx) => COMPARE[node.cmp](value(node.var, ctx, node.id), value(node.value, ctx, node.id));
@@ -240,6 +242,8 @@ export function runMap(program, level, rows, index = 0) {
   if (win.exactGems != null && s.picked.size !== win.exactGems) return finish(false, "exactGems");
   if (win.exactGems == null && s.picked.size < map.gems.size) return finish(false, "missedGems");
   if (win.maxMoves != null && s.moves > win.maxMoves) return finish(false, "tooManyMoves", { want: win.maxMoves, said: s.moves });
+  const stopAt = pickFor(win.stopAt, index);
+  if (stopAt != null && s.x !== stopAt) return finish(false, "wrongStop", { want: stopAt - map.start.x, said: s.x - map.start.x });
   const wantVars = pickFor(level.wantVars, index);
   if (wantVars && Object.entries(wantVars).some(([name, want]) => s.vars[name] !== want)) return finish(false, "wrongVars");
   if (level.expect) {

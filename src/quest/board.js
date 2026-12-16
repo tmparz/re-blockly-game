@@ -18,7 +18,14 @@ export function createBoard(element) {
   let robot = null;
   let bubble = null;
   let badges = null;
-  let options = { badges: [], list: null, label: (name) => name, start: {}, marks: null };
+  let options = { badges: [], list: null, label: (name) => name, start: {}, marks: null, look: null };
+  let chart = null;
+  // Part 4 "look": a gem icon, numbers shown as letters (1 = A) or as picture codes, and a bar chart of some variables.
+  const show = (value) => {
+    const look = options.look ?? {};
+    if (look.letters && value >= 1 && value <= 26) return `${value}=${String.fromCharCode(64 + value)}`;
+    return look.icons?.[value] ?? value;
+  };
 
   function place(x, y, rot) {
     robot.style.setProperty("--x", x);
@@ -36,12 +43,12 @@ export function createBoard(element) {
       for (let x = 0; x < map.w; x += 1) {
         const cell = document.createElement("div");
         const ch = rows[y][x] ?? " ";
-        cell.className = ch === "#" ? "cell wall" : ch === " " ? "cell void" : "cell floor";
+        cell.className = ch === "#" ? "cell wall" : ch === " " ? "cell void" : ch === "|" ? "cell floor tick" : "cell floor";
         if (map.goal && map.goal.x === x && map.goal.y === y) cell.insertAdjacentHTML("beforeend", '<span class="goal">🏁</span>');
         const mark = Object.entries(options.marks ?? {}).find(([, [mx, my]]) => mx === x && my === y)?.[0];
         if (mark) cell.insertAdjacentHTML("beforeend", `<span class="mark">${mark}</span>`);
         if (map.gems.has(key(x, y))) {
-          cell.insertAdjacentHTML("beforeend", `<span class="gem" data-gem="${key(x, y)}">💎</span>`);
+          cell.insertAdjacentHTML("beforeend", `<span class="gem" data-gem="${key(x, y)}">${options.look?.gem ?? "💎"}</span>`);
         }
         element.append(cell);
       }
@@ -55,14 +62,35 @@ export function createBoard(element) {
     badges.className = "counter-badge";
     badges.hidden = !options.badges.length && !options.list;
     element.append(badges);
+    element.parentElement?.querySelector(".data-chart")?.remove();
+    chart = options.look?.chart ? document.createElement("div") : null;
+    if (chart) {
+      chart.className = "data-chart";
+      element.after(chart);
+    }
     reset();
   }
 
   // Shows each variable's value, and the list in [brackets] when the mission has one.
   function setBadges(vars = options.start, list = options.list) {
     const parts = options.badges.map((name) => `${options.label(name)} ${vars[name] ?? 0}`);
-    if (options.list) parts.push(`📦 [${(list ?? []).join(", ")}]`);
-    badges.textContent = parts.join("  ·  ");
+    if (options.list) parts.push(`📦 [${(list ?? []).map(show).join(", ")}]`);
+    // One chip per value, so a long list wraps onto a new line instead of being cut off.
+    badges.replaceChildren(...parts.map((text) => Object.assign(document.createElement("span"), { textContent: text })));
+    // The chips start 14px above the board's bottom edge and the wrap leaves 18px below it.
+    element.parentElement?.style.setProperty("--badge-room", `${Math.max(0, badges.offsetHeight - 32)}px`);
+    if (chart) drawChart(vars);
+  }
+
+  // One bar per variable, so students see the data they counted as a bar graph.
+  function drawChart(vars) {
+    const names = options.look.chart;
+    const top = Math.max(5, ...names.map((name) => vars[name] ?? 0));
+    chart.innerHTML = names.map((name) => {
+      const value = vars[name] ?? 0;
+      return `<div class="bar-col"><span class="bar-value">${value}</span><span class="bar" style="--h:${(value / top) * 100}%"></span><span class="bar-label"></span></div>`;
+    }).join("");
+    chart.querySelectorAll(".bar-label").forEach((el, index) => { el.textContent = options.label(names[index]); });
   }
 
   function reset() {
@@ -80,7 +108,8 @@ export function createBoard(element) {
     setBadges(frame.vars, frame.list);
     if (frame.kind === "pick") element.querySelector(`[data-gem="${frame.gem}"]`)?.classList.add("taken");
     if (frame.kind === "say") {
-      bubble.textContent = `💬 ${frame.value}`;
+      const said = typeof frame.value === "number" ? show(frame.value) : options.look ? `[${frame.list.map(show).join(", ")}]` : frame.value;
+      bubble.textContent = `💬 ${said}`;
       bubble.hidden = false;
     }
     if (frame.kind === "bump") {

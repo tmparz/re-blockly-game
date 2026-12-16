@@ -19,6 +19,7 @@ const files = [
   "quest.html",
   "course.html",
   "course-advanced.html",
+  "course-part4.html",
   "book-functions.html",
 ];
 const directories = ["src", "styles", "bird-game", "blockly-games"];

@@ -11,11 +11,12 @@ const button = (className, onClick) => {
 };
 const starsOf = (missions, stars) => missions.filter((m) => !m.extra).reduce((sum, m) => sum + (stars[m.id] ?? 0), 0);
 
-// The dark button switches between Part 2 and Part 3.
+// The dark button moves on to the next course part (2 → 3 → 4 → 2).
 export function renderUnitTabs(root, { units, current, stars, onSelect }) {
   root.innerHTML = "";
   const part = units[current].part;
-  const other = part === 2 ? 3 : 2;
+  const parts = [...new Set(units.map((unit) => unit.part))];
+  const other = parts[(parts.indexOf(part) + 1) % parts.length];
   const toggle = button("unit-tab part-switch", () => onSelect(units.findIndex((unit) => unit.part === other), 0));
   toggle.textContent = t(`part${part}`);
   toggle.title = t("switchPart", { name: t(`part${other}`) });
@@ -24,10 +25,13 @@ export function renderUnitTabs(root, { units, current, stars, onSelect }) {
     if (unit.part !== part) return;
     const tab = button("unit-tab", () => onSelect(index, 0));
     tab.setAttribute("aria-pressed", String(index === current));
-    tab.innerHTML = `<span class="unit-icon">${unit.icon}</span><span><strong class="full"></strong><strong class="short"></strong><small></small></span>`;
+    tab.innerHTML = `<span class="unit-icon">${unit.icon}</span><span><strong class="full"></strong><strong class="short"></strong><small><span class="concept"></span><span class="tab-stars"></span></small></span>`;
     tab.querySelector(".full").textContent = pick(unit.title);
     tab.querySelector(".short").textContent = pick(unit.short);
-    tab.querySelector("small").textContent = `${pick(unit.concept)} · ⭐ ${starsOf(unit.missions, stars)}/${unit.missions.filter((m) => !m.extra).length * 3}`;
+    // A long topic name is shortened with "…"; the stars always stay visible.
+    tab.querySelector(".concept").textContent = pick(unit.concept);
+    tab.querySelector(".tab-stars").textContent = `· ⭐ ${starsOf(unit.missions, stars)}/${unit.missions.filter((m) => !m.extra).length * 3}`;
+    tab.title = `${pick(unit.title)} · ${pick(unit.concept)}`;
     root.append(tab);
   });
 }

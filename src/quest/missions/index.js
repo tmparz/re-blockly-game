@@ -16,6 +16,12 @@ import { LISTS_PATH, lists } from "./lists.js";
 import { ALGORITHMS_PATH, algorithms } from "./algorithms.js";
 import { MASTERS_PATH, masters } from "./masters.js";
 import { PREDICT } from "./predict.js";
+import { PREDICT_PART4 } from "./predict-part4.js";
+import { ARRAYS_PATH, arrays } from "./arrays.js";
+import { FENCES_PATH, fences } from "./fences.js";
+import { DATA_PATH, data } from "./data.js";
+import { SECRETS_PATH, secrets } from "./secrets.js";
+import { FRACTIONS_PATH, fractions } from "./fractions.js";
 import { countMaker, levelMaker } from "./maker.js";
 
 // Orders a pool of missions by a learning path, adding each mission's tier and lesson.
@@ -37,10 +43,15 @@ const variableMissions = followPath("variables", variables, VARIABLES_PATH);
 const listMissions = followPath("lists", lists, LISTS_PATH);
 const algorithmMissions = followPath("algorithms", algorithms, ALGORITHMS_PATH);
 const masterMissions = followPath("masters", masters, MASTERS_PATH);
+const arrayMissions = followPath("arrays", arrays, ARRAYS_PATH);
+const fenceMissions = followPath("fences", fences, FENCES_PATH);
+const dataMissions = followPath("data", data, DATA_PATH);
+const secretMissions = followPath("secrets", secrets, SECRETS_PATH);
+const fractionMissions = followPath("fractions", fractions, FRACTIONS_PATH);
 
-// Part 3 units open and close with a 🔮 predict mission.
+// Part 3 and Part 4 units open and close with a 🔮 predict mission.
 const withPredict = (unitId, missions) => {
-  const [first, last] = PREDICT[unitId] ?? [];
+  const [first, last] = PREDICT[unitId] ?? PREDICT_PART4[unitId] ?? [];
   return [first, ...missions, last].filter(Boolean);
 };
 
@@ -131,6 +142,52 @@ export const UNITS = [
     short: { en: "Masters", zh: "大師" },
     concept: { en: "Return values & recursion", zh: "回傳值與遞迴" },
     missions: withPredict("masters", masterMissions).map(decorate("masters")),
+  },
+  // Part 4 (Code Explorers): coding meets Grade 3 math, data and online safety.
+  {
+    id: "arrays",
+    part: 4,
+    icon: "🌱",
+    title: { en: "Array Garden", zh: "陣列花園" },
+    short: { en: "Arrays", zh: "陣列" },
+    concept: { en: "Multiplication & area", zh: "乘法與面積" },
+    missions: withPredict("arrays", arrayMissions).map(decorate("arrays")),
+  },
+  {
+    id: "fences",
+    part: 4,
+    icon: "📏",
+    title: { en: "Fence Builder", zh: "圍籬工程" },
+    short: { en: "Fences", zh: "圍籬" },
+    concept: { en: "Perimeter", zh: "周長" },
+    missions: withPredict("fences", fenceMissions).map(decorate("fences")),
+  },
+  {
+    id: "data",
+    part: 4,
+    icon: "📊",
+    title: { en: "Data Detective", zh: "資料偵探" },
+    short: { en: "Data", zh: "資料" },
+    concept: { en: "Tallies & bar graphs", zh: "計數與長條圖" },
+    missions: withPredict("data", dataMissions).map(decorate("data")),
+  },
+  {
+    id: "secrets",
+    part: 4,
+    icon: "🔐",
+    title: { en: "Secret Messages", zh: "密碼信差" },
+    short: { en: "Secrets", zh: "密碼" },
+    concept: { en: "Codes & online safety", zh: "編碼與網路安全" },
+    missions: withPredict("secrets", secretMissions).map(decorate("secrets")),
+  },
+  {
+    id: "fractions",
+    part: 4,
+    icon: "🍕",
+    title: { en: "Fraction Path", zh: "分數小路" },
+    short: { en: "Fractions", zh: "分數" },
+    concept: { en: "Fractions on a number line", zh: "數線上的分數" },
+    missions: withPredict("fractions", fractionMissions).map(decorate("fractions")),
   },
 ];
 

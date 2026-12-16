@@ -19,6 +19,14 @@ export const VAR_LABELS = {
   beat: ["🔀", "switch", "開關"],
   found: ["🔍", "found", "找到了"],
   where: ["📍", "position", "位置"],
+  // Part 4: math, data and secret messages.
+  rows: ["↕️", "rows", "排數"], cols: ["↔️", "flowers per row", "每排幾朵"], flowers: ["🌷", "flowers", "花朵數"],
+  length: ["📏", "length", "長"], width: ["📐", "width", "寬"], area: ["🟩", "area", "面積"], perimeter: ["🧱", "perimeter", "周長"],
+  apples: ["🍎", "apples", "蘋果"], bananas: ["🍌", "bananas", "香蕉"], grapes: ["🍇", "grapes", "葡萄"],
+  diff: ["➖", "difference", "相差"], low: ["🔻", "smallest", "最小值"],
+  key: ["🔑", "key", "密鑰"], letter: ["🔤", "letter", "字母"], guess: ["🤔", "guess", "猜的數"], secret: ["🔒", "secret", "密碼"],
+  tries: ["🔁", "tries", "試的次數"], dial: ["🎚️", "dial size", "轉盤大小"], dialA: ["🅰️", "dial A", "轉盤 A"], dialB: ["🅱️", "dial B", "轉盤 B"],
+  size: ["📏", "part size", "每段長"], take: ["⬆️", "top number", "分子"], parts: ["🍕", "parts", "段數"],
 };
 const TOKEN_LABELS = {
   c: ["🔢", "counter", "計數器"],
@@ -31,17 +39,21 @@ const label = ([icon, en, zh]) => `${icon} ${L(en, zh)}`;
 export const varLabel = (name) => label(VAR_LABELS[name] ?? TOKEN_LABELS[name] ?? ["❔", name, name]);
 
 // What the current mission offers in its dropdowns (set by the app before the workspace loads).
-let context = { vars: ["counter"], tokens: [] };
+let context = { vars: ["counter"], tokens: [], minus: [], gem: "💎" };
 export function setMissionContext(mission) {
-  context = { vars: mission.vars?.length ? mission.vars : ["counter"], tokens: mission.tokens ?? [] };
+  context = { vars: mission.vars?.length ? mission.vars : ["counter"], tokens: mission.tokens ?? [], minus: mission.minus ?? [], gem: mission.look?.gem ?? "💎" };
 }
+// Part 4 maps hold 🌷, 🌼 or 🍓 instead of 💎, so the blocks name what is really on the map.
+export const gemIcon = () => context.gem;
+export const onGemLabel = () => (context.gem === "💎" ? L("on a gem 💎", "站在寶石上 💎") : L(`on a ${context.gem}`, `站在 ${context.gem} 上`));
 
 const numbers = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => [String(from + i), String(from + i)]);
 const named = (prefix = "") => [...context.vars, ...context.tokens].map((name) => [`${prefix}${varLabel(name)}`, name]);
 const varOptions = () => context.vars.map((name) => [varLabel(name), name]);
 const readableOptions = () => named();
 const valueOptions = () => [...numbers(0, 10), ...named()];
-const changeOptions = () => [["+1", "1"], ["-1", "-1"], ["+2", "2"], ["-2", "-2"], ...named("+ ")];
+const changeOptions = () => [["+1", "1"], ["-1", "-1"], ["+2", "2"], ["-2", "-2"], ...named("+ "),
+  ...context.minus.map((name) => [`− ${varLabel(name)}`, `-${name}`])];
 export const inputOptions = () => [...numbers(1, 9), [label(TOKEN_LABELS.c), "c"], ...named()];
 const CMP = () => [["=", "eq"], ["≠", "ne"], [">", "gt"], ["<", "lt"], ["≥", "ge"], ["≤", "le"]];
 const LOGIC = () => [[L("and", "而且"), "and"], [L("or", "或者"), "or"]];
@@ -49,7 +61,7 @@ export const SENSORS = () => [
   [L("path ahead ⬆️", "前方有路 ⬆️"), "pathAhead"],
   [L("path to the left ⬅️", "左邊有路 ⬅️"), "pathLeft"],
   [L("path to the right ➡️", "右邊有路 ➡️"), "pathRight"],
-  [L("on a gem 💎", "站在寶石上 💎"), "gemHere"],
+  [onGemLabel(), "gemHere"],
   [L("at the flag 🏁", "在旗子上 🏁"), "atGoal"],
 ];
 

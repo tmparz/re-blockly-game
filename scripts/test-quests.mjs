@@ -34,10 +34,17 @@ for (const mission of ALL_MISSIONS) {
 
   // Every variable or special value the solution uses must be offered in this mission's dropdowns.
   const offered = new Set([...(mission.vars ?? ["counter"]), ...(mission.tokens ?? []), "c"]);
+  const minus = new Set((mission.minus ?? []).map((name) => `-${name}`));
   const visit = (nodes) => nodes.forEach((node) => {
     for (const prop of ["var", "value", "n"]) {
-      if (typeof node[prop] === "string" && !offered.has(node[prop])) fail(mission, `uses "${node[prop]}" but its dropdowns do not offer it`);
+      const ok = offered.has(node[prop]) || (node.op === "changeVar" && prop === "value" && minus.has(node[prop]));
+      if (typeof node[prop] === "string" && !ok) fail(mission, `uses "${node[prop]}" but its dropdowns do not offer it`);
     }
+    // Typed numbers must be ones the dropdowns list, or Blockly would drop them.
+    const outOfRange = (n, low, high) => typeof n === "number" && (n < low || n > high || !Number.isInteger(n));
+    if (["setVar", "ifCmp", "ifElseCmp", "untilCmp", "addList", "report"].includes(node.op) && outOfRange(node.value, 0, 10)) fail(mission, `${node.op} uses ${node.value}, not in the 0–10 dropdown`);
+    if (node.op === "changeVar" && typeof node.value === "number" && ![1, -1, 2, -2].includes(node.value)) fail(mission, `changeVar uses ${node.value}`);
+    if (node.op === "repeat" && outOfRange(node.n, 2, 10)) fail(mission, `repeat uses ${node.n}`);
     visit(node.do ?? []);
     visit(node.else ?? []);
   });
