@@ -19,9 +19,17 @@ export const COUNTING_PATH = [
   ["count-7", "medium", { en: "Stop when you have enough, even if more are left.", zh: "數到夠了就停，就算後面還有。" }],
   // 🔴 Variables working with loops, ifs and functions
   ["var-8", "hard", { en: "Count down, and stop when you reach 0.", zh: "從大的數字倒數，數到 0 就停。" }],
+  ["life-1", "hard", { en: "Jump by 2 to share: the number of jumps is the number of friends.", zh: "一次跳 2 來分：跳了幾次，就是分給幾個人。" }],
+  ["life-2", "hard", { en: "The question decides the start: Robo counts too, so start at 1.", zh: "題目決定起始數字：Robo 自己也算，所以從 1 開始。" }],
+  ["life-3", "hard", { en: "Say inside the loop, right after \"change\", to count out loud.", zh: "把「說出」放進迴圈、緊接在「改變」後面，就能邊數邊說。" }],
   ["count-8", "hard", { en: "Count something that happens in \"else\".", zh: "數「否則」裡發生的事。" }],
   ["var-9", "hard", { en: "Choose exactly where \"change\" goes.", zh: "仔細決定「改變」要放在哪裡。" }],
   ["var-10", "hard", { en: "A function can count, too.", zh: "函式也可以幫忙數。" }],
-  ["count-9", "hard", { en: "Count while finding your way through a maze.", zh: "一邊走迷宮，一邊數。" }],
-  ["var-11", "hard", { en: "Use everything together.", zh: "全部學到的一起用。" }],
+  // ⭐ Everyday challenges: deeper ideas, one at a time
+  ["life-4", "challenge", { en: "One counter can go up AND down: + to earn, - to spend.", zh: "同一個計數器可以加也可以減：賺錢用 +，花錢用 -。" }],
+  ["life-5", "challenge", { en: "Say, then set back to 0, to count each group by itself.", zh: "先說出，再設回 0，就能一組一組分開數。" }],
+  ["life-6", "challenge", { en: "Count now, use the number later: it tells a loop how far to go.", zh: "現在數好，等一下再用：數字告訴迴圈要走多遠。" }],
+  ["count-9", "challenge", { en: "Count while finding your way through a maze.", zh: "一邊走迷宮，一邊數。" }],
+  ["var-11", "challenge", { en: "Functions, mazes and points together.", zh: "函式、迷宮和積分一起用。" }],
+  ["life-7", "challenge", { en: "Use everything together.", zh: "全部學到的一起用。" }],
 ];

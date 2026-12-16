@@ -12,7 +12,7 @@ const $ = (selector) => document.querySelector(selector);
 const SVG_NS = "http://www.w3.org/2000/svg";
 const PAD = 8;
 const L = (en, zh) => (lang === "zh" ? zh : en);
-const TIERS = { easy: "🟢", medium: "🟡", hard: "🔴" };
+const TIERS = { easy: "🟢", medium: "🟡", hard: "🔴", challenge: "⭐" };
 
 function el(tag, className, text) {
   const node = document.createElement(tag);

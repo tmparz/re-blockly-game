@@ -1,7 +1,7 @@
 import { UNITS, missionNumber, missionParam } from "./missions/index.js";
 import { evaluate } from "./engine.js";
 import { countBlocks, programFromState, stateFromDsl } from "./program.js";
-import { defineQuestBlocks, quickItems, setFunctionNames } from "./blocks.js";
+import { defineQuestBlocks, quickItems, setChangeChoices, setFunctionNames } from "./blocks.js";
 import { setMissionContext, varLabel } from "./blocks-advanced.js";
 import { askConfirm, describeFailure } from "./ui.js";
 import { createRunner } from "./runner.js";
@@ -136,6 +136,7 @@ function selectMission(unitIndex, missionIndex) {
   setResult(t("ready"));
 
   setFunctionNames(mission.functions);
+  setChangeChoices(mission.changes);
   setMissionContext(mission);
   quickAdd.setItems(quickItems(mission));
   if (isPredict(mission)) predictUI.show(mission);
