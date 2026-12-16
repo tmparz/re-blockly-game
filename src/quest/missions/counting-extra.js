@@ -176,8 +176,8 @@ export const countingExtra = [
     id: "var-11",
     title: { en: "Grand Treasure Tour", zh: "尋寶大冒險" },
     story: {
-      en: "Boss mission! Twisty paths, and every gem is worth 2 points. Write a \"smart walk\" function and a \"count gem\" function, then report the score on all three maps.",
-      zh: "魔王關！路會轉來轉去，每顆寶石值 2 分。寫一個「聰明走」函式和一個「撿起並數」函式，在三張地圖都報對分數。",
+      en: "Big treasure hunt! Twisty paths, and every gem is worth 2 points. Write a \"smart walk\" function and a \"count gem\" function, then report the score on all three maps.",
+      zh: "尋寶大任務！路會轉來轉去，每顆寶石值 2 分。寫一個「聰明走」函式和一個「撿起並數」函式，在三張地圖都報對分數。",
     },
     hint: {
       en: "smart walk: path ahead → move, else (path left → left, else right). Main: set 0, repeat until 🏁 (smart walk, if on a gem → count gem), say.",

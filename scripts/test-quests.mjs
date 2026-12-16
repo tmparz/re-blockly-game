@@ -60,6 +60,19 @@ for (const mission of ALL_MISSIONS) {
   }
   if (mission.maxBlocks < countBlocks(solution)) fail(mission, "maxBlocks is below solution size");
 
+  // "change counter" amounts must be in this mission's dropdown; listed mistakes must not pass.
+  const changes = mission.changes ?? [1, -1, 2];
+  const visitChange = (nodes) => nodes.forEach((node) => {
+    if (node.op === "change" && !changes.includes(node.n)) fail(mission, `change by ${node.n} is not in its dropdown`);
+    visitChange(node.do ?? []);
+    visitChange(node.else ?? []);
+  });
+  visitChange(solution.main);
+  Object.values(solution.defs).forEach(visitChange);
+  (mission.mistakes ?? []).forEach((wrong, index) => {
+    if (evaluate(programFromState(stateFromDsl(wrong)), mission).ok) fail(mission, `mistake ${index + 1} passes`);
+  });
+
   // Counting Robots: the solution without its "set counter" blocks must fail with counterNotSet.
   if (mission.unit === "counting" && used.change) {
     if (!mission.mustSetCounter) fail(mission, "counting mission must set mustSetCounter");
