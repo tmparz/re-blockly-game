@@ -14,7 +14,7 @@ const HI = [8, 9];
 const CAT = [3, 1, 20];
 const shift = (list, by) => list.map((n) => n + by);
 const lock = [set("guess", 0), set("tries", 1), until("guess", "secret", [add("guess"), add("tries")]), say("tries")];
-const dials = [set("tries", 0), set("dialA", 0), until("dialA", "size", [add("dialA"), set("dialB", 0), until("dialB", "size", [add("dialB"), add("tries")])]), say("tries")];
+const dials = [set("tries", 0), set("dialA", 0), until("dialA", "dial", [add("dialA"), set("dialB", 0), until("dialB", "dial", [add("dialB"), add("tries")])]), say("tries")];
 
 export const secrets = [
   {
@@ -24,7 +24,7 @@ export const secrets = [
       en: "In our secret code, A = 1, B = 2, C = 3 … Z = 26. Walk past each number, put it in 🔤 letter and say it. Watch the bubble turn numbers into letters!",
       zh: "在我們的密碼裡，A = 1、B = 2、C = 3 …… Z = 26。走過每個數字，把它放進 🔤 字母再說出來。看對話框把數字變成字母！",
     },
-    hint: { en: "For each item (move, set 🔤 to 📦 item, say 🔤).", zh: "對每個項目（前進，🔤 設為 📦 項目，說出 🔤）。" },
+    hint: { en: "For each item (move, set 🔤 letter to 📦 item, say 🔤 letter).", zh: "對每個項目（前進，🔤 字母 設為 📦 項目，說出 🔤 字母）。" },
     maps: [hall(HI), hall(CAT)],
     lists: [HI, CAT],
     blocks: BLOCKS,
@@ -43,7 +43,7 @@ export const secrets = [
       en: "This message was hidden by adding 1 to every letter (A became B). Undo it: take 1 away from each letter before Robo says it.",
       zh: "這則訊息把每個字母都加了 1（A 變成 B）。把它還原：Robo 說出每個字母之前，先減 1。",
     },
-    hint: { en: "For each item (move, 🔤 = 📦 item, 🔤 −1, say 🔤).", zh: "對每個項目（前進，🔤 = 📦 項目，🔤 −1，說出 🔤）。" },
+    hint: { en: "For each item (move, 🔤 letter = 📦 item, 🔤 letter −1, say 🔤 letter).", zh: "對每個項目（前進，🔤 字母 = 📦 項目，🔤 字母 −1，說出 🔤 字母）。" },
     maps: [hall(shift(HI, 1)), hall([5, 16, 8])],
     lists: [shift(HI, 1), [5, 16, 8]],
     blocks: BLOCKS,
@@ -59,10 +59,10 @@ export const secrets = [
     id: "sm-3",
     title: { en: "Use the Key", zh: "用密鑰解碼" },
     story: {
-      en: "Each message has its own 🔑 key: every letter was moved forward by 🔑. Take 🔑 away from each letter to read it.",
-      zh: "每則訊息都有自己的 🔑 密鑰：每個字母都往後移了 🔑 格。每個字母減掉 🔑，就能讀出來。",
+      en: "Each message has its own 🔑 key: every letter was moved forward by the 🔑 key. Take the 🔑 key away from each letter to read it.",
+      zh: "每則訊息都有自己的 🔑 密鑰：每個字母都往後移了 🔑 密鑰 那麼多格。每個字母減掉 🔑 密鑰，就能讀出來。",
     },
-    hint: { en: "Change 🔤 by − 🔑.", zh: "🔤 改變 − 🔑。" },
+    hint: { en: "Change 🔤 letter by − 🔑 key.", zh: "🔤 字母 改變 − 🔑 密鑰。" },
     maps: [hall(shift(HI, 2)), hall(shift(CAT, 3))],
     lists: [shift(HI, 2), shift(CAT, 3)],
     varStart: [{ key: 2 }, { key: 3 }],
@@ -81,9 +81,9 @@ export const secrets = [
     title: { en: "Write a Secret", zh: "寫一則密碼" },
     story: {
       en: "Now YOU hide a message! Move every letter forward by the 🔑 key, so only a friend who knows the key can read it.",
-      zh: "換你藏訊息了！把每個字母往後移 🔑 格，只有知道密鑰的朋友才讀得懂。",
+      zh: "換你藏訊息了！把每個字母往後移 🔑 密鑰 那麼多格，只有知道密鑰的朋友才讀得懂。",
     },
-    hint: { en: "Change 🔤 by + 🔑.", zh: "🔤 改變 + 🔑。" },
+    hint: { en: "Change 🔤 letter by + 🔑 key.", zh: "🔤 字母 改變 + 🔑 密鑰。" },
     maps: [hall([19, 21, 14]), hall([6, 21, 14])],
     lists: [[19, 21, 14], [6, 21, 14]],
     varStart: [{ key: 2 }, { key: 3 }],
@@ -104,7 +104,7 @@ export const secrets = [
       en: "🐞 Robo tries to read the secret, but the words get even stranger! It moves the letters the wrong way. Find the bug.",
       zh: "🐞 Robo 想讀出密碼，結果字變得更奇怪了！它把字母往錯的方向移。找出蟲在哪裡。",
     },
-    hint: { en: "To undo \"+ 🔑\" you need \"− 🔑\".", zh: "要還原「+ 🔑」，就要用「− 🔑」。" },
+    hint: { en: "To undo \"+ 🔑 key\" you need \"− 🔑 key\".", zh: "要還原「+ 🔑 密鑰」，就要用「− 🔑 密鑰」。" },
     maps: [hall([10, 7, 14, 14, 17]), hall([26, 6, 20])],
     lists: [[10, 7, 14, 14, 17], [26, 6, 20]],
     varStart: [{ key: 2 }, { key: 1 }],
@@ -122,10 +122,10 @@ export const secrets = [
     id: "sm-6",
     title: { en: "Crack the Lock", zh: "破解密碼鎖" },
     story: {
-      en: "A lock has a 🔒 secret number. Robo tries 🤔 0 first, then 1, 2, 3 … until the lock opens. Count every 🔁 try, including the one that opens it.",
-      zh: "密碼鎖有一個 🔒 祕密數字。Robo 先試 🤔 0，再試 1、2、3 …… 直到鎖打開。每一次 🔁 嘗試都要數，打開的那一次也算。",
+      en: "A lock has a 🔒 secret number. Robo's 🤔 guess starts at 0, then 1, 2, 3 … until the lock opens. Count every try in 🔁 tries, including the one that opens it.",
+      zh: "密碼鎖有一個 🔒 密碼。Robo 的 🤔 猜的數 從 0 開始，再試 1、2、3 …… 直到鎖打開。每試一次，🔁 試的次數 就 +1，打開的那一次也算。",
     },
-    hint: { en: "🤔 = 0, 🔁 = 1 → repeat until 🤔 = 🔒 (🤔 +1, 🔁 +1) → say 🔁.", zh: "🤔 = 0，🔁 = 1 → 重複直到 🤔 = 🔒（🤔 +1，🔁 +1）→ 說出 🔁。" },
+    hint: { en: "🤔 guess = 0 and 🔁 tries = 1, because trying 0 is already one try → repeat until 🤔 guess = 🔒 secret (🤔 guess +1, 🔁 tries +1) → say 🔁 tries.", zh: "🤔 猜的數 = 0，🔁 試的次數 = 1，因為試 0 已經算一次 → 重複直到 🤔 猜的數 = 🔒 密碼（🤔 猜的數 +1，🔁 試的次數 +1）→ 說出 🔁 試的次數。" },
     maps: [[">G"], [">G"], [">G"]],
     varStart: [{ secret: 3 }, { secret: 7 }, { secret: 0 }],
     blocks: ["move", "setVar", "changeVar", "sayVar", "untilCmp"],
@@ -139,17 +139,17 @@ export const secrets = [
     id: "sm-7",
     title: { en: "Two Dials", zh: "兩個轉盤" },
     story: {
-      en: "This lock has TWO dials, 🅰️ and 🅱️, each going from 1 to 📏 size. For every number on 🅰️, Robo tries every number on 🅱️. How many 🔁 tries is that?",
-      zh: "這個鎖有「兩個」轉盤 🅰️ 和 🅱️，每個都從 1 轉到 📏 大小。🅰️ 的每一個數字，Robo 都要把 🅱️ 的每個數字試一遍。總共要試幾 🔁 次？",
+      en: "This lock has TWO dials, 🅰️ dial A and 🅱️ dial B. Each one goes from 1 to 🎚️ dial size. For every number on dial A, Robo tries every number on dial B. How many 🔁 tries is that?",
+      zh: "這個鎖有「兩個」轉盤：🅰️ 轉盤 A 和 🅱️ 轉盤 B，每個都從 1 轉到 🎚️ 轉盤大小。轉盤 A 的每一個數字，Robo 都要把轉盤 B 的每個數字試一遍。總共要試幾次（🔁 試的次數）？",
     },
-    hint: { en: "Put a loop inside a loop: until 🅰️ = 📏 (🅰️ +1, 🅱️ = 0, until 🅱️ = 📏 (🅱️ +1, 🔁 +1)).", zh: "迴圈裡面再放一個迴圈：直到 🅰️ = 📏（🅰️ +1，🅱️ = 0，直到 🅱️ = 📏（🅱️ +1，🔁 +1））。" },
+    hint: { en: "Put a loop inside a loop: until 🅰️ dial A = 🎚️ dial size (🅰️ dial A +1, 🅱️ dial B = 0, until 🅱️ dial B = 🎚️ dial size (🅱️ dial B +1, 🔁 tries +1)).", zh: "迴圈裡面再放一個迴圈：直到 🅰️ 轉盤 A = 🎚️ 轉盤大小（🅰️ 轉盤 A +1，🅱️ 轉盤 B = 0，直到 🅱️ 轉盤 B = 🎚️ 轉盤大小（🅱️ 轉盤 B +1，🔁 試的次數 +1））。" },
     maps: [[">G"], [">G"], [">G"]],
-    varStart: [{ size: 2 }, { size: 3 }, { size: 4 }],
+    varStart: [{ dial: 2 }, { dial: 3 }, { dial: 4 }],
     blocks: ["move", "setVar", "changeVar", "sayVar", "untilCmp"],
-    vars: ["tries", "dialA", "dialB", "size"],
+    vars: ["tries", "dialA", "dialB", "dial"],
     expect: "wants",
     wants: [4, 9, 16],
-    starter: { main: ["move", set("tries", 0), set("dialA", 0), until("dialA", "size", [add("dialA"), add("tries")]), say("tries")] },
+    starter: { main: ["move", set("tries", 0), set("dialA", 0), until("dialA", "dial", [add("dialA"), add("tries")]), say("tries")] },
     solution: { main: ["move", ...dials] },
   },
   {

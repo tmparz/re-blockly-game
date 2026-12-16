@@ -15,7 +15,7 @@ export const PREDICT_PART4 = {
     predict({
       id: "ar-p1",
       title: { en: "Guess: 4 Rows of 3", zh: "猜猜看：4 排，每排 3 個" },
-      story: { en: "↔️ is 3. Robo adds ↔️ to 🧮 total until 🔢 counter reaches 4. What does it say?", zh: "↔️ 是 3。Robo 一直把 ↔️ 加進 🧮 總和，直到 🔢 計數器變成 4。它會說幾？" },
+      story: { en: "Each row has 3 flowers (↔️ flowers per row = 3). Robo adds ↔️ flowers per row to the 🧮 total until the 🔢 counter reaches 4. What does it say?", zh: "每排有 3 朵花（↔️ 每排幾朵 = 3）。Robo 一直把 ↔️ 每排幾朵 加進 🧮 總和，直到 🔢 計數器 變成 4。它會說幾？" },
       hint: { en: "3, 6, 9, … how many times?", zh: "3、6、9 …… 加了幾次？" },
       lesson: { en: "4 groups of 3 = 4 × 3.", zh: "4 組 3 個 = 4 × 3。" },
       maps: [[">."]],
@@ -28,7 +28,7 @@ export const PREDICT_PART4 = {
     predict({
       id: "ar-p2",
       title: { en: "Guess: The Area", zh: "猜猜看：面積" },
-      story: { en: "📏 length is 5. Robo adds 📏 to 🟩 area 3 times. What does it say?", zh: "📏 長是 5。Robo 把 📏 加進 🟩 面積 3 次。它會說幾？" },
+      story: { en: "📏 length is 5. Robo adds 📏 length to the 🟩 area 3 times. What does it say?", zh: "📏 長是 5。Robo 把 📏 長 加進 🟩 面積 3 次。它會說幾？" },
       hint: { en: "5 + 5 + 5.", zh: "5 + 5 + 5。" },
       lesson: { en: "A 5 by 3 rectangle has area 15.", zh: "長 5、寬 3 的長方形，面積是 15。" },
       maps: [[">."]],
@@ -55,7 +55,7 @@ export const PREDICT_PART4 = {
     predict({
       id: "fb-p2",
       title: { en: "Guess: Length + Width, Twice", zh: "猜猜看：長加寬，兩次" },
-      story: { en: "📏 length is 5 and 📐 width is 2. Robo repeats 2 times: 🧱 + 📏, 🧱 + 📐. What does it say?", zh: "📏 長是 5，📐 寬是 2。Robo 重複 2 次：🧱 + 📏、🧱 + 📐。它會說幾？" },
+      story: { en: "📏 length is 5 and 📐 width is 2. Robo repeats 2 times: 🧱 perimeter + 📏 length, 🧱 perimeter + 📐 width. What does it say?", zh: "📏 長是 5，📐 寬是 2。Robo 重複 2 次：🧱 周長 + 📏 長、🧱 周長 + 📐 寬。它會說幾？" },
       hint: { en: "5 + 2 + 5 + 2.", zh: "5 + 2 + 5 + 2。" },
       lesson: { en: "Rectangle perimeter = 2 × length + 2 × width.", zh: "長方形周長 = 2 × 長 + 2 × 寬。" },
       maps: [[">."]],
@@ -70,7 +70,7 @@ export const PREDICT_PART4 = {
     predict({
       id: "dd-p1",
       title: { en: "Guess: Apple Votes", zh: "猜猜看：蘋果票" },
-      story: { en: "The votes are [🍎, 🍌, 🍎, 🍇, 🍎] (1 = 🍎). Robo adds 1 to 🍎 for every 1. What does it say?", zh: "投票結果是 [🍎, 🍌, 🍎, 🍇, 🍎]（1 = 🍎）。每看到 1，Robo 就讓 🍎 +1。它會說幾？" },
+      story: { en: "The votes are [🍎, 🍌, 🍎, 🍇, 🍎] (1 = 🍎). Robo adds 1 to 🍎 apples for every 1. What does it say?", zh: "投票結果是 [🍎, 🍌, 🍎, 🍇, 🍎]（1 = 🍎）。每看到 1，Robo 就讓 🍎 蘋果 +1。它會說幾？" },
       hint: { en: "Count the 1s.", zh: "數數看有幾個 1。" },
       lesson: { en: "A tally counts one kind of answer.", zh: "計數是數同一種答案有幾個。" },
       maps: [[">."]],
@@ -85,7 +85,7 @@ export const PREDICT_PART4 = {
     predict({
       id: "dd-p2",
       title: { en: "Guess: How Many More", zh: "猜猜看：多幾票" },
-      story: { en: "🍎 has 7 votes and 🍌 has 3. ➖ is set to 🍎, then changed by − 🍌. What does Robo say?", zh: "🍎 有 7 票，🍌 有 3 票。➖ 設為 🍎，再改變 − 🍌。Robo 會說幾？" },
+      story: { en: "🍎 apples has 7 votes and 🍌 bananas has 3. ➖ difference is set to 🍎 apples, then changed by − 🍌 bananas. What does Robo say?", zh: "🍎 蘋果 有 7 票，🍌 香蕉 有 3 票。➖ 相差 設為 🍎 蘋果，再改變 − 🍌 香蕉。Robo 會說幾？" },
       hint: { en: "7 − 3.", zh: "7 − 3。" },
       lesson: { en: "\"How many more\" is a subtraction.", zh: "「多幾個」是減法。" },
       maps: [[">."]],
@@ -102,7 +102,7 @@ export const PREDICT_PART4 = {
     predict({
       id: "sm-p1",
       title: { en: "Guess: Decode One Letter", zh: "猜猜看：解開一個字母" },
-      story: { en: "🔤 letter is 11 (K) and the 🔑 key is 3. Robo changes 🔤 by − 🔑. What does it say?", zh: "🔤 字母是 11（K），🔑 密鑰是 3。Robo 讓 🔤 改變 − 🔑。它會說幾？" },
+      story: { en: "🔤 letter is 11 (K) and the 🔑 key is 3. Robo changes 🔤 letter by − 🔑 key. What does it say?", zh: "🔤 字母是 11（K），🔑 密鑰是 3。Robo 讓 🔤 字母 改變 − 🔑 密鑰。它會說幾？" },
       hint: { en: "11 − 3. Which letter is that?", zh: "11 − 3。那是哪個字母？" },
       lesson: { en: "Decoding takes the key away.", zh: "解碼要把密鑰減回去。" },
       maps: [[">."]],
@@ -117,7 +117,7 @@ export const PREDICT_PART4 = {
     predict({
       id: "sm-p2",
       title: { en: "Guess: Two Small Dials", zh: "猜猜看：兩個小轉盤" },
-      story: { en: "Each dial goes from 1 to 2. For each number on 🅰️, Robo tries each number on 🅱️. How many 🔁 tries?", zh: "每個轉盤從 1 轉到 2。🅰️ 的每個數字，Robo 都把 🅱️ 的每個數字試一次。總共試幾 🔁 次？" },
+      story: { en: "Each dial goes from 1 to 2. For each number on 🅰️ dial A, Robo tries each number on 🅱️ dial B. How many 🔁 tries?", zh: "每個轉盤從 1 轉到 2。🅰️ 轉盤 A 的每個數字，Robo 都把 🅱️ 轉盤 B 的每個數字試一次。總共試幾 🔁 次？" },
       hint: { en: "1-1, 1-2, 2-1, 2-2.", zh: "1-1、1-2、2-1、2-2。" },
       lesson: { en: "A loop inside a loop multiplies.", zh: "迴圈裡的迴圈，次數會相乘。" },
       maps: [[">."]],

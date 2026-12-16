@@ -20,13 +20,13 @@ export const VAR_LABELS = {
   found: ["🔍", "found", "找到了"],
   where: ["📍", "position", "位置"],
   // Part 4: math, data and secret messages.
-  rows: ["↕️", "rows", "排數"], cols: ["↔️", "in each row", "每排幾個"], flowers: ["🌷", "flowers", "花朵數"],
+  rows: ["↕️", "rows", "排數"], cols: ["↔️", "flowers per row", "每排幾朵"], flowers: ["🌷", "flowers", "花朵數"],
   length: ["📏", "length", "長"], width: ["📐", "width", "寬"], area: ["🟩", "area", "面積"], perimeter: ["🧱", "perimeter", "周長"],
   apples: ["🍎", "apples", "蘋果"], bananas: ["🍌", "bananas", "香蕉"], grapes: ["🍇", "grapes", "葡萄"],
   diff: ["➖", "difference", "相差"], low: ["🔻", "smallest", "最小值"],
   key: ["🔑", "key", "密鑰"], letter: ["🔤", "letter", "字母"], guess: ["🤔", "guess", "猜的數"], secret: ["🔒", "secret", "密碼"],
-  tries: ["🔁", "tries", "試的次數"], dialA: ["🅰️", "dial A", "轉盤 A"], dialB: ["🅱️", "dial B", "轉盤 B"],
-  size: ["📏", "part size", "每段長"], take: ["✂️", "parts to walk", "要走的段數"], parts: ["🍕", "parts", "段數"],
+  tries: ["🔁", "tries", "試的次數"], dial: ["🎚️", "dial size", "轉盤大小"], dialA: ["🅰️", "dial A", "轉盤 A"], dialB: ["🅱️", "dial B", "轉盤 B"],
+  size: ["📏", "part size", "每段長"], take: ["⬆️", "top number", "分子"], parts: ["🍕", "parts", "段數"],
 };
 const TOKEN_LABELS = {
   c: ["🔢", "counter", "計數器"],
