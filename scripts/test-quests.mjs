@@ -59,6 +59,18 @@ for (const mission of ALL_MISSIONS) {
     if (starter.ok) fail(mission, "starter program already passes");
   }
   if (mission.maxBlocks < countBlocks(solution)) fail(mission, "maxBlocks is below solution size");
+
+  // Counting Robots: the solution without its "set counter" blocks must fail with counterNotSet.
+  if (mission.unit === "counting" && used.change) {
+    if (!mission.mustSetCounter) fail(mission, "counting mission must set mustSetCounter");
+    const dropSet = (nodes) => nodes.filter((node) => node.op !== "set")
+      .map((node) => ({ ...node, ...(node.do && { do: dropSet(node.do) }), ...(node.else && { else: dropSet(node.else) }) }));
+    const noSet = { main: dropSet(solution.main), defs: Object.fromEntries(Object.entries(solution.defs).map(([name, body]) => [name, dropSet(body)])) };
+    const unset = evaluate(noSet, mission);
+    // "repeat until counter = 0" with an unset counter may skip the loop, so it fails before any "change".
+    const want = used.untilCount ? !unset.ok : unset.reason === "counterNotSet";
+    if (!want) fail(mission, `solution without "set counter" should fail with counterNotSet, got ${unset.reason}`);
+  }
 }
 
 if (errors.length) {

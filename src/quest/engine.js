@@ -63,6 +63,8 @@ export function runMap(program, level, rows, index = 0) {
   const vars = { counter: 0, ...Object.fromEntries((level.vars ?? []).map((name) => [name, 0])), ...pickFor(level.varStart, index) };
   const s = { ...map.start, rot: map.start.dir, picked: new Set(), vars, list: [...(level.lists?.[index] ?? [])],
     said: [], moves: 0, turns: 0, steps: 0, depth: 0, input: null };
+  // Counting Robots: "change counter" before any "set counter" is a mistake, even though the box starts at 0.
+  let counterSet = false;
   const frames = [];
   const push = (kind, id, extra = {}) => frames.push({
     kind, id, x: s.x, y: s.y, rot: s.rot, counter: s.vars.counter, vars: { ...s.vars }, list: [...s.list],
@@ -165,8 +167,14 @@ export function runMap(program, level, rows, index = 0) {
         s.said.push(s.vars.counter);
         push("say", node.id, { value: s.vars.counter });
         break;
-      case "set": setVar("counter", node.n, node.id); break;
-      case "change": setVar("counter", s.vars.counter + node.n, node.id); break;
+      case "set":
+        counterSet = true;
+        setVar("counter", node.n, node.id);
+        break;
+      case "change":
+        if (level.mustSetCounter && !counterSet) throw new Halt("counterNotSet", node.id);
+        setVar("counter", s.vars.counter + node.n, node.id);
+        break;
       case "repeat":
         for (let i = 0; i < node.n; i += 1) execList(node.do, ctx);
         break;

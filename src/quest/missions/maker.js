@@ -60,6 +60,7 @@ export const countMaker = {
   blocks: ["move", "left", "right", "pick", "until", "if", "ifElse", "set", "change", "say", "def", "call"],
   functions: ["walk", "countGem"],
   expect: "gems",
+  mustSetCounter: true, // friend levels copy this, so they need "set counter" first too
   require: { set: 1, change: 1, say: 1 },
   maxBlocks: 60,
   best: 999,
