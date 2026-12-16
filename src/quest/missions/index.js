@@ -30,7 +30,9 @@ function followPath(name, missions, path) {
 }
 
 const functionMissions = followPath("function", [...functionFactory, ...functionBasics, ...functionAdvanced, ...functionPractice], FUNCTION_PATH);
-const countingMissions = followPath("counting", [...counting, ...countingExtra], COUNTING_PATH);
+// Counting Robots teaches "set first, then change", so changing an unset counter fails (see engine.js).
+const countingMissions = followPath("counting", [...counting, ...countingExtra], COUNTING_PATH)
+  .map((mission) => ({ ...mission, mustSetCounter: true }));
 const inputMissions = followPath("inputs", inputs, INPUTS_PATH);
 const logicMissions = followPath("logic", logic, LOGIC_PATH);
 const variableMissions = followPath("variables", variables, VARIABLES_PATH);
