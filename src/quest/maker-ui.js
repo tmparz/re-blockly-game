@@ -45,6 +45,7 @@ export function createMaker({ boardEl, toolsEl, goalsEl, t, mapIndex, onMapChang
     gems: () => maps.every((rows) => tally(rows).gems >= 2),
     differ: () => maps.every((rows) => tally(rows).gems >= 1) && new Set(maps.map((rows) => tally(rows).gems)).size === maps.length,
     fn: () => used("def") >= 1 && used("call") >= 2,
+    bonusFn: () => used("def") >= 1 && used("call") >= 2, // optional: nothing waits on it
     counter: () => used("set") >= 1 && used("change") >= 1 && used("say") >= 1,
     solved: () => solvedBlocks != null,
   };

@@ -42,7 +42,7 @@ export const countMaker = {
   kind: "maker",
   dot: "🛠",
   tier: "project",
-  maker: { maps: 2, goals: ["map", "differ", "counter", "solved"] },
+  maker: { maps: 2, goals: ["map", "differ", "counter", "solved", "bonusFn"] },
   lesson: { en: "A variable lets ONE program give the right answer on every map.", zh: "有了變數，「一個」程式就能在每張地圖都答對。" },
   title: { en: "Counting Level Maker", zh: "數數關卡設計師" },
   story: {

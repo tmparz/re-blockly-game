@@ -1,6 +1,6 @@
 // Small Quest Lab UI helpers: failure messages and the in-page confirm dialog.
 import { BLOCK_LABELS } from "./blocks.js";
-import { t } from "./i18n.js";
+import { pick, t } from "./i18n.js";
 
 const show = (value) => (Array.isArray(value) ? `[${value.join(", ")}]` : value);
 
@@ -12,7 +12,10 @@ export function describeFailure(evaluation, mission) {
   const failed = evaluation.maps[evaluation.failedIndex];
   const multi = mission.maps.length > 1 && evaluation.failedIndex != null;
   const prefix = multi ? t("failedOnMap", { n: evaluation.failedIndex + 1 }) : "";
-  return prefix + t(failureKey(evaluation.reason, failed), { n: mission.win?.exactGems, want: show(failed?.want), said: show(failed?.said) });
+  const text = t(failureKey(evaluation.reason, failed), { n: mission.win?.exactGems, want: show(failed?.want), said: show(failed?.said) });
+  // A mission can add its own nudge for a failure it expects, e.g. hitting the wall when the counter never reaches 0.
+  const extra = mission.failureHints?.[evaluation.reason];
+  return prefix + text + (extra ? ` ${pick(extra)}` : "");
 }
 
 // A wrong number only says "bigger" or "smaller", so the answer can't simply be copied into "set counter to …".
