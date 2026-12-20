@@ -34,6 +34,7 @@ export const FUNCTION_LABELS = {
   findGem: ["🔍", "find gem", "找寶石"],
   spiral: ["🌀", "spiral", "漩渦"],
   count: ["🔢", "count", "數數"],
+  candy: ["🍭", "candy stand", "糖果攤"],
 };
 
 const functionLabel = (name) => {
@@ -46,6 +47,13 @@ export function setFunctionNames(names = []) {
   functionNames = names.length ? names : ["hop"];
 }
 const functionOptions = () => functionNames.map((name) => [functionLabel(name), name]);
+
+const DEFAULT_CHANGES = [1, -1, 2];
+let changeValues = DEFAULT_CHANGES;
+export function setChangeChoices(values) {
+  changeValues = values?.length ? values : DEFAULT_CHANGES;
+}
+const changeOptions = () => changeValues.map((n) => [n > 0 ? `+${n}` : String(n), String(n)]);
 
 const range = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => String(from + i));
 const numberOptions = (values) => values.map((value) => [value, value]);
@@ -106,9 +114,18 @@ export function defineQuestBlocks() {
       COLOURS.logic, { message2: L("else %1", "否則 %1"), args2: [{ type: "input_statement", name: "ELSE" }] }),
     statement("q_set", L("🔢 set counter to %1", "🔢 計數器設為 %1"), COLOURS.data,
       [{ type: "field_dropdown", name: "N", options: numberOptions(range(0, 10)) }]),
-    statement("q_change", L("🔢 change counter by %1", "🔢 計數器改變 %1"), COLOURS.data,
-      [{ type: "field_dropdown", name: "N", options: [["+1", "1"], ["-1", "-1"], ["+2", "2"]] }]),
   ]);
+  // "change counter" offers +1, -1, +2 unless the mission chooses its own amounts (see setChangeChoices).
+  Blockly.Blocks.q_change = {
+    init() {
+      this.appendDummyInput()
+        .appendField(L("🔢 change counter by", "🔢 計數器改變"))
+        .appendField(new Blockly.FieldDropdown(changeOptions), "N");
+      this.setPreviousStatement(true);
+      this.setNextStatement(true);
+      this.setColour(COLOURS.data);
+    },
+  };
 
   Blockly.Blocks.q_def = {
     init() {
