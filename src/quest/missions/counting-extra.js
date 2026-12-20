@@ -162,6 +162,7 @@ export const countingExtra = [
     maps: [[">*.**G"], [">.*.*.*G"]],
     blocks: [...COUNT_BLOCKS, "def", "call"],
     functions: ["countGem"],
+    expect: "gems",
     require: { call: 1 },
     starter: {
       main: [{ set: 0 }, { until: true, do: ["move", { if: "gemHere", do: [{ call: "countGem" }] }] }, "say"],
@@ -171,6 +172,11 @@ export const countingExtra = [
       main: [{ set: 0 }, { until: true, do: ["move", { if: "gemHere", do: [{ call: "countGem" }] }] }, "say"],
       defs: { countGem: ["pick", { change: 1 }] },
     },
+    mistakes: [
+      { main: [{ set: 0 }, { until: true, do: ["move", { if: "gemHere", do: [{ call: "countGem" }] }] }, "say"], defs: { countGem: ["pick"] } },
+      { main: [{ set: 0 }, { until: true, do: ["move", { if: "gemHere", do: [{ call: "countGem" }] }] }, "say"], defs: { countGem: ["pick", { change: 2 }] } },
+      { main: [{ set: 0 }, { until: true, do: ["move", { if: "gemHere", do: [{ call: "countGem" }] }] }], defs: { countGem: ["pick", { change: 1 }, "say"] } },
+    ],
   },
   {
     id: "var-11",
@@ -183,7 +189,11 @@ export const countingExtra = [
       en: "smart walk: path ahead → move, else (path left → left, else right). Main: set 0, repeat until 🏁 (smart walk, if on a gem → count gem), say.",
       zh: "聰明走：前方有路 → 前進，否則（左邊有路 → 左轉，否則右轉）。主程式：設為 0，重複直到 🏁（聰明走，站在寶石上就撿起並數），說出。",
     },
-    maps: [[">.*#", "##*#", "##.G"], ["##*G", "##*#", ">*.#"], [">**.**G"]],
+    maps: [
+      [">*.#####", "##*#####", "##.**.##", "#####*##", "#####.*G"],
+      ["G.*##", "##.##", "##*.*", "####.", ">*.*."],
+      ["v####", "*####", "..*.#", "###*#", "G.*.#"],
+    ],
     blocks: ["move", "left", "right", "pick", "until", "if", "ifElse", "set", "change", "say", "def", "call"],
     functions: ["walk", "countGem"],
     expect: "points",
@@ -197,5 +207,15 @@ export const countingExtra = [
         countGem: ["pick", { change: 2 }],
       },
     },
+    mistakes: [
+      {
+        main: [{ set: 0 }, { until: true, do: [{ call: "walk" }, { if: "gemHere", do: [{ call: "countGem" }] }] }, "say"],
+        defs: { walk: [{ if: "pathAhead", do: ["move"], else: ["right"] }], countGem: ["pick", { change: 2 }] },
+      },
+      {
+        main: [{ set: 0 }, { until: true, do: [{ call: "walk" }, { if: "gemHere", do: [{ call: "countGem" }] }] }, "say"],
+        defs: { walk: [{ if: "pathAhead", do: ["move"], else: [{ if: "pathLeft", do: ["left"], else: ["right"] }] }], countGem: ["pick", { change: 1 }] },
+      },
+    ],
   },
 ];

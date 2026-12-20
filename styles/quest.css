@@ -149,7 +149,8 @@ button, input { font: inherit; }
 .cell.floor { background: var(--floor); box-shadow: inset 0 0 0 2px var(--floor-line); }
 .cell.wall { background: var(--wall); box-shadow: inset 0 -5px 0 rgba(0, 0, 0, .18); }
 .cell.void { background: transparent; }
-.goal, .gem { position: absolute; line-height: 1; }
+.goal, .gem, .decor { position: absolute; line-height: 1; }
+.goal + .decor { right: 4%; bottom: 4%; font-size: .7em; }
 .gem { transition: transform .25s ease, opacity .25s ease; }
 .gem.taken { opacity: 0; transform: scale(1.6) translateY(-20%); }
 .robot {

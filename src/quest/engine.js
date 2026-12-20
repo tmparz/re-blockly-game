@@ -254,6 +254,7 @@ export function runMap(program, level, rows, index = 0) {
     const want = EXPECT[level.expect](s, level, index);
     const said = level.expect === "sequence" ? s.said : s.said.at(-1);
     if (!s.said.length) return finish(false, "noSay", { want });
+    if (level.sayOnce && level.expect !== "sequence" && s.said.length > 1) return finish(false, "saidTooOften", { want, said: s.said });
     if (!same(said, want)) return finish(false, "wrongSay", { want, said });
   }
   return finish(true, "success");

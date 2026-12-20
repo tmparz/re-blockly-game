@@ -136,8 +136,8 @@ export const counting = [
     id: "count-9",
     title: { en: "Treasure Report", zh: "寶藏報告" },
     story: {
-      en: "Final mission! The paths turn left AND right, and the gems are in different places. Find the flag and report how many gems you found.",
-      zh: "最終任務！路會左轉也會右轉，寶石位置也不同。走到旗子，並報告你找到幾顆寶石。",
+      en: "Maze mission! The paths turn left AND right, and the gems are in different places. Find the flag and report how many gems you found.",
+      zh: "迷宮任務！路會左轉也會右轉，寶石位置也不同。走到旗子，並報告你找到幾顆寶石。",
     },
     hint: {
       en: "Inside the loop: if path ahead → move, else (if path left → turn left, else turn right). Then check for a gem.",

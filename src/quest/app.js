@@ -1,7 +1,7 @@
 import { UNITS, missionNumber, missionParam } from "./missions/index.js";
 import { evaluate } from "./engine.js";
 import { countBlocks, programFromState, stateFromDsl } from "./program.js";
-import { defineQuestBlocks, quickItems, setChangeChoices, setFunctionNames } from "./blocks.js";
+import { defineQuestBlocks, quickItems, setChangeChoices, setFunctionNames, setItemIcon } from "./blocks.js";
 import { setMissionContext, varLabel } from "./blocks-advanced.js";
 import { askConfirm, describeFailure } from "./ui.js";
 import { createRunner } from "./runner.js";
@@ -37,6 +37,8 @@ const boardOptions = (mission, index) => ({
   label: varLabel,
   start: Array.isArray(mission.varStart) ? mission.varStart[index] : mission.varStart ?? {},
   marks: mission.ask?.marks,
+  icon: mission.icon,
+  decor: mission.decor,
 });
 
 function setResult(text, tone = "") {
@@ -137,6 +139,7 @@ function selectMission(unitIndex, missionIndex) {
 
   setFunctionNames(mission.functions);
   setChangeChoices(mission.changes);
+  setItemIcon(mission.icon);
   setMissionContext(mission);
   quickAdd.setItems(quickItems(mission));
   if (isPredict(mission)) predictUI.show(mission);

@@ -32,8 +32,9 @@ function followPath(name, missions, path) {
 
 const functionMissions = followPath("function", [...functionFactory, ...functionBasics, ...functionAdvanced, ...functionPractice], FUNCTION_PATH);
 // Counting Robots teaches "set first, then change", so changing an unset counter fails (see engine.js).
+// It also teaches "count first, say once at the end": saying inside the loop fails unless the mission wants a sequence.
 const countingMissions = followPath("counting", [...counting, ...countingExtra, ...countingLife], COUNTING_PATH)
-  .map((mission) => ({ ...mission, mustSetCounter: true }));
+  .map((mission) => ({ ...mission, mustSetCounter: true, sayOnce: true }));
 const inputMissions = followPath("inputs", inputs, INPUTS_PATH);
 const logicMissions = followPath("logic", logic, LOGIC_PATH);
 const variableMissions = followPath("variables", variables, VARIABLES_PATH);
