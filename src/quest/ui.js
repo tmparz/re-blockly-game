@@ -15,7 +15,8 @@ export function describeFailure(evaluation, mission) {
   const text = t(failureKey(evaluation.reason, failed), { n: mission.win?.exactGems, want: show(failed?.want), said: show(failed?.said) });
   // A mission can add its own nudge for a failure it expects, e.g. hitting the wall when the counter never reaches 0.
   const extra = mission.failureHints?.[evaluation.reason];
-  return prefix + text + (extra ? ` ${pick(extra)}` : "");
+  const gap = /[。！？]$/.test(text) ? "" : " "; // Chinese sentences need no space between them
+  return prefix + text + (extra ? gap + pick(extra) : "");
 }
 
 // A wrong number only says "bigger" or "smaller", so the answer can't simply be copied into "set counter to …".
