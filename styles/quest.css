@@ -78,10 +78,21 @@ button, input { font: inherit; }
 .unit-tab[aria-pressed="true"] { border-color: var(--brand); background: #eef2ff; }
 .unit-tab.part-switch { flex: none; justify-content: center; background: #1d2939; border-color: #1d2939; color: #fff; font-weight: 800; }
 .unit-tab > span:last-child { min-width: 0; }
-.unit-icon { font-size: 24px; }
+.unit-icon { flex: none; font-size: 24px; }
 .unit-tab strong { display: block; overflow: hidden; font-size: 15px; text-overflow: ellipsis; white-space: nowrap; }
-.unit-tab small { display: block; color: var(--muted); font-size: 12px; white-space: nowrap; }
+.unit-tab small { display: block; overflow: hidden; color: var(--muted); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
 .unit-tab .short { display: none; }
+/* nav.js sets data-fit to the most text that fits (0 = everything … 4 = icons only) and may give the tabs a row of their own. */
+.topbar.tabs-row { flex-wrap: wrap; }
+.topbar.tabs-row .unit-tabs { order: 3; flex-basis: 100%; }
+.topbar.tabs-row .top-right { margin-left: auto; }
+.unit-tabs:not([data-fit="0"]) .concept { display: none; }
+.unit-tabs[data-fit="2"] .full, .unit-tabs[data-fit="3"] .full, .unit-tabs[data-fit="scroll"] .full { display: none; }
+.unit-tabs[data-fit="2"] .short, .unit-tabs[data-fit="3"] .short, .unit-tabs[data-fit="scroll"] .short { display: block; }
+.unit-tabs[data-fit="3"] small, .unit-tabs[data-fit="scroll"] small, .unit-tabs[data-fit="4"] .unit-text { display: none; }
+.unit-tabs[data-fit="4"] .unit-tab { justify-content: center; padding: 4px; }
+.unit-tabs[data-fit="scroll"] { overflow-x: auto; }
+.unit-tabs[data-fit="scroll"] .unit-tab { flex: none; }
 .top-right { display: flex; flex: none; align-items: center; gap: 8px; }
 .icon-link { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 8px; border-radius: 10px; color: #475467; font-weight: 700; text-decoration: none; white-space: nowrap; }
 .total-stars { padding: 8px 10px; border-radius: 999px; background: #fff7db; font-weight: 800; white-space: nowrap; }
@@ -193,13 +204,11 @@ button, input { font: inherit; }
 
 /* Narrower landscape screens (iPad mini, split view): keep the header on one line. */
 @media (max-width: 1180px) {
-  .brand, .icon-link span, .unit-tab small { display: none; }
+  .brand, .icon-link span { display: none; }
 }
 
 @media (max-width: 1000px) {
   .icon-link { display: none; }
-  .unit-tab .full { display: none; }
-  .unit-tab .short { display: block; }
 }
 
 /* iPad portrait: mission + map on top, code below. The text column sits beside the map. */
@@ -228,7 +237,7 @@ button, input { font: inherit; }
   body { height: auto; overflow: auto; }
   .topbar { flex-wrap: wrap; }
   .unit-tabs { order: 3; flex-basis: 100%; }
-  .unit-tab small, .icon-link span, .brand { display: none; }
+  .icon-link span, .brand { display: none; }
   .quest-shell { grid-template-columns: 1fr; }
   .mission-head { max-height: none; }
   .board-wrap { height: 52vh; }

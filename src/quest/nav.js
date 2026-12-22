@@ -24,12 +24,43 @@ export function renderUnitTabs(root, { units, current, stars, onSelect }) {
     if (unit.part !== part) return;
     const tab = button("unit-tab", () => onSelect(index, 0));
     tab.setAttribute("aria-pressed", String(index === current));
-    tab.innerHTML = `<span class="unit-icon">${unit.icon}</span><span><strong class="full"></strong><strong class="short"></strong><small></small></span>`;
+    tab.innerHTML = `<span class="unit-icon">${unit.icon}</span><span class="unit-text"><strong class="full"></strong><strong class="short"></strong><small><span class="concept"></span><span class="score"></span></small></span>`;
     tab.querySelector(".full").textContent = pick(unit.title);
     tab.querySelector(".short").textContent = pick(unit.short);
-    tab.querySelector("small").textContent = `${pick(unit.concept)} · ⭐ ${starsOf(unit.missions, stars)}/${unit.missions.filter((m) => !m.extra).length * 3}`;
+    tab.querySelector(".concept").textContent = `${pick(unit.concept)} · `;
+    tab.querySelector(".score").textContent = `⭐ ${starsOf(unit.missions, stars)}/${unit.missions.filter((m) => !m.extra).length * 3}`;
+    tab.title = `${pick(unit.title)} · ${pick(unit.concept)} · ⭐ ${starsOf(unit.missions, stars)}/${unit.missions.filter((m) => !m.extra).length * 3}`;
     root.append(tab);
   });
+  watchUnitTabs(root);
+}
+
+// Pick the most text that still fits inside every tab: first in the top row, then on a row of its own,
+// then shorter names, then icons only; as a last resort the row scrolls. Nothing may spill out of a tab.
+const FITS = [["inline", 0], ["inline", 1], ["row", 0], ["row", 1], ["row", 2], ["row", 3], ["row", 4]];
+const spills = (el) => el.offsetParent !== null && el.scrollWidth > el.clientWidth + 1;
+function fitUnitTabs(root) {
+  const bar = root.closest(".topbar");
+  const tabs = [...root.querySelectorAll(".unit-tab:not(.part-switch)")];
+  const fits = () => !spills(root) && tabs.every((tab) => ![tab, ...tab.querySelectorAll("strong, small")].some(spills));
+  const ok = FITS.some(([place, level]) => {
+    bar?.classList.toggle("tabs-row", place === "row");
+    root.dataset.fit = level;
+    return fits();
+  });
+  if (!ok) root.dataset.fit = "scroll";
+}
+function watchUnitTabs(root) {
+  fitUnitTabs(root);
+  if (root.dataset.watched) return;
+  root.dataset.watched = "1";
+  let width = 0;
+  new ResizeObserver(() => {
+    if (root.closest(".topbar").clientWidth === width) return;
+    width = root.closest(".topbar").clientWidth;
+    fitUnitTabs(root);
+  }).observe(root.closest(".topbar"));
+  document.fonts?.ready.then(() => fitUnitTabs(root));
 }
 
 // 🔮 predict missions get a crystal-ball dot and no number.
