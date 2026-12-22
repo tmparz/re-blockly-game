@@ -18,7 +18,7 @@ export function createBoard(element) {
   let robot = null;
   let bubble = null;
   let badges = null;
-  let options = { badges: [], list: null, label: (name) => name, start: {}, marks: null, icon: null, decor: null };
+  let options = { badges: [], list: null, label: (name) => name, start: {}, marks: null, icon: null, icon2: null, decor: null };
 
   function place(x, y, rot) {
     robot.style.setProperty("--x", x);
@@ -44,7 +44,7 @@ export function createBoard(element) {
         const mark = Object.entries(options.marks ?? {}).find(([, [mx, my]]) => mx === x && my === y)?.[0];
         if (mark) cell.insertAdjacentHTML("beforeend", `<span class="mark">${mark}</span>`);
         if (map.gems.has(key(x, y))) {
-          cell.insertAdjacentHTML("beforeend", `<span class="gem" data-gem="${key(x, y)}">${options.icon ?? "💎"}</span>`);
+          cell.insertAdjacentHTML("beforeend", `<span class="gem" data-gem="${key(x, y)}">${(map.second.has(key(x, y)) ? options.icon2 : options.icon) ?? "💎"}</span>`);
         }
         element.append(cell);
       }

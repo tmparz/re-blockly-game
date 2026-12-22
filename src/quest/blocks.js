@@ -49,11 +49,15 @@ export function setFunctionNames(names = []) {
 const functionOptions = () => functionNames.map((name) => [functionLabel(name), name]);
 
 // What "pick up" collects on this mission (apples, coins…); gems unless the mission chooses its own icon.
+// A second item ("o" on the map) adds its own condition; "meet" reads better for animals and people.
 let itemIcon = "💎";
-export function setItemIcon(icon) {
-  itemIcon = icon || "💎";
+let item2Icon = null;
+let meet = false;
+export function setItemIcon(icon, icon2 = null, verb = null) {
+  [itemIcon, item2Icon, meet] = [icon || "💎", icon2, verb === "meet"];
 }
-const onItemLabel = () => (itemIcon === "💎" ? L("on a gem 💎", "站在寶石上 💎") : L(`on ${itemIcon}`, `站在 ${itemIcon} 上`));
+const onLabel = (icon) => (meet ? L(`meet ${icon}`, `遇到 ${icon}`) : L(`on ${icon}`, `站在 ${icon} 上`));
+const onItemLabel = () => (itemIcon === "💎" && !meet ? L("on a gem 💎", "站在寶石上 💎") : onLabel(itemIcon));
 
 const DEFAULT_CHANGES = [1, -1, 2];
 let changeValues = DEFAULT_CHANGES;
@@ -69,6 +73,7 @@ const CONDITIONS = () => [
   [L("path to the left ⬅️", "左邊有路 ⬅️"), "pathLeft"],
   [L("path to the right ➡️", "右邊有路 ➡️"), "pathRight"],
   [onItemLabel(), "gemHere"],
+  ...(item2Icon ? [[onLabel(item2Icon), "item2Here"]] : []),
 ];
 
 const COLOURS = { start: 145, move: 205, turn: 260, gem: 38, loop: 42, logic: 190, fn: 290, data: 330 };

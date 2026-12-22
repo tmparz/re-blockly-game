@@ -13,13 +13,15 @@ const COMPARE = {
 export const key = (x, y) => `${x},${y}`;
 
 export function parseMap(rows) {
-  const map = { rows, w: 0, h: rows.length, open: new Set(), gems: new Set(), goal: null, start: null };
+  // Items: "*" is the mission's main item (💎 unless it picks an icon), "o" a second kind (e.g. 🐔 and 🐰).
+  const map = { rows, w: 0, h: rows.length, open: new Set(), gems: new Set(), second: new Set(), goal: null, start: null };
   rows.forEach((row, y) => {
     map.w = Math.max(map.w, row.length);
     [...row].forEach((ch, x) => {
       if (ch === "#" || ch === " ") return;
       map.open.add(key(x, y));
-      if (ch === "*") map.gems.add(key(x, y));
+      if (ch === "*" || ch === "o") map.gems.add(key(x, y));
+      if (ch === "o") map.second.add(key(x, y));
       if (ch === "G") map.goal = { x, y };
       if (ch in START_DIRS) map.start = { x, y, dir: START_DIRS[ch] };
     });
@@ -41,6 +43,7 @@ const EXPECT = {
   sequence: (s, level, index) => level.wants[index],
 };
 const pickFor = (value, index) => (Array.isArray(value) ? value[index] : value);
+const ARITH = { add: (a, b) => a + b, sub: (a, b) => a - b, mul: (a, b) => a * b, div: (a, b) => Math.floor(a / b), mod: (a, b) => a % b };
 
 class Halt {
   constructor(reason, id) {
@@ -65,6 +68,7 @@ export function runMap(program, level, rows, index = 0) {
     said: [], moves: 0, turns: 0, steps: 0, depth: 0, input: null };
   // Counting Robots: "change counter" before any "set counter" is a mistake, even though the box starts at 0.
   let counterSet = false;
+  const setVars = new Set(Object.keys(pickFor(level.varStart, index) ?? {})); // preset boxes already have a start
   const frames = [];
   const push = (kind, id, extra = {}) => frames.push({
     kind, id, x: s.x, y: s.y, rot: s.rot, counter: s.vars.counter, vars: { ...s.vars }, list: [...s.list],
@@ -83,7 +87,10 @@ export function runMap(program, level, rows, index = 0) {
     if (cond === "pathAhead") return isOpen(0);
     if (cond === "pathLeft") return isOpen(-1);
     if (cond === "pathRight") return isOpen(1);
-    if (cond === "gemHere") return map.gems.has(key(s.x, s.y)) && !s.picked.has(key(s.x, s.y));
+    if (cond === "gemHere" || cond === "item2Here") {
+      const here = key(s.x, s.y);
+      return map.gems.has(here) && !s.picked.has(here) && map.second.has(here) === (cond === "item2Here");
+    }
     if (cond === "atGoal") return atGoal();
     throw new Error(`Unknown condition "${cond}".`);
   };
@@ -159,7 +166,7 @@ export function runMap(program, level, rows, index = 0) {
       case "left": turn(-1, node.id); break;
       case "right": turn(1, node.id); break;
       case "pick":
-        if (!test("gemHere")) throw new Halt("noGem", node.id);
+        if (!test("gemHere") && !test("item2Here")) throw new Halt("noGem", node.id);
         s.picked.add(key(s.x, s.y));
         push("pick", node.id, { gem: key(s.x, s.y) });
         break;
@@ -192,8 +199,20 @@ export function runMap(program, level, rows, index = 0) {
       case "call": call(node, ctx, undefined); break;
       case "callN": call(node, ctx, value(node.n, ctx, node.id)); break;
       // ---- Part 3 ----
-      case "setVar": setVar(node.var, value(node.value, ctx, node.id), node.id); break;
-      case "changeVar": setVar(node.var, s.vars[node.var] + value(node.value, ctx, node.id), node.id); break;
+      case "setVar": setVars.add(node.var); setVar(node.var, value(node.value, ctx, node.id), node.id); break;
+      case "changeVar":
+        if (level.mustSetCounter && !setVars.has(node.var)) throw new Halt("varNotSet", node.id);
+        setVar(node.var, s.vars[node.var] + value(node.value, ctx, node.id), node.id);
+        break;
+      case "calc": {
+        if (node.mode === "add" && level.mustSetCounter && !setVars.has(node.var)) throw new Halt("varNotSet", node.id);
+        const [a, b] = [value(node.a, ctx, node.id), value(node.b, ctx, node.id)];
+        if ((node.calc === "div" || node.calc === "mod") && b === 0) throw new Halt("divZero", node.id);
+        const result = ARITH[node.calc](a, b);
+        setVars.add(node.var);
+        setVar(node.var, node.mode === "add" ? s.vars[node.var] + result : result, node.id);
+        break;
+      }
       case "sayVar":
         s.said.push(s.vars[node.var]);
         push("say", node.id, { value: s.vars[node.var] });
@@ -246,7 +265,7 @@ export function runMap(program, level, rows, index = 0) {
   const win = level.win ?? {};
   if (map.goal && win.goal !== false && !atGoal()) return finish(false, "notGoal");
   if (win.exactGems != null && s.picked.size !== win.exactGems) return finish(false, "exactGems");
-  if (win.exactGems == null && s.picked.size < map.gems.size) return finish(false, "missedGems");
+  if (win.exactGems == null && win.collect !== false && s.picked.size < map.gems.size) return finish(false, "missedGems");
   if (win.maxMoves != null && s.moves > win.maxMoves) return finish(false, "tooManyMoves", { want: win.maxMoves, said: s.moves });
   const wantVars = pickFor(level.wantVars, index);
   if (wantVars && Object.entries(wantVars).some(([name, want]) => s.vars[name] !== want)) return finish(false, "wrongVars");
