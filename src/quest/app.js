@@ -38,6 +38,7 @@ const boardOptions = (mission, index) => ({
   start: Array.isArray(mission.varStart) ? mission.varStart[index] : mission.varStart ?? {},
   marks: mission.ask?.marks,
   icon: mission.icon,
+  icon2: mission.icon2,
   decor: mission.decor,
 });
 
@@ -139,7 +140,7 @@ function selectMission(unitIndex, missionIndex) {
 
   setFunctionNames(mission.functions);
   setChangeChoices(mission.changes);
-  setItemIcon(mission.icon);
+  setItemIcon(mission.icon, mission.icon2, mission.itemVerb);
   setMissionContext(mission);
   quickAdd.setItems(quickItems(mission));
   if (isPredict(mission)) predictUI.show(mission);

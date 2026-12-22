@@ -32,4 +32,15 @@ export const COUNTING_PATH = [
   ["count-9", "challenge", { en: "Count while finding your way through a maze.", zh: "一邊走迷宮，一邊數。" }],
   ["var-11", "challenge", { en: "Functions, mazes and points together.", zh: "函式、迷宮和積分一起用。" }],
   ["life-7", "challenge", { en: "Use everything together.", zh: "全部學到的一起用。" }],
+  // 🟢→⭐ again: two boxes, then three, then everyday arithmetic (grade 3–4 math)
+  ["two-1", "easy", { en: "Two things to count? Use two boxes, one for each.", zh: "要數兩種東西，就用兩個盒子，一種一個。" }],
+  ["two-2", "easy", { en: "One thing can change two boxes at once.", zh: "一件事可以同時改變兩個盒子。" }],
+  ["two-3", "medium", { en: "Add a whole box to another box: adding the same amount again and again.", zh: "把一個盒子加到另一個盒子：每次都加一樣多。" }],
+  ["two-4", "medium", { en: "× is a fast way to add the same number many times.", zh: "× 是「一直加同一個數」的快速寫法。" }],
+  ["two-5", "medium", { en: "÷ shares equally.", zh: "÷ 就是平分。" }],
+  ["three-1", "hard", { en: "A third box can hold an answer made from two other boxes.", zh: "第三個盒子可以放「用另外兩個盒子算出來」的答案。" }],
+  ["three-2", "hard", { en: "Two-step problems: work out one box, then use it for the next.", zh: "兩步驟問題：先算出一個盒子，再拿它算下一步。" }],
+  ["three-3", "hard", { en: "÷ gives the teams, the remainder gives who is left.", zh: "÷ 算出幾組，餘數就是剩下的人。" }],
+  ["three-4", "challenge", { en: "Trees at both ends: steps ÷ gap, plus 1.", zh: "頭尾都種：步數 ÷ 間隔，再加 1。" }],
+  ["three-5", "challenge", { en: "Multiply first, then add: chickens × 2 + rabbits × 4.", zh: "先乘再加：雞 × 2 + 兔子 × 4。" }],
 ];

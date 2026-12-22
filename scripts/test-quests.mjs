@@ -35,7 +35,7 @@ for (const mission of ALL_MISSIONS) {
   // Every variable or special value the solution uses must be offered in this mission's dropdowns.
   const offered = new Set([...(mission.vars ?? ["counter"]), ...(mission.tokens ?? []), "c"]);
   const visit = (nodes) => nodes.forEach((node) => {
-    for (const prop of ["var", "value", "n"]) {
+    for (const prop of node.op === "calc" ? ["var", "a", "b"] : ["var", "value", "n"]) {
       if (typeof node[prop] === "string" && !offered.has(node[prop])) fail(mission, `uses "${node[prop]}" but its dropdowns do not offer it`);
     }
     visit(node.do ?? []);
