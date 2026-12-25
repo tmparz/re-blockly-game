@@ -19,7 +19,7 @@ import { addFriendLevel } from "./missions/maker.js";
 const $ = (selector) => document.querySelector(selector);
 const progress = loadProgress();
 const board = createBoard($("#board"));
-// picked: the student chose a map tab, so Run/Step plays that map even when another one failed.
+// picked: the student chose a map tab, so Run/Step plays that map (even after code edits) until the mission changes.
 const view = { unit: 0, mission: 0, map: 0, results: null, picked: false };
 let workspace = null;
 let loading = false;
@@ -246,7 +246,6 @@ function boot() {
   workspace.addChangeListener((event) => {
     if (event.isUiEvent) return;
     runner?.cancel(); // the code changed, so an old run or step no longer matches it
-    view.picked = false;
     if (loading) return;
     progress.code[currentMission().id] = Blockly.serialization.workspaces.save(workspace);
     saveProgress(progress);
