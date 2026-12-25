@@ -93,12 +93,12 @@ export const countingMulti = [
     id: "two-4",
     title: { en: "Six Eggs a Basket", zh: "一籃六顆蛋" },
     story: {
-      en: "Every 🧺 basket holds 6 eggs. Count the baskets, then work out the eggs with ONE block: eggs = baskets × 6. Multiplying is faster than adding 6 again and again!",
-      zh: "每一籃 🧺 都裝 6 顆蛋。先數有幾籃，再用「一個」方塊算出蛋的數量：蛋 = 籃數 × 6。用乘法比一直加 6 快多了！",
+      en: "Every 🧺 basket holds 6 eggs. Count the baskets, then work out the eggs with ONE block: eggs = 6 × baskets (6 in each basket, that many baskets). Multiplying is faster than adding 6 again and again!",
+      zh: "每一籃 🧺 都裝 6 顆蛋。先數有幾籃，再用「一個」方塊算出蛋的數量：蛋 = 6 × 籃數（每籃 6 顆，有幾籃就乘幾）。用乘法比一直加 6 快多了！",
     },
     hint: {
-      en: "Count 🧺 with pick up + 1. After the loop: 🧮 🥚 set to 🧺 × 6, then say 🥚.",
-      zh: "撿起並讓 🧺 +1 來數籃數。迴圈結束後：🧮 🥚 設為 🧺 × 6，再說出 🥚。",
+      en: "Count 🧺 with pick up + 1. After the loop: 🧮 🥚 set to 6 × 🧺, then say 🥚.",
+      zh: "撿起並讓 🧺 +1 來數籃數。迴圈結束後：🧮 🥚 設為 6 × 🧺，再說出 🥚。每籃幾顆放前面，有幾籃放後面。",
     },
     maps: [[">*.*.*G"], [">**.**G"], [">*.**.**G"]],
     blocks: PICK,
@@ -108,10 +108,10 @@ export const countingMulti = [
     wants: [18, 24, 30],
     require: { calc: 1 },
     starter: { main: [set("cartons", 0), walk(grab(add("cartons"))), say("cartons")] },
-    solution: { main: [set("cartons", 0), walk(grab(add("cartons"))), calc("eggs", "cartons", "mul", 6), say("eggs")] },
+    solution: { main: [set("cartons", 0), walk(grab(add("cartons"))), calc("eggs", 6, "mul", "cartons"), say("eggs")] },
     mistakes: [
-      { main: [set("cartons", 0), walk(grab(add("cartons"))), calc("eggs", "cartons", "add", 6), say("eggs")] },
-      { main: [set("cartons", 0), walk(grab(add("cartons"))), calc("eggs", "cartons", "mul", 6), say("cartons")] },
+      { main: [set("cartons", 0), walk(grab(add("cartons"))), calc("eggs", 6, "add", "cartons"), say("eggs")] },
+      { main: [set("cartons", 0), walk(grab(add("cartons"))), calc("eggs", 6, "mul", "cartons"), say("cartons")] },
     ],
   },
   {
@@ -174,8 +174,8 @@ export const countingMulti = [
       zh: "Robo 帶了 💰 錢去便利商店（看盒子，每張地圖不一樣）。每個 🍙 飯糰 8 元。Robo 可以找回多少錢？要算兩步：先算花了多少，再算找回多少。",
     },
     hint: {
-      en: "Count 🍙. Then 🧮 🧾 set to 🍙 × 8, then 🧮 💰 set to 💰 − 🧾. Say 💰.",
-      zh: "先數 🍙。再 🧮 🧾 設為 🍙 × 8，然後 🧮 💰 設為 💰 − 🧾。說出 💰。",
+      en: "Count 🍙. Then 🧮 🧾 set to 8 × 🍙, then 🧮 💰 set to 💰 − 🧾. Say 💰.",
+      zh: "先數 🍙。再 🧮 🧾 設為 8 × 🍙（每個 8 元，買幾個就乘幾），然後 🧮 💰 設為 💰 − 🧾。說出 💰。",
     },
     maps: [[">*.*.*G"], [">**.***G"], [">*.**.*G"]],
     blocks: PICK,
@@ -187,12 +187,12 @@ export const countingMulti = [
     require: { calc: 2 },
     starter: { main: [set("rice", 0), walk(grab(add("rice")))] },
     solution: {
-      main: [set("rice", 0), walk(grab(add("rice"))), calc("cost", "rice", "mul", 8), calc("money", "money", "sub", "cost"), say("money")],
+      main: [set("rice", 0), walk(grab(add("rice"))), calc("cost", 8, "mul", "rice"), calc("money", "money", "sub", "cost"), say("money")],
     },
     mistakes: [
-      { main: [set("rice", 0), walk(grab(add("rice"))), calc("cost", "rice", "mul", 8), calc("money", "money", "sub", "rice"), say("money")] },
-      { main: [set("rice", 0), walk(grab(add("rice"))), calc("cost", "rice", "add", 8), calc("money", "money", "sub", "cost"), say("money")] },
-      { main: [set("rice", 0), walk(grab(add("rice"))), calc("cost", "rice", "mul", 8), calc("money", "money", "sub", "cost"), say("cost")] },
+      { main: [set("rice", 0), walk(grab(add("rice"))), calc("cost", 8, "mul", "rice"), calc("money", "money", "sub", "rice"), say("money")] },
+      { main: [set("rice", 0), walk(grab(add("rice"))), calc("cost", 8, "add", "rice"), calc("money", "money", "sub", "cost"), say("money")] },
+      { main: [set("rice", 0), walk(grab(add("rice"))), calc("cost", 8, "mul", "rice"), calc("money", "money", "sub", "cost"), say("cost")] },
     ],
   },
   {
@@ -253,12 +253,12 @@ export const countingMulti = [
     id: "three-5",
     title: { en: "Chickens and Rabbits Together", zh: "雞兔同籠" },
     story: {
-      en: "Final boss! Robo walks around the farm and meets 🐔 chickens and 🐰 rabbits. A chicken has 2 legs and a rabbit has 4. How many 🦶 legs are there altogether?",
-      zh: "最終挑戰！Robo 在農場繞一圈，會遇到 🐔 雞和 🐰 兔子。一隻雞有 2 隻腳，一隻兔子有 4 隻腳。全部一共有幾隻 🦶 腳？",
+      en: "Big challenge! Robo walks around the farm and meets 🐔 chickens and 🐰 rabbits. A chicken has 2 legs and a rabbit has 4. How many 🦶 legs are there altogether?",
+      zh: "大挑戰！Robo 在農場繞一圈，會遇到 🐔 雞和 🐰 兔子。一隻雞有 2 隻腳，一隻兔子有 4 隻腳。全部一共有幾隻 🦶 腳？",
     },
     hint: {
-      en: "Walk: path ahead → move and count 🐔 and 🐰, else turn right. Then 🧮 🦶 set to 🐔 × 2, and 🧮 🦶 add 🐰 × 4. Say 🦶.",
-      zh: "走路：前方有路 → 前進並數 🐔 和 🐰，否則右轉。接著 🧮 🦶 設為 🐔 × 2，再 🧮 🦶 加上 🐰 × 4。說出 🦶。",
+      en: "Walk: path ahead → move and count 🐔 and 🐰, else turn right. Then 🧮 🦶 set to 2 × 🐔, and 🧮 🦶 add 4 × 🐰. Say 🦶.",
+      zh: "走路：前方有路 → 前進並數 🐔 和 🐰，否則右轉。接著 🧮 🦶 設為 2 × 🐔（每隻 2 隻腳），再 🧮 🦶 加上 4 × 🐰（每隻 4 隻腳）。說出 🦶。",
     },
     maps: [
       [">*o.#", "###o#", "G*.*#"],
@@ -273,11 +273,11 @@ export const countingMulti = [
     require: { calc: 2 },
     starter: { main: [set("chick", 0), set("bunny", 0), farmWalk] },
     solution: {
-      main: [set("chick", 0), set("bunny", 0), farmWalk, calc("legs", "chick", "mul", 2), calc("legs", "bunny", "mul", 4, "add"), say("legs")],
+      main: [set("chick", 0), set("bunny", 0), farmWalk, calc("legs", 2, "mul", "chick"), calc("legs", 4, "mul", "bunny", "add"), say("legs")],
     },
     mistakes: [
-      { main: [set("chick", 0), set("bunny", 0), farmWalk, calc("legs", "chick", "mul", 4), calc("legs", "bunny", "mul", 2, "add"), say("legs")] },
-      { main: [set("chick", 0), set("bunny", 0), farmWalk, calc("legs", "chick", "mul", 2), calc("legs", "bunny", "mul", 4), say("legs")] },
+      { main: [set("chick", 0), set("bunny", 0), farmWalk, calc("legs", 4, "mul", "chick"), calc("legs", 2, "mul", "bunny", "add"), say("legs")] },
+      { main: [set("chick", 0), set("bunny", 0), farmWalk, calc("legs", 2, "mul", "chick"), calc("legs", 4, "mul", "bunny"), say("legs")] },
       { main: [set("chick", 0), set("bunny", 0), farmWalk, calc("legs", "chick", "add", "bunny"), calc("legs", "legs", "mul", 4), say("legs")] },
     ],
   },

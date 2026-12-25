@@ -42,5 +42,9 @@ export const COUNTING_PATH = [
   ["three-2", "hard", { en: "Two-step problems: work out one box, then use it for the next.", zh: "兩步驟問題：先算出一個盒子，再拿它算下一步。" }],
   ["three-3", "hard", { en: "÷ gives the teams, the remainder gives who is left.", zh: "÷ 算出幾組，餘數就是剩下的人。" }],
   ["three-4", "challenge", { en: "Trees at both ends: steps ÷ gap, plus 1.", zh: "頭尾都種：步數 ÷ 間隔，再加 1。" }],
-  ["three-5", "challenge", { en: "Multiply first, then add: chickens × 2 + rabbits × 4.", zh: "先乘再加：雞 × 2 + 兔子 × 4。" }],
+  ["three-5", "challenge", { en: "Multiply first, then add: 2 × chickens + 4 × rabbits.", zh: "先乘再加：2 × 雞 + 4 × 兔子。" }],
+  // 🟢→🟡 What × means: how many in each, times how many of them
+  ["times-1", "easy", { en: "Equal groups: add the whole group, once for each one.", zh: "每盤一樣多：有幾盤，就把「每盤」加幾次。" }],
+  ["times-2", "easy", { en: "Adding the same number many times: one too few or too many and it's wrong.", zh: "同一個數加很多次，少加或多加一次都不行。" }],
+  ["times-3", "medium", { en: "How many in each × how many groups. It still works when the number of groups changes.", zh: "每份 × 幾份：份數會變，乘法也跟得上。" }],
 ];
