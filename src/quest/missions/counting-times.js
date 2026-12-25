@@ -87,10 +87,11 @@ export const countingTimes = [
       en: "Adding 🥣 again and again, 🍽️ times, is the same as 🥣 × 🍽️. Use ONE block: 🧮 🥟 set to 🥣 × 🍽️. It works for any number of plates!",
       zh: "把 🥣 每盤 一直加，加「盤數」那麼多次，就是 🥣 每盤 × 🍽️ 盤數。用「一個」方塊就好：🧮 🥟 設為 🥣 每盤 × 🍽️ 盤數。不管有幾盤都會對！",
     },
+    // Wide maps, so the board has room to show all three boxes under it.
     maps: [
-      [">...G", "#####", "*****", "*****", "*####"],
-      [">...G", "#####", "*****", "**###"],
-      [">...G", "#####", "*****", "****#"],
+      [">......G", "        ", " ****** ", " *****  "],
+      [">......G", "        ", " ****** ", " *      "],
+      [">......G", "        ", " ****** ", " ***    "],
     ],
     blocks: ["move", "until", "setVar", "changeVar", "sayVar", "calc"],
     vars: ["dumplings", "perPlate", "plates"],
