@@ -40,7 +40,7 @@ export const VAR_LABELS = {
   gap: ["📏", "gap", "間隔"],
   trees: ["🌳", "trees", "樹"],
   dumplings: ["🥟", "dumplings", "水餃"],
-  perPlate: ["🥣", "on each plate", "每盤"],
+  perPlate: ["🥣", "each", "每盤"],
   plates: ["🍽️", "plates", "盤數"],
 };
 const TOKEN_LABELS = {
