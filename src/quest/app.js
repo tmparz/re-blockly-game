@@ -162,7 +162,7 @@ function finishRun(evaluation, index) {
       saveProgress(progress);
     }
     if (index !== null) workspace.highlightBlock(evaluation.maps[index].id ?? null);
-    setResult(describeFailure(evaluation, mission), "fail");
+    setResult(describeFailure(evaluation, mission, index), "fail");
     // A wrong guess opens the trace table so students can find the step they pictured differently.
     if (evaluation.reason?.startsWith("wrongGuess")) {
       predictUI.markMiss();

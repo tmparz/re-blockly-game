@@ -4,7 +4,11 @@ import { pick, t } from "./i18n.js";
 
 const show = (value) => (Array.isArray(value) ? `[${value.join(", ")}]` : value);
 
-export function describeFailure(evaluation, mission) {
+// shown: the map that just played. When it failed too, explain that one, not the first failing map.
+export function describeFailure(evaluation, mission, shown = null) {
+  if (evaluation.failedIndex != null && evaluation.maps[shown]?.ok === false && shown !== evaluation.failedIndex) {
+    return describeFailure({ ...evaluation, reason: evaluation.maps[shown].reason, failedIndex: shown }, mission);
+  }
   if (evaluation.reason === "require") {
     return t("require", { block: BLOCK_LABELS[evaluation.op](), n: evaluation.n });
   }
