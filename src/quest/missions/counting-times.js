@@ -32,8 +32,8 @@ export const countingTimes = [
     wants: [10, 8, 6],
     failureHints: {
       wrongSay: {
-        en: "There are 2 plates. Did 🥟 get + 🥣 once for each plate?",
-        zh: "桌上有 2 盤，🥟 有沒有每一盤都加一次「+ 🥣 每盤」？",
+        en: "There are 2 plates, and each one needs its own \"+ 🥣\". How many did you add?",
+        zh: "一共有 2 盤，每一盤都要加一次「+ 🥣 每盤」，你加了幾次？",
       },
     },
     starter: { main: [set("dumplings", 0), "move", plate, "move", "move", say("dumplings")] },
