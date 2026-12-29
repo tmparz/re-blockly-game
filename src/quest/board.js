@@ -18,7 +18,7 @@ export function createBoard(element) {
   let robot = null;
   let bubble = null;
   let badges = null;
-  let options = { badges: [], list: null, label: (name) => name, start: {}, marks: null, icon: null, icon2: null, decor: null };
+  let options = { badges: [], list: null, label: (name) => name, start: {}, marks: null, icon: null, icon2: null, decor: null, need: null };
 
   function place(x, y, rot) {
     robot.style.setProperty("--x", x);
@@ -45,6 +45,7 @@ export function createBoard(element) {
         if (mark) cell.insertAdjacentHTML("beforeend", `<span class="mark">${mark}</span>`);
         if (map.gems.has(key(x, y))) {
           cell.insertAdjacentHTML("beforeend", `<span class="gem" data-gem="${key(x, y)}">${(map.second.has(key(x, y)) ? options.icon2 : options.icon) ?? "💎"}</span>`);
+          if (options.need != null) cell.insertAdjacentHTML("beforeend", `<span class="fill" data-fill="${key(x, y)}"></span>`);
         }
         element.append(cell);
       }
@@ -68,6 +69,12 @@ export function createBoard(element) {
     badges.textContent = parts.join("  ·  ");
   }
 
+  // How many are in a place so far: "2/5", or only "2" when the mission doesn't give the number away.
+  function setFill(el, count) {
+    el.textContent = options.hideNeed ? String(count) : `${count}/${options.need}`;
+    el.dataset.state = options.hideNeed || count < options.need ? "" : count === options.need ? "full" : "over";
+  }
+
   function reset() {
     robot.classList.add("no-anim");
     place(map.start.x, map.start.y, map.start.dir);
@@ -75,6 +82,7 @@ export function createBoard(element) {
     robot.classList.remove("no-anim", "bump");
     bubble.hidden = true;
     element.querySelectorAll(".gem").forEach((gem) => gem.classList.remove("taken"));
+    element.querySelectorAll(".fill").forEach((el) => setFill(el, 0));
     setBadges();
   }
 
@@ -82,6 +90,7 @@ export function createBoard(element) {
     place(frame.x, frame.y, frame.rot);
     setBadges(frame.vars, frame.list);
     if (frame.kind === "pick") element.querySelector(`[data-gem="${frame.gem}"]`)?.classList.add("taken");
+    if (frame.kind === "put") setFill(element.querySelector(`[data-fill="${frame.place}"]`), frame.inPlace);
     if (frame.kind === "say") {
       bubble.textContent = `💬 ${frame.value}`;
       bubble.hidden = false;

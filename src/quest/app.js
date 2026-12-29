@@ -40,6 +40,8 @@ const boardOptions = (mission, index) => ({
   icon: mission.icon,
   icon2: mission.icon2,
   decor: mission.decor,
+  need: Array.isArray(mission.need) ? mission.need[index] : null, // places to fill show "2/5" (or just "2")
+  hideNeed: mission.hideNeed,
 });
 
 function setResult(text, tone = "") {

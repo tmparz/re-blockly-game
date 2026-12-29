@@ -1,15 +1,11 @@
 // Pure simulator: runs a program on a map and returns a trace of frames to animate.
 import { countBlocks, usage } from "./program.js";
+import { ARITH, COMPARE, EXPECT, checkPlaces, mulOrderOk, pickFor } from "./rules.js";
 
 const STEP_LIMIT = 1000;
 const CALL_DEPTH_LIMIT = 12;
 const DIRS = [[0, -1], [1, 0], [0, 1], [-1, 0]];
 const START_DIRS = { "^": 0, ">": 1, v: 2, "<": 3 };
-const COMPARE = {
-  eq: (a, b) => a === b, ne: (a, b) => a !== b, gt: (a, b) => a > b,
-  lt: (a, b) => a < b, ge: (a, b) => a >= b, le: (a, b) => a <= b,
-};
-
 export const key = (x, y) => `${x},${y}`;
 
 export function parseMap(rows) {
@@ -30,21 +26,6 @@ export function parseMap(rows) {
   return map;
 }
 
-const EXPECT = {
-  gems: (s) => s.picked.size,
-  steps: (s) => s.moves,
-  turns: (s) => s.turns,
-  battery: (s, level) => level.battery - s.moves,
-  points: (s, level) => s.picked.size * level.points,
-  value: (s, level) => level.value,
-  // Part 3: the right answer is listed per map (a number or a list).
-  wants: (s, level, index) => level.wants[index],
-  // Everything Robo said, in order (e.g. [steps, gems]).
-  sequence: (s, level, index) => level.wants[index],
-};
-const pickFor = (value, index) => (Array.isArray(value) ? value[index] : value);
-const ARITH = { add: (a, b) => a + b, sub: (a, b) => a - b, mul: (a, b) => a * b, div: (a, b) => Math.floor(a / b), mod: (a, b) => a % b };
-
 class Halt {
   constructor(reason, id) {
     this.reason = reason;
@@ -64,7 +45,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 export function runMap(program, level, rows, index = 0) {
   const map = parseMap(rows);
   const vars = { counter: 0, ...Object.fromEntries((level.vars ?? []).map((name) => [name, 0])), ...pickFor(level.varStart, index) };
-  const s = { ...map.start, rot: map.start.dir, picked: new Set(), vars, list: [...(level.lists?.[index] ?? [])],
+  const s = { ...map.start, rot: map.start.dir, picked: new Set(), put: {}, vars, list: [...(level.lists?.[index] ?? [])],
     said: [], moves: 0, turns: 0, steps: 0, depth: 0, input: null };
   // Counting Robots: "change counter" before any "set counter" is a mistake, even though the box starts at 0.
   let counterSet = false;
@@ -190,6 +171,21 @@ export function runMap(program, level, rows, index = 0) {
         for (let i = 0; i < ctx.input; i += 1) execList(node.do, ctx);
         break;
       }
+      case "repeatVar": {
+        const times = value(node.times, ctx, node.id);
+        for (let i = 0; i < times; i += 1) {
+          tick(node.id);
+          execList(node.do, ctx);
+        }
+        break;
+      }
+      case "put": {
+        const here = key(s.x, s.y);
+        if (!map.gems.has(here)) throw new Halt("noSpot", node.id);
+        s.put[here] = (s.put[here] ?? 0) + value(node.value, ctx, node.id);
+        push("put", node.id, { place: here, value: value(node.value, ctx, node.id), inPlace: s.put[here] });
+        break;
+      }
       case "until": loopWhile(node, ctx, () => !atGoal()); break;
       case "untilCount": loopWhile(node, ctx, () => s.vars.counter !== node.n); break;
       case "if":
@@ -267,6 +263,8 @@ export function runMap(program, level, rows, index = 0) {
   if (win.exactGems != null && s.picked.size !== win.exactGems) return finish(false, "exactGems");
   if (win.exactGems == null && win.collect !== false && s.picked.size < map.gems.size) return finish(false, "missedGems");
   if (win.maxMoves != null && s.moves > win.maxMoves) return finish(false, "tooManyMoves", { want: win.maxMoves, said: s.moves });
+  const unfilled = checkPlaces(map.gems, s.put, pickFor(level.need, index));
+  if (unfilled) return finish(false, unfilled);
   const wantVars = pickFor(level.wantVars, index);
   if (wantVars && Object.entries(wantVars).some(([name, want]) => s.vars[name] !== want)) return finish(false, "wrongVars");
   if (level.expect) {
@@ -292,5 +290,6 @@ export function evaluate(program, level) {
   for (const [op, n] of Object.entries(level.require ?? {})) {
     if ((used[op] ?? 0) < n) return { ...base, maps, reason: "require", op, n };
   }
+  if (!mulOrderOk(program, level.mulOrder)) return { ...base, maps, reason: "mulOrder" };
   return { ...base, ok: true, maps, reason: "success", stars: blocks <= level.best ? 3 : 2 };
 }
