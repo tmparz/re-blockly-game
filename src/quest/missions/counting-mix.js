@@ -8,6 +8,10 @@ const countKids = walk({ if: "gemHere", do: [add("kids")] });
 const party = (...steps) => ({ main: [set("kids", 0), countKids, ...steps, say("share")] });
 const makeCookies = calc("cookies", 6, "mul", "packs");
 const shareOut = calc("share", "cookies", "div", "kids");
+// Three cakes: what they cost together, the price of one, and a price tag on every cake.
+const spent = calc("cost", "money", "sub", "change");
+const priceOfOne = calc("price", "cost", "div", 3);
+const tagCakes = (value) => walk({ if: "gemHere", do: [put(value)] });
 
 export const countingMix = [
   {
@@ -55,15 +59,17 @@ export const countingMix = [
     id: "mix-2",
     title: { en: "How Much Is One Cake?", zh: "一個蛋糕多少錢" },
     story: {
-      en: "Mom bought 3 cakes 🍰, all the same price. She paid 💰 and got 🪙 back as change. How much is ONE cake? Two steps: first what the cakes cost together, then the price of one.",
-      zh: "媽媽買了 3 個一樣的蛋糕 🍰，付了 💰 這麼多錢，找回 🪙 這麼多。「一個」蛋糕多少錢？要算兩步：先算 3 個一共花了多少，再算一個多少。",
+      en: "Mom bought 3 cakes 🍰, all the same price. She paid 💰 and got 🪙 back. Robo puts a price tag on every cake, but he wrote the price of all 3 cakes together! Fix it: how much is ONE cake?",
+      zh: "媽媽買了 3 個一樣的蛋糕 🍰，付了 💰，找回 🪙。Robo 要在每個蛋糕上貼價錢，可是他貼的是 3 個「一共」的錢！幫他改對，再說出「一個」蛋糕多少錢。",
     },
     hint: {
-      en: "🧮 🧾 set to 💰 − 🪙: that is all 3 cakes. Then 🧮 🏷️ set to 🧾 ÷ 3. Say 🏷️. Check it: 🏷️ × 3 should be 🧾!",
-      zh: "🧮 🧾 設為 💰 錢 − 🪙 找回，這是 3 個蛋糕一共的錢。再 🧮 🏷️ 設為 🧾 花費 ÷ 3，說出 🏷️。乘回去檢查看看：🏷️ × 3 會不會等於 🧾？",
+      en: "💰 − 🪙 is what all 3 cakes cost 🧾. Under it add 🧮 🏷️ set to 🧾 ÷ 3. Then put down 🏷️ on every cake, and say 🏷️.",
+      zh: "💰 錢 − 🪙 找回，是 3 個蛋糕一共的錢 🧾。在它下面加上 🧮 🏷️ 設為 🧾 花費 ÷ 3。每個蛋糕都改成放下 🏷️ 每個，最後說出 🏷️。",
     },
-    maps: [[">.*.*.*.G"], [">***....G"], [">*..*..*G"]],
-    blocks: ["move", "until", "setVar", "sayVar", "calc"],
+    maps: [[">.*.*.*G", "        "], [">***..G", "       "], [">*..*.*G", "        "]],
+    need: [12, 20, 15],
+    hideNeed: true,
+    blocks: ["move", "until", "if", "put", "calc", "sayVar"],
     vars: ["money", "change", "cost", "price"],
     varStart: [{ money: 50, change: 14 }, { money: 100, change: 40 }, { money: 50, change: 5 }],
     icon: "🍰",
@@ -72,18 +78,29 @@ export const countingMix = [
     wants: [12, 20, 15],
     require: { calc: 2 },
     failureHints: {
+      putMore: {
+        en: "That is too much for ONE cake. 💰 − 🪙 pays for all 3 cakes, so share it among the 3.",
+        zh: "「一個」蛋糕沒有那麼貴！💰 − 🪙 是 3 個蛋糕一共的錢，要再平分成 3 個。",
+      },
+      putLess: {
+        en: "That is too little for ONE cake. First take away the change, then divide by 3.",
+        zh: "這樣太便宜了！先扣掉找回的錢，再平分成 3 個。",
+      },
       wrongSay: {
-        en: "Is that the price of ONE cake? First take away the change, then share the cost among 3 cakes.",
-        zh: "這是「一個」蛋糕的錢嗎？先扣掉找回的錢，再平分成 3 個。",
+        en: "The tags are right! Now say the price of ONE cake 🏷️.",
+        zh: "價錢貼對了！最後要說的是「一個」蛋糕的錢 🏷️。",
       },
     },
-    starter: { main: [walk(), calc("cost", "money", "sub", "change"), say("cost")] },
-    solution: { main: [walk(), calc("cost", "money", "sub", "change"), calc("price", "cost", "div", 3), say("price")] },
+    starter: { main: [spent, tagCakes("cost"), say("cost")] },
+    solution: { main: [spent, priceOfOne, tagCakes("price"), say("price")] },
     mistakes: [
-      { main: [walk(), calc("cost", "money", "sub", "change"), calc("price", "money", "div", 3), say("price")] },
-      { main: [walk(), calc("cost", "money", "add", "change"), calc("price", "cost", "div", 3), say("price")] },
-      { main: [walk(), calc("price", "money", "div", 3), calc("price", "price", "sub", "change"), say("price")] },
-      { main: [walk(), calc("cost", "money", "sub", "change"), calc("price", "cost", "sub", 3), say("price")] },
+      { main: [spent, priceOfOne, tagCakes("cost"), say("price")] },
+      { main: [spent, priceOfOne, tagCakes("price"), say("cost")] },
+      { main: [spent, calc("price", "money", "div", 3), tagCakes("price"), say("price")] },
+      { main: [calc("cost", "money", "add", "change"), priceOfOne, tagCakes("price"), say("price")] },
+      { main: [calc("price", "money", "div", 3), calc("price", "price", "sub", "change"), tagCakes("price"), say("price")] },
+      { main: [spent, calc("price", "cost", "sub", 3), tagCakes("price"), say("price")] },
+      { main: [spent, tagCakes("price"), priceOfOne, say("price")] },
     ],
   },
   {

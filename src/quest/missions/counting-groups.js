@@ -4,45 +4,59 @@
 import { FILL, MEET, add, calc, put, say, set, times, walk } from "./dsl.js";
 
 const FILL_BLOCKS = ["move", "repeatVar", "put"];
-const MATH = ["move", "until", "setVar", "changeVar", "sayVar", "calc"];
+// Put this many down at every place Robo meets on the way.
+const give = (value) => ({ if: "gemHere", do: [put(value)] });
+// Add the stickers row by row on the way down, then column by column on the way to the flag.
+const turnStickers = (columns, inColumn) => ({ main: [
+  times("rows", "move", add("across", "perRow")), say("across"), "left",
+  times(columns, add("sideways", inColumn), "move"), say("sideways"),
+] });
 
 export const countingGroups = [
   {
     id: "mul-1",
-    title: { en: "Three Times as Many", zh: "哥哥的彈珠" },
+    title: { en: "3 Times Means 3 Groups", zh: "3 倍就是 3 份" },
     story: {
-      en: "👦 Little brother has a few marbles 🔵. 🧑 Big brother has 🔁 TIMES as many. The boxes tell you both numbers, and they change on every map. How many marbles does big brother have? Someone already wrote a program, but it is wrong!",
-      zh: "👦 弟弟有幾顆彈珠 🔵，🧑 哥哥的彈珠是弟弟的 🔁 幾倍。這兩個數字都寫在盒子裡，每張地圖都不一樣。哥哥有幾顆彈珠？有人寫好了程式，可是答案不對！",
+      en: "👦 Little brother has some marbles 🔵. 🧑 Big brother has 🔁 TIMES as many. Robo packs big brother's marbles into bags 👛, but Robo thinks \"3 times\" means \"3 more\"! Fix it, then say how many marbles big brother has.",
+      zh: "👦 弟弟有幾顆彈珠 🔵，🧑 哥哥的彈珠是弟弟的 🔁 幾倍。Robo 要把哥哥的彈珠一份一份裝進袋子 👛，可是他以為「3 倍」就是「多 3 顆」！幫他改對，再說出哥哥有幾顆。",
     },
     hint: {
-      en: "\"3 times as many\" does not mean \"3 more\". It means 3 groups, each as big as little brother's. So use ×: 🧮 🧑 set to 👦 × 🔁.",
-      zh: "「3 倍」不是「多 3 顆」喔！3 倍是有 3 份，每一份都跟弟弟的一樣多。所以要用 ×：🧮 🧑 設為 👦 弟弟 × 🔁 幾倍。",
+      en: "3 times = 3 groups, and each group is as big as little brother's. So put down 👦 in every bag, not 1. Then change + to ×: 🧮 🧑 set to 👦 × 🔁.",
+      zh: "3 倍就是 3 份，每一份都跟弟弟的一樣多。所以每一袋要放下 👦 弟弟，不是放 1 顆。算哥哥的彈珠也要把 + 改成 ×：🧮 🧑 設為 👦 弟弟 × 🔁 幾倍。",
     },
-    maps: [
-      ["  ****  ", "        ", ">......G"],
-      [" *****  ", "        ", ">......G"],
-      ["  ***   ", "        ", ">......G"],
-    ],
-    blocks: MATH,
+    maps: [[">*** ", "     "], [">**  ", "     "], [">******", "       "]],
+    need: [4, 5, 3],
+    blocks: ["move", "repeatVar", "put", "calc", "sayVar"],
     vars: ["little", "times", "big"],
     varStart: [{ little: 4, times: 3 }, { little: 5, times: 2 }, { little: 3, times: 6 }],
-    icon: "🔵",
-    ...MEET,
+    icon: "👛",
+    ...FILL,
     expect: "wants",
     wants: [12, 10, 18],
     require: { calc: 1 },
     failureHints: {
+      putLess: {
+        en: "\"Times as many\" is not \"a few more\". Every bag needs as many marbles as little brother 👦 has.",
+        zh: "「幾倍」不是「多幾顆」喔！每一袋都要跟 👦 弟弟的彈珠一樣多。",
+      },
+      wall: {
+        en: "There are no more bags! 🔁 tells you how many groups there are.",
+        zh: "已經沒有袋子了！有幾份，要看 🔁 幾倍。",
+      },
       wrongSay: {
-        en: "\"Times as many\" and \"more\" are different. 3 times as many = 3 groups of little brother's marbles.",
-        zh: "「幾倍」和「多幾顆」不一樣喔。3 倍就是把弟弟的彈珠拿 3 份。",
+        en: "Look at the bags: every one has the same number of marbles. How do you work out equal groups in one step?",
+        zh: "看看袋子，每一袋都一樣多。一樣多的好幾份，要用 + 還是 ×？",
       },
     },
-    starter: { main: [walk(), calc("big", "little", "add", "times"), say("big")] },
-    solution: { main: [walk(), calc("big", "little", "mul", "times"), say("big")] },
+    starter: { main: [times("times", "move", put(1)), calc("big", "little", "add", "times"), say("big")] },
+    solution: { main: [times("times", "move", put("little")), calc("big", "little", "mul", "times"), say("big")] },
     mistakes: [
-      { main: [walk(), calc("big", "little", "mul", "little"), say("big")] },
-      { main: [walk(), calc("big", "little", "mul", "times"), say("times")] },
-      { main: [walk(), calc("big", "little", "mul", 3), say("big")] },
+      { main: [times("times", "move", put("little")), calc("big", "little", "add", "times"), say("big")] },
+      { main: [times("times", "move", put(1)), calc("big", "little", "mul", "times"), say("big")] },
+      { main: [times("little", "move", put("times")), calc("big", "little", "mul", "times"), say("big")] },
+      { main: [times("times", "move", put("little")), calc("big", "little", "mul", "little"), say("big")] },
+      { main: [times("times", "move", put("little")), calc("big", "little", "mul", 3), say("big")] },
+      { main: [times("times", "move", put("little")), calc("big", "little", "mul", "times"), say("times")] },
     ],
   },
   {
@@ -126,18 +140,19 @@ export const countingGroups = [
   },
   {
     id: "mul-4",
-    title: { en: "Every × Tells a Story", zh: "算式會說故事" },
+    title: { en: "How Many Each × How Many Kids", zh: "每人幾枝 × 有幾個人" },
     story: {
-      en: "There are 🧒 kids in the classroom, and each one gets 🤲 pencils. How many pencils ✏️ altogether? Write it the way we learned: how many EACH one gets first, then how many kids. (The question says the kids first. Be careful!)",
-      zh: "教室裡有 🧒 幾位小朋友，每人要發 🤲 幾枝鉛筆，一共要準備幾枝 ✏️ 鉛筆？算式要先寫「每人幾枝」，再寫「有幾個人」。題目先說人數，小心喔！",
+      en: "Every kid 🧒 gets 🤲 pencils. Let Robo hand them out, one kid after another. Then write the × just like Robo did it: how many EACH kid gets first, then how many kids. How many pencils ✏️ altogether?",
+      zh: "每位小朋友 🧒 都要拿到 🤲 每人 那麼多枝鉛筆。先讓 Robo 走過去，一個一個發。再照他做的事寫算式：前面寫「每人幾枝」，後面寫「有幾個人」。一共發了幾枝 ✏️？",
     },
     hint: {
-      en: "3 × 4 says \"3 each, 4 kids\". 4 × 3 says \"4 each, 3 kids\". Both make 12, but the stories are different! Use 🧮 ✏️ set to 🤲 × 🧒.",
-      zh: "3 × 4 是「每人 3 枝，有 4 個人」；4 × 3 是「每人 4 枝，有 3 個人」。答案都是 12，故事卻不一樣！用 🧮 ✏️ 設為 🤲 每人 × 🧒 小朋友。",
+      en: "On the way: if meet 🧒, put down 🤲. Then turn the × around: 🧮 ✏️ set to 🤲 × 🧒. Robo gave 3 each to 4 kids, so it is 3 × 4.",
+      zh: "走路的時候：如果遇到 🧒，就放下 🤲 每人。再把 × 前後對調：🧮 ✏️ 設為 🤲 每人 × 🧒 小朋友。Robo 每人發 3 枝，發給 4 個人，所以寫 3 × 4。",
     },
-    maps: [[">****..G"], [">***.***G"], [">.*.*.*G"]],
-    blocks: MATH,
-    vars: ["kids", "share", "pencils"],
+    maps: [[">*.**.*G", "        "], [">***.***G", "         "], [">.*.*.*G", "        "]],
+    need: [3, 2, 7],
+    blocks: ["move", "until", "if", "put", "calc", "sayVar"],
+    vars: ["share", "kids", "pencils"],
     varStart: [{ kids: 4, share: 3 }, { kids: 6, share: 2 }, { kids: 3, share: 7 }],
     icon: "🧒",
     ...MEET,
@@ -146,59 +161,72 @@ export const countingGroups = [
     require: { calc: 1 },
     mulOrder: [["share", "kids"]],
     failureHints: {
+      putNone: {
+        en: "The kids have no pencils yet. If Robo meets 🧒, put down 🤲.",
+        zh: "小朋友手上還沒有鉛筆！走路的時候，如果遇到 🧒，就放下 🤲 每人。",
+      },
+      putMore: {
+        en: "That is too many for one kid. How many does EACH kid get?",
+        zh: "一個小朋友拿太多了！「每人」要拿幾枝？",
+      },
       mulOrder: {
-        en: "On map 1, your × says \"4 pencils each, 3 kids\". Put how many EACH kid gets first, then the number of kids.",
-        zh: "拿地圖 1 來說，你的算式是「每人 4 枝，有 3 個人」，可是題目是每人 3 枝、有 4 個人。把 🤲 每人放前面，🧒 小朋友放後面。",
+        en: "On map 1 Robo gave 3 pencils each to 4 kids. Your × says \"4 each, 3 kids\". Turn it around.",
+        zh: "看地圖 1：Robo 每人發 3 枝，發給 4 個人。可是你的算式寫的是「每人 4 枝，有 3 個人」。把前後對調吧。",
       },
     },
     starter: { main: [walk(), calc("pencils", "kids", "mul", "share"), say("pencils")] },
-    solution: { main: [walk(), calc("pencils", "share", "mul", "kids"), say("pencils")] },
+    solution: { main: [walk(give("share")), calc("pencils", "share", "mul", "kids"), say("pencils")] },
     mistakes: [
-      { main: [walk(), calc("pencils", "share", "add", "kids"), say("pencils")] },
-      { main: [walk(), calc("pencils", "share", "mul", "share"), say("pencils")] },
+      { main: [walk(give("share")), calc("pencils", "kids", "mul", "share"), say("pencils")] },
+      { main: [walk(give("kids")), calc("pencils", "share", "mul", "kids"), say("pencils")] },
+      { main: [walk(give(1)), calc("pencils", "share", "mul", "kids"), say("pencils")] },
+      { main: [walk(put("share")), calc("pencils", "share", "mul", "kids"), say("pencils")] },
+      { main: [walk(give("share")), calc("pencils", "share", "add", "kids"), say("pencils")] },
+      { main: [walk(), calc("pencils", "share", "mul", "kids"), say("pencils")] },
     ],
   },
   {
     id: "mul-5",
-    title: { en: "Turn the Stickers", zh: "轉個方向看" },
+    title: { en: "Add Across, Add Down", zh: "橫著加，直著加" },
     story: {
-      en: "The stickers ⭐ make a rectangle. Look across: ➡️ in each row, ⬇️ rows. Now tilt your head and look down: each column has as many as there were rows! Work it out both ways, and say 👀 across first, then 🙃 sideways.",
-      zh: "貼紙 ⭐ 排成一個長方形。橫著看：每排有 ➡️ 幾張，有 ⬇️ 幾排。把頭歪過來，直著看：每一行的張數，就是原本的排數！兩種看法各算一次，先說 👀 橫著看，再說 🙃 直著看。",
+      en: "Robo counts the same stickers ⭐ two ways. First he walks down and adds row by row 👀. That works! Then he walks across to add column by column 🙃, but he is still using the numbers for rows. Fix the second part.",
+      zh: "同一堆貼紙 ⭐，Robo 要數兩次。第一次往下走，一排一排加 👀，這次對了。第二次往右走，要一行一行加 🙃，可是他還在用「排」的數字！把第二次改好，看看兩次答案一不一樣。",
     },
     hint: {
-      en: "Across: 👀 set to ➡️ × ⬇️. Sideways, each group is now ⬇️ big and there are ➡️ groups: 🙃 set to ⬇️ × ➡️. Same stickers, same answer, a different story!",
-      zh: "橫著看：👀 設為 ➡️ 每排 × ⬇️ 排數。直著看，每份變成 ⬇️ 排數那麼多，有 ➡️ 每排那麼多份：🙃 設為 ⬇️ 排數 × ➡️ 每排。貼紙沒變，答案就一樣，可是故事不一樣！",
+      en: "Look at map 1. Down: 3 rows, 5 in each, so repeat ⬇️ times and add ➡️. Across: 5 columns, 3 in each. So the two boxes trade places: repeat ➡️ times and add ⬇️. 5 × 3 and 3 × 5 are both 15!",
+      zh: "看地圖 1。往下走：有 3 排，每排 5 張，所以重複 ⬇️ 排數 次，每次加 ➡️ 每排。往右走：有 5 行，每行 3 張，所以兩個盒子要對調：重複 ➡️ 每排 次，每次加 ⬇️ 排數。5 × 3 和 3 × 5 都是 15！",
     },
+    // Robo starts above the first column, walks down it (one step for each row), then along the bottom row to the flag.
     maps: [
-      ["  *****  ", "  *****  ", "  *****  ", "         ", ">.......G"],
-      ["  ****   ", "  ****   ", "         ", ">.......G"],
-      ["   ***   ", "   ***   ", "   ***   ", "   ***   ", "         ", ">.......G"],
+      ["v     ", "***** ", "***** ", "*****G", "      "],
+      ["v    ", "**** ", "****G", "     "],
+      ["v   ", "*** ", "*** ", "*** ", "***G", "    "],
     ],
-    blocks: MATH,
+    blocks: ["move", "left", "repeatVar", "changeVar", "sayVar"],
     vars: ["perRow", "rows", "across", "sideways"],
-    varStart: [{ perRow: 5, rows: 3 }, { perRow: 4, rows: 2 }, { perRow: 3, rows: 4 }],
+    varStart: [
+      { perRow: 5, rows: 3, across: 0, sideways: 0 }, { perRow: 4, rows: 2, across: 0, sideways: 0 }, { perRow: 3, rows: 4, across: 0, sideways: 0 },
+    ],
     icon: "⭐",
     ...MEET,
     expect: "sequence",
     wants: [[15, 15], [8, 8], [12, 12]],
-    require: { calc: 2 },
-    mulOrder: [["perRow", "rows"], ["rows", "perRow"]],
     failureHints: {
-      wrongSay: {
-        en: "Robo needs two answers: 👀 across, then 🙃 sideways.",
-        zh: "要算兩次、說兩次：先說 👀 橫著看，再說 🙃 直著看。",
+      notGoal: {
+        en: "Some columns are not counted yet. How many columns are there? That is how many are in each row ➡️.",
+        zh: "還有幾行貼紙沒有數到！一共有幾行？看看一排有幾張 ➡️，就是有幾行。",
       },
-      mulOrder: {
-        en: "Both × say the same thing. Sideways, how many are in each group? Swap the two boxes in the second one.",
-        zh: "兩個算式說的是同一個故事。直著看的時候，「每份」有幾張？把第二個算式的兩個盒子對調看看。",
+      wall: {
+        en: "Robo walked too far. How many columns are there? That is how many are in each row ➡️.",
+        zh: "Robo 走過頭了！一共有幾行？看看一排有幾張 ➡️，就是有幾行。",
+      },
+      wrongSay: {
+        en: "The stickers did not change, so both answers must be the same. How many stickers are in ONE column?",
+        zh: "貼紙沒有變多也沒有變少，兩次答案要一樣。直著看，「一行」有幾張？",
       },
     },
-    starter: { main: [walk(), calc("across", "perRow", "mul", "rows"), say("across")] },
-    solution: { main: [walk(), calc("across", "perRow", "mul", "rows"), calc("sideways", "rows", "mul", "perRow"), say("across"), say("sideways")] },
-    mistakes: [
-      { main: [walk(), calc("across", "perRow", "mul", "rows"), calc("sideways", "perRow", "mul", "rows"), say("across"), say("sideways")] },
-      { main: [walk(), calc("across", "perRow", "mul", "rows"), calc("sideways", "rows", "add", "perRow"), say("across"), say("sideways")] },
-      { main: [walk(), calc("across", "perRow", "mul", "rows"), say("across"), say("across")] },
-    ],
+    starter: turnStickers("rows", "perRow"),
+    solution: turnStickers("perRow", "rows"),
+    mistakes: [turnStickers("perRow", "perRow"), turnStickers("rows", "rows"), turnStickers("perRow", 3), turnStickers(5, "rows"), turnStickers("perRow", 1)],
   },
 ];
