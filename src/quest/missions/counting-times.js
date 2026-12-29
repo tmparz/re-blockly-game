@@ -10,6 +10,9 @@ const plate = add("dumplings", "perPlate");
 const plates = (n) => Array(n).fill(plate);
 // Walk to the flag, then add one plate after another: the long way.
 const longWay = (n, ...extra) => ({ main: [set("dumplings", 0), walk(), ...plates(n), ...extra, say("dumplings")] });
+// Walk to the flag, and do something at each plate on the way.
+const onPlate = (...body) => ({ if: "gemHere", do: body });
+const eachPlate = (...body) => ({ main: [set("dumplings", 0), walk(onPlate(...body)), say("dumplings")] });
 const DINNER = { icon: "🍽️", itemVerb: "meet", win: { collect: false }, expect: "wants" };
 
 export const countingTimes = [
@@ -49,39 +52,42 @@ export const countingTimes = [
     id: "times-2",
     title: { en: "Seven Plates of Dumplings", zh: "七盤水餃" },
     story: {
-      en: "So many guests today: 7 plates 🍽️! Someone already lined up lots of \"+ 🥣\" blocks for Robo, but the answer is wrong. Find out what is wrong and fix it.",
-      zh: "今天客人好多，一共有 7 盤 🍽️！有人已經幫 Robo 排好一長串「+ 🥣 每盤」，可是答案不對。找找看哪裡錯了，把它修好。",
+      en: "So many guests today: 7 plates 🍽️! Robo walks past the plates one by one. But when he gets to the flag he says 7. That is how many PLATES, not how many dumplings 🥟! Fix the program so he adds a whole plate every time he reaches one.",
+      zh: "今天客人好多，一共有 7 盤 🍽️！Robo 一盤一盤走過去，可是走到旗子卻說 7。那是「幾盤」，不是「幾顆」水餃 🥟！把程式修好，讓 Robo 每走到一盤，就加上一整盤。",
     },
     hint: {
-      en: "Count the plates. Then count the \"+ 🥣\" blocks. They must match! Easy to lose count, isn't it? The next mission has a faster way.",
-      zh: "數數看有幾盤，再數數看有幾個「+ 🥣 每盤」，兩個要一樣多。很容易數到眼花對不對？下一關有更快的方法。",
+      en: "Find the block that adds +1 and change it to + 🥣. Keep it inside \"if on 🍽️\", because some squares have no plate. Then watch 🥟 grow, one plate at a time!",
+      zh: "找到「+1」那個方塊，改成「+ 🥣 每盤」。要留在「如果 站在 🍽️ 上」裡面，因為有些格子沒有盤子。執行的時候看看 🥟，是不是一盤一盤變多？",
     },
     maps: [[">*******G"], [">**.**.***G"], [">***.****G"]],
-    blocks: ["move", "until", "setVar", "changeVar", "sayVar"],
+    blocks: ["move", "until", "if", "setVar", "changeVar", "sayVar"],
     vars: ["dumplings", "perPlate"],
     varStart: [{ perPlate: 5 }, { perPlate: 3 }, { perPlate: 4 }],
     ...DINNER,
     wants: [35, 21, 28],
     failureHints: {
       wrongSay: {
-        en: "Count the plates, then count the \"+ 🥣\" blocks. Are they the same?",
-        zh: "數數看有幾盤，再數數看有幾個「+ 🥣 每盤」，一樣多嗎？",
+        en: "Watch 🥟 as Robo walks. On a plate, does it grow by the whole plate 🥣? On an empty square, does it stay the same?",
+        zh: "看著 🥟 走一遍：走到有盤子的格子，有加上一整盤 🥣 嗎？走到空的格子，是不是沒有加？",
       },
     },
-    starter: longWay(6),
-    solution: longWay(7),
+    starter: eachPlate(add("dumplings")),
+    solution: eachPlate(plate),
     mistakes: [
-      longWay(8),
-      longWay(6, add("dumplings")),
       { main: [set("dumplings", 0), walk(plate), say("dumplings")] },
+      eachPlate(set("dumplings", "perPlate")),
+      { main: [walk(onPlate(plate)), say("dumplings")] },
+      { main: [set("dumplings", 0), walk(onPlate(plate, say("dumplings")))] },
+      { main: [set("dumplings", 0), walk(), plate, say("dumplings")] },
+      longWay(7), // right number, but Robo adds nothing on the way: too many blocks
     ],
   },
   {
     id: "times-3",
     title: { en: "Eleven Plates of Dumplings", zh: "十一盤水餃" },
     story: {
-      en: "The kitchen table is full of plates 🍽️. The number of plates changes every day, and one day there are 11! 🍽️ tells you how many plates, 🥣 how many dumplings on EACH plate. Robo only needs to walk to the flag and say the total. Is a long line of + still a good idea?",
-      zh: "廚房桌上擺滿了一盤一盤 🍽️ 的水餃。每天的盤數都不一樣，有一天多達 11 盤！🍽️ 盤數 寫著有幾盤，🥣 每盤 寫著一盤有幾顆。Robo 走到旗子說出總數就好，不用走到桌子那邊。還要排一長串加法嗎？",
+      en: "The kitchen table is full of plates 🍽️. The number of plates changes every day, and one day there are 11! 🍽️ tells you how many plates, 🥣 how many dumplings on EACH plate. This time Robo does not walk past the plates, so he cannot add them one by one. He walks to the flag and says the total. How can he work it out all at once?",
+      zh: "廚房桌上擺滿了一盤一盤 🍽️ 的水餃。每天的盤數都不一樣，有一天多達 11 盤！🍽️ 盤數 寫著有幾盤，🥣 每盤 寫著一盤有幾顆。這次 Robo 不會經過盤子，沒辦法走到一盤加一盤，走到旗子就要說出總數。怎麼一次算出來？",
     },
     hint: {
       en: "Adding 🥣 again and again, 🍽️ times, is the same as 🥣 × 🍽️. Use ONE block: 🧮 🥟 set to 🥣 × 🍽️. It works for any number of plates!",
