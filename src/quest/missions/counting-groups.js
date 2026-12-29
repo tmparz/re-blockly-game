@@ -142,8 +142,8 @@ export const countingGroups = [
     id: "mul-4",
     title: { en: "How Many Each × How Many Kids", zh: "每人幾枝 × 有幾個人" },
     story: {
-      en: "Every kid 🧒 gets 🤲 pencils. Let Robo hand them out, one kid after another. Then write the × just like Robo did it: how many EACH kid gets first, then how many kids. How many pencils ✏️ altogether?",
-      zh: "每位小朋友 🧒 都要拿到 🤲 每人 那麼多枝鉛筆。先讓 Robo 走過去，一個一個發。再照他做的事寫算式：前面寫「每人幾枝」，後面寫「有幾個人」。一共發了幾枝 ✏️？",
+      en: "Robo hands out pencils: 🤲 for each kid 🧒. First let him give them out, one kid at a time. Then write what he did: how many EACH × how many kids. How many pencils ✏️ altogether?",
+      zh: "Robo 要發鉛筆給小朋友 🧒，每人 🤲 枝。先讓他一個一個發，再照他做的事寫算式：每人幾枝 × 有幾個人。一共發了幾枝 ✏️？",
     },
     hint: {
       en: "On the way: if meet 🧒, put down 🤲. Then turn the × around: 🧮 ✏️ set to 🤲 × 🧒. Robo gave 3 each to 4 kids, so it is 3 × 4.",

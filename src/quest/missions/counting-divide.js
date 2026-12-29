@@ -131,8 +131,8 @@ export const countingDivide = [
     id: "div-4",
     title: { en: "Check It with ×", zh: "乘回去檢查" },
     story: {
-      en: "Robo shares 🍪 cookies equally: he works out 🤲 how many each kid 🧒 gets, then hands them out. Is it right? Put them back together with × and see: 🔎 should be the same as 🍪! Say 🤲, then say 🔎.",
-      zh: "🍪 餅乾要平分。Robo 先算 🤲 每人幾片，再走過去發給小朋友 🧒。他算對了嗎？把大家手上的餅乾乘回去看看：🔎 要跟原來的 🍪 一樣多！先說出 🤲，再說出 🔎。",
+      en: "Robo shares the cookies 🍪 equally: 🤲 for each kid 🧒. Is he right? Multiply back to check: 🔎 must be the same as 🍪! Say 🤲, then say 🔎.",
+      zh: "Robo 把 🍪 餅乾平分給小朋友 🧒，每人 🤲 片。他算對了嗎？把大家手上的乘回去檢查，🔎 要跟原來的 🍪 一樣多！先說 🤲，再說 🔎。",
     },
     hint: {
       en: "Look at the kids: everyone has 🤲 cookies, and there are 🧒 kids. After the loop add 🧮 🔎 set to 🤲 × 🧒, then say 🔎 at the end. 12 ÷ 4 = 3, and 3 × 4 = 12, so it is right!",

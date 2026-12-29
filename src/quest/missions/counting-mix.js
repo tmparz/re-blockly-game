@@ -59,8 +59,8 @@ export const countingMix = [
     id: "mix-2",
     title: { en: "How Much Is One Cake?", zh: "一個蛋糕多少錢" },
     story: {
-      en: "Mom bought 3 cakes 🍰, all the same price. She paid 💰 and got 🪙 back. Robo puts a price tag on every cake, but he wrote the price of all 3 cakes together! Fix it: how much is ONE cake?",
-      zh: "媽媽買了 3 個一樣的蛋糕 🍰，付了 💰，找回 🪙。Robo 要在每個蛋糕上貼價錢，可是他貼的是 3 個「一共」的錢！幫他改對，再說出「一個」蛋糕多少錢。",
+      en: "Mom bought 3 cakes 🍰, all the same price. She paid 💰 and got 🪙 back. Robo puts on the price tags, but he wrote the price of all 3 together! Fix it, then say the price of ONE cake.",
+      zh: "媽媽買了 3 個一樣的蛋糕 🍰，付了 💰，找回 🪙。Robo 幫忙貼價錢，可是每個都貼成 3 個「一共」的錢！幫他改對，再說出「一個」多少錢。",
     },
     hint: {
       en: "💰 − 🪙 is what all 3 cakes cost 🧾. Under it add 🧮 🏷️ set to 🧾 ÷ 3. Then put down 🏷️ on every cake, and say 🏷️.",
