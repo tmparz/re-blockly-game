@@ -107,12 +107,12 @@ export const countingDivide = [
     ...FILL,
     failureHints: {
       putMore: {
-        en: "Look at the numbers: not everyone got the same. Try giving fewer cookies at a time.",
-        zh: "看看每個人的數字，不一樣多，不公平！一次少發一點試試看。",
+        en: "Not everyone got the same. Try giving fewer cookies at a time.",
+        zh: "每個人拿到的不一樣多，不公平！一次少發一點試試看。",
       },
       putLess: {
-        en: "Look at the numbers: not everyone got the same. Try giving fewer cookies at a time.",
-        zh: "看看每個人的數字，不一樣多，不公平！一次少發一點試試看。",
+        en: "Not everyone got the same. Try giving fewer cookies at a time.",
+        zh: "每個人拿到的不一樣多，不公平！一次少發一點試試看。",
       },
       tooManySteps: {
         en: "The 🍪 box never reached exactly 0. Take away as many as Robo put down.",

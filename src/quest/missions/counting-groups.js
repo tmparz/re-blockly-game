@@ -19,9 +19,9 @@ export const countingGroups = [
       zh: "「3 倍」不是「多 3 顆」喔！3 倍是有 3 份，每一份都跟弟弟的一樣多。所以要用 ×：🧮 🧑 設為 👦 弟弟 × 🔁 幾倍。",
     },
     maps: [
-      [">......G", "        ", "  ****  "],
-      [">......G", "        ", " *****  "],
-      [">......G", "        ", "  ***   "],
+      ["  ****  ", "        ", ">......G"],
+      [" *****  ", "        ", ">......G"],
+      ["  ***   ", "        ", ">......G"],
     ],
     blocks: MATH,
     vars: ["little", "times", "big"],
@@ -129,7 +129,7 @@ export const countingGroups = [
     title: { en: "Every × Tells a Story", zh: "算式會說故事" },
     story: {
       en: "There are 🧒 kids in the classroom, and each one gets 🤲 pencils. How many pencils ✏️ altogether? Write it the way we learned: how many EACH one gets first, then how many kids. (The question says the kids first. Be careful!)",
-      zh: "教室裡有 🧒 幾位小朋友，每人要發 🤲 幾枝鉛筆，一共要準備幾枝 ✏️ 鉛筆？算式也要說對故事：把「每人幾枝」放前面，「有幾個人」放後面。（題目先說人數，小心喔！）",
+      zh: "教室裡有 🧒 幾位小朋友，每人要發 🤲 幾枝鉛筆，一共要準備幾枝 ✏️ 鉛筆？算式要先寫「每人幾枝」，再寫「有幾個人」。題目先說人數，小心喔！",
     },
     hint: {
       en: "3 × 4 says \"3 each, 4 kids\". 4 × 3 says \"4 each, 3 kids\". Both make 12, but the stories are different! Use 🧮 ✏️ set to 🤲 × 🧒.",
@@ -170,9 +170,9 @@ export const countingGroups = [
       zh: "橫著看：👀 設為 ➡️ 每排 × ⬇️ 排數。直著看，每份變成 ⬇️ 排數那麼多，有 ➡️ 每排那麼多份：🙃 設為 ⬇️ 排數 × ➡️ 每排。貼紙沒變，答案就一樣，可是故事不一樣！",
     },
     maps: [
-      [">.......G", "         ", "  *****  ", "  *****  ", "  *****  "],
-      [">.......G", "         ", "  ****   ", "  ****   "],
-      [">.......G", "         ", "   ***   ", "   ***   ", "   ***   ", "   ***   "],
+      ["  *****  ", "  *****  ", "  *****  ", "         ", ">.......G"],
+      ["  ****   ", "  ****   ", "         ", ">.......G"],
+      ["   ***   ", "   ***   ", "   ***   ", "   ***   ", "         ", ">.......G"],
     ],
     blocks: MATH,
     vars: ["perRow", "rows", "across", "sideways"],
@@ -184,6 +184,10 @@ export const countingGroups = [
     require: { calc: 2 },
     mulOrder: [["perRow", "rows"], ["rows", "perRow"]],
     failureHints: {
+      wrongSay: {
+        en: "Robo needs two answers: 👀 across, then 🙃 sideways.",
+        zh: "要算兩次、說兩次：先說 👀 橫著看，再說 🙃 直著看。",
+      },
       mulOrder: {
         en: "Both × say the same thing. Sideways, how many are in each group? Swap the two boxes in the second one.",
         zh: "兩個算式說的是同一個故事。直著看的時候，「每份」有幾張？把第二個算式的兩個盒子對調看看。",
