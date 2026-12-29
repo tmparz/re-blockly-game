@@ -86,7 +86,7 @@ export const countingGroups = [
     title: { en: "Birthday Candy Bags", zh: "生日糖果袋" },
     story: {
       en: "It's Robo's birthday! Every bag 🛍️ gets the same number of candies: 🤏. Fill all the bags, add up the candies as you go, and say how many candies 🍬 Robo used altogether.",
-      zh: "Robo 生日，要幫每位同學準備一袋糖果 🛍️，每袋都放 🤏 每袋 那麼多顆。一邊裝、一邊把糖果加起來，最後說出一共用了幾顆 🍬 糖果。",
+      zh: "Robo 生日，要幫每位同學準備一袋糖果 🛍️，每個袋子都放 🤏 每袋 那麼多顆。一邊裝、一邊把糖果加起來，最後說出一共用了幾顆 🍬 糖果。",
     },
     hint: {
       en: "First think about ONE bag: move, put 🤏, 🍬 + 🤏, move (over the gap). Then repeat it once for each bag: 🛍️ times. Set 🍬 to 0 first, and say it at the end.",

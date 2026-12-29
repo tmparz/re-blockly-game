@@ -145,6 +145,10 @@ export const countingDivide = [
     require: { calc: 2 },
     mulOrder: [["share", "kids"]],
     failureHints: {
+      wrongSay: {
+        en: "Robo needs two answers: 🤲 how many each, then 🔎 the check.",
+        zh: "要說兩個數字：先說 🤲 每人幾片，再說 🔎 乘回去的結果。",
+      },
       mulOrder: {
         en: "To check, multiply back: how many each kid gets first, then the number of kids.",
         zh: "檢查要乘回去：🤲 每人放前面，🧒 小朋友放後面。",
@@ -163,7 +167,7 @@ export const countingDivide = [
     title: { en: "Not Enough for a Bag", zh: "不夠裝一袋" },
     story: {
       en: "Robo is packing cookies 🍪 again, 🤏 in every bag 🛍️. But this time they don't always come out even! Stop when there are too few cookies left for a whole bag. Say how many bags, then how many cookies are left.",
-      zh: "Robo 又在裝餅乾 🍪，每袋 🤏 每袋 那麼多片。可是這次不一定剛好裝完！剩下的不夠一整袋，就要停下來。先說裝了幾袋 🛍️，再說餅乾還剩幾片。",
+      zh: "Robo 又在裝餅乾 🍪，每個袋子要裝 🤏 每袋 那麼多片。可是這次不一定剛好裝完！剩下的不夠一整袋，就要停下來。先說裝了幾袋 🛍️，再說餅乾還剩幾片。",
     },
     hint: {
       en: "Don't wait for 0: the cookies may never be exactly 0. Stop when 🍪 < 🤏, because that is not enough for one more bag. Those cookies are the remainder.",
