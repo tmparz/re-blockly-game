@@ -39,8 +39,8 @@ export const COUNTING_PATH = [
   // ✖️ Multiplication: adding equal groups, then ×, then what each number in "each × groups" means
   ["two-3", "easy", { en: "Add a whole box to another box: adding the same amount again and again.", zh: "把一個盒子加到另一個盒子：每次都加一樣多。" }],
   ["times-1", "easy", { en: "Equal groups: add the whole group, once for each one.", zh: "每盤一樣多：有幾盤，就把「每盤」加幾次。" }],
-  ["times-2", "easy", { en: "Adding the same number many times: one too few or too many and it's wrong.", zh: "同一個數加很多次，少加或多加一次都不行。" }],
-  ["times-3", "medium", { en: "How many in each × how many groups. It still works when the number of groups changes.", zh: "每份 × 幾份：份數會變，乘法也跟得上。" }],
+  ["times-2", "easy", { en: "Reach a plate, add a whole plate: 7 plates means adding 7 times.", zh: "走到一盤，就加一整盤：有 7 盤，就加了 7 次。" }],
+  ["times-3", "medium", { en: "Adding plate by plate and \"each × plates\" give the same answer.", zh: "一盤一盤加，和「每盤 × 盤數」，答案一樣。" }],
   ["two-4", "medium", { en: "Don't know how many groups? Count them first, then use ×.", zh: "不知道有幾份？先數出來，再用 ×。" }],
   ["mul-1", "medium", { en: "\"3 times as many\" means 3 equal groups, not 3 more.", zh: "「3 倍」是一樣多的 3 份，不是多 3 個。" }],
   ["mul-2", "medium", { en: "\"How many groups\" and \"how many in each\" are not the same: swap them and the chests go wrong.", zh: "「幾份」和「每份」不一樣，放反了寶箱就裝錯。" }],

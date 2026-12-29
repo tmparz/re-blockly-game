@@ -1,4 +1,4 @@
-// Counting Robots, part 3: what multiplication means. 2 plates, then 7, then a number of plates that changes.
+// Counting Robots, part 3: what multiplication means. 2 plates, then 7, then × in place of the adding.
 // Taiwan textbooks write "how many in each group" first: 🥣 on each plate × 🍽️ plates.
 // Each mission lists `mistakes`: wrong programs a student is likely to try, which must fail (see test-quests.mjs).
 const set = (v, value) => ({ op: "setVar", var: v, value });
@@ -10,6 +10,9 @@ const plate = add("dumplings", "perPlate");
 const plates = (n) => Array(n).fill(plate);
 // Walk to the flag, then add one plate after another: the long way.
 const longWay = (n, ...extra) => ({ main: [set("dumplings", 0), walk(), ...plates(n), ...extra, say("dumplings")] });
+// Walk to the flag, and do something at each plate on the way.
+const onPlate = (...body) => ({ if: "gemHere", do: body });
+const eachPlate = (...body) => ({ main: [set("dumplings", 0), walk(onPlate(...body)), say("dumplings")] });
 const DINNER = { icon: "🍽️", itemVerb: "meet", win: { collect: false }, expect: "wants" };
 
 export const countingTimes = [
@@ -49,67 +52,84 @@ export const countingTimes = [
     id: "times-2",
     title: { en: "Seven Plates of Dumplings", zh: "七盤水餃" },
     story: {
-      en: "So many guests today: 7 plates 🍽️! Someone already lined up lots of \"+ 🥣\" blocks for Robo, but the answer is wrong. Find out what is wrong and fix it.",
-      zh: "今天客人好多，一共有 7 盤 🍽️！有人已經幫 Robo 排好一長串「+ 🥣 每盤」，可是答案不對。找找看哪裡錯了，把它修好。",
+      en: "So many guests today: 7 plates 🍽️! Robo walks past them all, then says 7. That is how many PLATES, not how many dumplings 🥟! Fix it: every time he reaches a plate, he adds the whole plate.",
+      zh: "今天客人好多，一共有 7 盤 🍽️！Robo 一盤一盤走過去，可是走到旗子卻說 7。那是「幾盤」，不是「幾顆」水餃 🥟！把程式修好，讓 Robo 每走到一盤，就加上一整盤。",
     },
     hint: {
-      en: "Count the plates. Then count the \"+ 🥣\" blocks. They must match! Easy to lose count, isn't it? The next mission has a faster way.",
-      zh: "數數看有幾盤，再數數看有幾個「+ 🥣 每盤」，兩個要一樣多。很容易數到眼花對不對？下一關有更快的方法。",
+      en: "Find the block that adds +1 and change it to + 🥣. Keep it inside \"if on 🍽️\", because some squares have no plate. Then watch 🥟 grow, one plate at a time!",
+      zh: "找到「+1」那個方塊，改成「+ 🥣 每盤」。要留在「如果 站在 🍽️ 上」裡面，因為有些格子沒有盤子。執行的時候看看 🥟，是不是一盤一盤變多？",
     },
-    maps: [[">*******G"], [">**.**.***G"], [">***.****G"]],
-    blocks: ["move", "until", "setVar", "changeVar", "sayVar"],
+    maps: [
+      [">*******G", "         "],
+      [">**.**.***G", "           "],
+      [">***.****G", "          "],
+    ],
+    blocks: ["move", "until", "if", "setVar", "changeVar", "sayVar"],
     vars: ["dumplings", "perPlate"],
     varStart: [{ perPlate: 5 }, { perPlate: 3 }, { perPlate: 4 }],
     ...DINNER,
     wants: [35, 21, 28],
     failureHints: {
       wrongSay: {
-        en: "Count the plates, then count the \"+ 🥣\" blocks. Are they the same?",
-        zh: "數數看有幾盤，再數數看有幾個「+ 🥣 每盤」，一樣多嗎？",
+        en: "Watch 🥟 as Robo walks. On a plate, does it grow by the whole plate 🥣? On an empty square, does it stay the same?",
+        zh: "看著 🥟 走一遍：走到有盤子的格子，有加上一整盤 🥣 嗎？走到空的格子，是不是沒有加？",
       },
     },
-    starter: longWay(6),
-    solution: longWay(7),
+    starter: eachPlate(add("dumplings")),
+    solution: eachPlate(plate),
     mistakes: [
-      longWay(8),
-      longWay(6, add("dumplings")),
       { main: [set("dumplings", 0), walk(plate), say("dumplings")] },
+      eachPlate(set("dumplings", "perPlate")),
+      { main: [walk(onPlate(plate)), say("dumplings")] },
+      { main: [set("dumplings", 0), walk(onPlate(plate, say("dumplings")))] },
+      { main: [set("dumplings", 0), walk(), plate, say("dumplings")] },
+      longWay(7), // right number, but Robo adds nothing on the way: too many blocks
     ],
   },
   {
     id: "times-3",
-    title: { en: "Eleven Plates of Dumplings", zh: "十一盤水餃" },
+    title: { en: "Swap It for ×", zh: "換成乘法" },
     story: {
-      en: "The kitchen table is full of plates 🍽️. The number of plates changes every day, and one day there are 11! 🍽️ tells you how many plates, 🥣 how many dumplings on EACH plate. Robo only needs to walk to the flag and say the total. Is a long line of + still a good idea?",
-      zh: "廚房桌上擺滿了一盤一盤 🍽️ 的水餃。每天的盤數都不一樣，有一天多達 11 盤！🍽️ 盤數 寫著有幾盤，🥣 每盤 寫著一盤有幾顆。Robo 走到旗子說出總數就好，不用走到桌子那邊。還要排一長串加法嗎？",
+      en: "Plates of dumplings again 🍽️. First press Run and watch Robo add them plate by plate. Then swap the adding for ONE 🧮 block with ×. Is the answer still the same?",
+      zh: "又是一盤一盤的水餃 🍽️。先按「執行」，看 Robo 一盤一盤加。再把加的方塊換成「一個」🧮 乘法。答案還是一樣嗎？",
     },
     hint: {
-      en: "Adding 🥣 again and again, 🍽️ times, is the same as 🥣 × 🍽️. Use ONE block: 🧮 🥟 set to 🥣 × 🍽️. It works for any number of plates!",
-      zh: "把 🥣 每盤 一直加，加「盤數」那麼多次，就是 🥣 每盤 × 🍽️ 盤數。用「一個」方塊就好：🧮 🥟 設為 🥣 每盤 × 🍽️ 盤數。不管有幾盤都會對！",
+      en: "Take out the \"if\" block with the adding inside. After the loop, before \"say\", put 🧮 🥟 set to 🥣 × 🍽️: how many on each plate × how many plates.",
+      zh: "把「如果」和裡面的加法拿掉。在迴圈後面、「說出」前面，放 🧮 🥟 設為 🥣 每盤 × 🍽️ 盤數。每盤幾顆放前面，有幾盤放後面。",
     },
-    // Wide maps, so the board has room to show all three boxes under it.
+    // The first map is mission 33's, so the child meets the same 35 again.
     maps: [
-      [">......G", "        ", " ****** ", " *****  "],
-      [">......G", "        ", " ****** ", " *      "],
-      [">......G", "        ", " ****** ", " ***    "],
+      [">*******G", "         "],
+      [">**.**.*.G", "          "],
+      [">****.****G", "           "],
     ],
-    blocks: ["move", "until", "setVar", "changeVar", "sayVar", "calc"],
+    blocks: ["move", "until", "if", "setVar", "changeVar", "sayVar", "calc"],
     vars: ["dumplings", "perPlate", "plates"],
-    varStart: [{ perPlate: 5, plates: 11 }, { perPlate: 6, plates: 7 }, { perPlate: 4, plates: 9 }],
+    varStart: [{ perPlate: 5, plates: 7 }, { perPlate: 3, plates: 5 }, { perPlate: 4, plates: 8 }],
     ...DINNER,
-    wants: [55, 42, 36],
+    wants: [35, 15, 32],
     require: { calc: 1 },
     best: 5, // keeping the starter's "set 🥟 to 0" is fine, too
+    maxBlocks: 6, // the starter fits; the starter plus a × does not, so × has to take the place of the adding
     failureHints: {
+      require: {
+        en: "Right number! Robo added it up plate by plate. Now swap the adding for ONE 🧮 block with ×, and see if the answer is the same.",
+        zh: "數字對了！這是 Robo 一盤一盤加出來的。現在把加的方塊換成「一個」🧮 乘法，看看答案是不是一樣。",
+      },
+      tooManyBlocks: {
+        en: "With ×, Robo does not need to add plate by plate any more. Take the adding blocks out.",
+        zh: "用了乘法，就不用再一盤一盤加了，把加的方塊拿掉吧。",
+      },
       wrongSay: {
-        en: "The number of plates is different on every map. Let 🍽️ decide how many times to add: use 🧮 and ×.",
-        zh: "每張地圖的盤數都不一樣，一長串加法改不完。用 🧮 和 ×，把「加幾次」交給 🍽️ 盤數。",
+        en: "Look at the boxes: 🥣 is how many on each plate, 🍽️ is how many plates. Use ×.",
+        zh: "看看盒子：🥣 是一盤有幾顆，🍽️ 是有幾盤。用 × 把它們乘起來。",
       },
     },
-    starter: { main: [set("dumplings", 0), walk(), ...plates(2), say("dumplings")] },
+    starter: eachPlate(plate),
     solution: { main: [walk(), calc("dumplings", "perPlate", "mul", "plates"), say("dumplings")] },
     mistakes: [
-      longWay(11),
+      { main: [...eachPlate(plate).main, calc("dumplings", "perPlate", "mul", "plates")] },
+      { main: [set("dumplings", 0), walk(onPlate(plate)), calc("dumplings", "perPlate", "mul", "plates"), say("dumplings")] },
       { main: [walk(), calc("dumplings", "perPlate", "add", "plates"), say("dumplings")] },
       { main: [walk(), calc("dumplings", "perPlate", "mul", "perPlate"), say("dumplings")] },
       { main: [walk(), calc("dumplings", "perPlate", "mul", "plates"), say("plates")] },
