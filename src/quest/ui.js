@@ -9,18 +9,20 @@ export function describeFailure(evaluation, mission, shown = null) {
   if (evaluation.failedIndex != null && evaluation.maps[shown]?.ok === false && shown !== evaluation.failedIndex) {
     return describeFailure({ ...evaluation, reason: evaluation.maps[shown].reason, failedIndex: shown }, mission);
   }
+  // A mission can add its own nudge for a failure it expects, e.g. hitting the wall when the counter never reaches 0.
+  const extra = mission.failureHints?.[evaluation.reason];
   if (evaluation.reason === "require") {
+    if (extra) return pick(extra); // the answer was right, so the mission says what to change
     return t("require", { block: BLOCK_LABELS[evaluation.op](), n: evaluation.n });
   }
-  if (evaluation.reason === "tooManyBlocks") return t("tooManyBlocks", { count: evaluation.blocks, max: mission.maxBlocks });
+  // Chinese sentences need no space between them.
+  const withNudge = (text) => text + (extra ? (/[。！？]$/.test(text) ? "" : " ") + pick(extra) : "");
+  if (evaluation.reason === "tooManyBlocks") return withNudge(t("tooManyBlocks", { count: evaluation.blocks, max: mission.maxBlocks }));
   const failed = evaluation.maps[evaluation.failedIndex];
   const multi = mission.maps.length > 1 && evaluation.failedIndex != null;
   const prefix = multi ? t("failedOnMap", { n: evaluation.failedIndex + 1 }) : "";
   const text = t(failureKey(evaluation.reason, failed), { n: mission.win?.exactGems, want: show(failed?.want), said: show(failed?.said) });
-  // A mission can add its own nudge for a failure it expects, e.g. hitting the wall when the counter never reaches 0.
-  const extra = mission.failureHints?.[evaluation.reason];
-  const gap = /[。！？]$/.test(text) ? "" : " "; // Chinese sentences need no space between them
-  return prefix + text + (extra ? gap + pick(extra) : "");
+  return prefix + withNudge(text);
 }
 
 // A wrong number only says "bigger" or "smaller", so the answer can't simply be copied into "set counter to …".
