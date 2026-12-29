@@ -17,8 +17,8 @@ export const countingGroups = [
     id: "mul-1",
     title: { en: "3 Times Means 3 Groups", zh: "3 倍就是 3 份" },
     story: {
-      en: "👦 Little brother has some marbles 🔵. 🧑 Big brother has 🔁 TIMES as many. Robo packs big brother's marbles into bags 👛, but Robo thinks \"3 times\" means \"3 more\"! Fix it, then say how many marbles big brother has.",
-      zh: "👦 弟弟有幾顆彈珠 🔵，🧑 哥哥的彈珠是弟弟的 🔁 幾倍。Robo 要把哥哥的彈珠一份一份裝進袋子 👛，可是他以為「3 倍」就是「多 3 顆」！幫他改對，再說出哥哥有幾顆。",
+      en: "🧑 Big brother has 🔁 TIMES as many marbles as 👦 little brother. Robo packs them into bags 👛, but he thinks \"3 times\" means \"3 more\"! Fix it, then say how many big brother has.",
+      zh: "🧑 哥哥的彈珠是 👦 弟弟的 🔁 幾倍。Robo 幫哥哥一袋一袋裝好 👛，可是他以為「3 倍」就是「多 3 顆」！幫他改對，再說出哥哥有幾顆。",
     },
     hint: {
       en: "3 times = 3 groups, and each group is as big as little brother's. So put down 👦 in every bag, not 1. Then change + to ×: 🧮 🧑 set to 👦 × 🔁.",
@@ -189,28 +189,29 @@ export const countingGroups = [
     id: "mul-5",
     title: { en: "Add Across, Add Down", zh: "橫著加，直著加" },
     story: {
-      en: "Robo counts the same stickers ⭐ two ways. First he walks down and adds row by row 👀. That works! Then he walks across to add column by column 🙃, but he is still using the numbers for rows. Fix the second part.",
-      zh: "同一堆貼紙 ⭐，Robo 要數兩次。第一次往下走，一排一排加 👀，這次對了。第二次往右走，要一行一行加 🙃，可是他還在用「排」的數字！把第二次改好，看看兩次答案一不一樣。",
+      en: "Robo counts the same stickers ⭐ twice. He walks down and adds row by row 👀: right! Then he walks across and adds column by column 🙃, but he still uses the numbers for rows. Fix the second part.",
+      zh: "同一堆貼紙 ⭐，Robo 數兩次。先往下走，一排一排加 👀，對了！再往右走，一行一行加 🙃，可是他還在用「排」的數字。把第二次改好吧。",
     },
     hint: {
       en: "Look at map 1. Down: 3 rows, 5 in each, so repeat ⬇️ times and add ➡️. Across: 5 columns, 3 in each. So the two boxes trade places: repeat ➡️ times and add ⬇️. 5 × 3 and 3 × 5 are both 15!",
       zh: "看地圖 1。往下走：有 3 排，每排 5 張，所以重複 ⬇️ 排數 次，每次加 ➡️ 每排。往右走：有 5 行，每行 3 張，所以兩個盒子要對調：重複 ➡️ 每排 次，每次加 ⬇️ 排數。5 × 3 和 3 × 5 都是 15！",
     },
     // Robo starts above the first column, walks down it (one step for each row), then along the bottom row to the flag.
+    // The empty squares around the stickers leave room for the four boxes.
     maps: [
-      ["v     ", "***** ", "***** ", "*****G", "      "],
-      ["v    ", "**** ", "****G", "     "],
-      ["v   ", "*** ", "*** ", "*** ", "***G", "    "],
+      ["  v       ", "  *****   ", "  *****   ", "  *****G  ", "          "],
+      ["  v      ", "  ****   ", "  ****G  ", "         "],
+      ["   v     ", "   **    ", "   **    ", "   **G   ", "         "],
     ],
     blocks: ["move", "left", "repeatVar", "changeVar", "sayVar"],
     vars: ["perRow", "rows", "across", "sideways"],
     varStart: [
-      { perRow: 5, rows: 3, across: 0, sideways: 0 }, { perRow: 4, rows: 2, across: 0, sideways: 0 }, { perRow: 3, rows: 4, across: 0, sideways: 0 },
+      { perRow: 5, rows: 3, across: 0, sideways: 0 }, { perRow: 4, rows: 2, across: 0, sideways: 0 }, { perRow: 2, rows: 3, across: 0, sideways: 0 },
     ],
     icon: "⭐",
     ...MEET,
     expect: "sequence",
-    wants: [[15, 15], [8, 8], [12, 12]],
+    wants: [[15, 15], [8, 8], [6, 6]],
     failureHints: {
       notGoal: {
         en: "Some columns are not counted yet. How many columns are there? That is how many are in each row ➡️.",
