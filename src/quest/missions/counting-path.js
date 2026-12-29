@@ -45,8 +45,8 @@ export const COUNTING_PATH = [
   ["mul-1", "medium", { en: "\"3 times as many\" means 3 equal groups, not 3 more.", zh: "「3 倍」是一樣多的 3 份，不是多 3 個。" }],
   ["mul-2", "medium", { en: "\"How many groups\" and \"how many in each\" are not the same: swap them and the chests go wrong.", zh: "「幾份」和「每份」不一樣，放反了寶箱就裝錯。" }],
   ["mul-3", "hard", { en: "Repeat once for each group, and add one whole group each time.", zh: "有幾份就重複幾次，每次加上一整份。" }],
-  ["mul-4", "hard", { en: "Each × groups: the first number is how many in each.", zh: "每份 × 幾份：× 前面放每份，後面放幾份。" }],
-  ["mul-5", "challenge", { en: "Swap the numbers and the answer stays the same, but the story changes.", zh: "兩個數對調，答案一樣，故事卻不一樣。" }],
+  ["mul-4", "hard", { en: "Write × the way Robo does it: how many each, then how many groups.", zh: "算式照著做的事寫：× 前面放每份，後面放幾份。" }],
+  ["mul-5", "challenge", { en: "Same stickers: \"each row × rows\" and \"each column × columns\" give the same answer.", zh: "同一堆貼紙，「每排 × 幾排」和「每行 × 幾行」，答案一樣。" }],
   // ➗ Division: take away equal groups, hand out one at a time, then ÷, then what is left over
   ["div-1", "easy", { en: "Take away the same amount again and again: how many times can you do it?", zh: "每次扣掉一樣多，看看可以扣幾次。" }],
   ["div-2", "easy", { en: "÷ is a fast way to ask \"how many times can I take it away?\"", zh: "÷ 就是「可以扣幾次」的快速算法。" }],

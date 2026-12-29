@@ -183,6 +183,8 @@ button, input { font: inherit; }
 .robot.bump { animation: bump .35s ease 2; }
 @keyframes bump { 50% { translate: 8% 0; } }
 .bubble { position: absolute; bottom: 92%; left: 50%; translate: -50% 0; padding: 3px 10px; border-radius: 12px; background: var(--card); box-shadow: 0 6px 16px rgba(0, 0, 0, .18); font-size: 20px; font-weight: 800; white-space: nowrap; }
+/* Above the "2/5" of the place Robo is standing on. */
+.has-fill .bubble { bottom: calc(100% + 9px); }
 /* A narrow board may not be wide enough for four boxes, so the badge can use the free space beside it. */
 .counter-badge { max-width: calc(50% + 50cqw + 8px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; position: absolute; right: -8px; bottom: -14px; z-index: 3; padding: 3px 12px; border-radius: 999px; background: #fce7f6; color: #9e1b77; box-shadow: 0 3px 8px rgba(0, 0, 0, .12); font-size: 18px; font-weight: 800; }
 

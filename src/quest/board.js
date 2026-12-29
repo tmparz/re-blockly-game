@@ -32,6 +32,7 @@ export function createBoard(element) {
     element.innerHTML = "";
     element.style.setProperty("--cols", map.w);
     element.style.setProperty("--rows", map.h);
+    element.classList.toggle("has-fill", options.need != null);
     for (let y = 0; y < map.h; y += 1) {
       for (let x = 0; x < map.w; x += 1) {
         const cell = document.createElement("div");

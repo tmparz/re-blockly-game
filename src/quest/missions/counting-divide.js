@@ -14,6 +14,10 @@ const handOut = (gives, takes = -gives) => ({
     if: "pathAhead", do: ["move", { if: "gemHere", do: [put(gives), add("cookies", takes)] }], else: ["right"],
   })],
 });
+// Share first, hand the shares out on the way, then multiply back.
+const shareCookies = calc("share", "cookies", "div", "kids");
+const handShares = walk({ if: "gemHere", do: [put("share")] });
+const multiplyBack = calc("check", "share", "mul", "kids");
 
 export const countingDivide = [
   {
@@ -127,15 +131,17 @@ export const countingDivide = [
     id: "div-4",
     title: { en: "Check It with ×", zh: "乘回去檢查" },
     story: {
-      en: "Robo shares 🍪 cookies equally among 🧒 kids. Is the answer right? Check it: how many EACH kid gets × how many kids should give back all the cookies! Say 🤲 how many each kid gets, then say 🔎 the check.",
-      zh: "🍪 餅乾要平分給 🧒 小朋友。怎麼知道除法算對了？乘回去看看：每人幾片 × 有幾個人，應該會變回原來的餅乾！先說出 🤲 每人幾片，再說出 🔎 檢查的結果。",
+      en: "Robo shares the cookies 🍪 equally: 🤲 for each kid 🧒. Is he right? Multiply back to check: 🔎 must be the same as 🍪! Say 🤲, then say 🔎.",
+      zh: "Robo 把 🍪 餅乾平分給小朋友 🧒，每人 🤲 片。他算對了嗎？把大家手上的乘回去檢查，🔎 要跟原來的 🍪 一樣多！先說 🤲，再說 🔎。",
     },
     hint: {
-      en: "🧮 🤲 set to 🍪 ÷ 🧒. Then 🧮 🔎 set to 🤲 × 🧒. If 🔎 is the same as 🍪, you are right! For 12 ÷ 4, think: what × 4 is 12?",
-      zh: "🧮 🤲 設為 🍪 餅乾 ÷ 🧒 小朋友，再 🧮 🔎 設為 🤲 每人 × 🧒 小朋友。🔎 和 🍪 一樣就對了！12 ÷ 4 可以這樣想：幾乘以 4 會是 12？",
+      en: "Look at the kids: everyone has 🤲 cookies, and there are 🧒 kids. After the loop add 🧮 🔎 set to 🤲 × 🧒, then say 🔎 at the end. 12 ÷ 4 = 3, and 3 × 4 = 12, so it is right!",
+      zh: "看看小朋友手上：每人 🤲 片，有 🧒 個人。迴圈後面加上 🧮 🔎 設為 🤲 每人 × 🧒 小朋友，最後再說出 🔎。12 ÷ 4 = 3，3 × 4 = 12，變回 12 就對了！",
     },
-    maps: [[">****...G"], [">*****..G"], [">**.....G"]],
-    blocks: ["move", "until", "setVar", "sayVar", "calc"],
+    maps: [[">**.**G", "       "], [">**.***G", "        "], [">*..*.G", "       "]],
+    need: [3, 8, 7],
+    hideNeed: true,
+    blocks: ["move", "until", "if", "put", "calc", "sayVar"],
     vars: ["cookies", "kids", "share", "check"],
     varStart: [{ cookies: 12, kids: 4 }, { cookies: 40, kids: 5 }, { cookies: 14, kids: 2 }],
     icon: "🧒",
@@ -146,20 +152,26 @@ export const countingDivide = [
     mulOrder: [["share", "kids"]],
     failureHints: {
       wrongSay: {
-        en: "Robo needs two answers: 🤲 how many each, then 🔎 the check.",
-        zh: "要說兩個數字：先說 🤲 每人幾片，再說 🔎 乘回去的結果。",
+        en: "Robo needs two answers: 🤲 how many each, then 🔎 the check. Is 🔎 the same as 🍪?",
+        zh: "要說兩個數字：先說 🤲 每人幾片，再說 🔎 乘回去的結果。🔎 和 🍪 一樣多嗎？",
+      },
+      putMore: {
+        en: "There are not that many cookies! To share equally, use ÷.",
+        zh: "餅乾沒有那麼多！要平分，應該用 ÷。",
       },
       mulOrder: {
         en: "To check, multiply back: how many each kid gets first, then the number of kids.",
         zh: "檢查要乘回去：🤲 每人放前面，🧒 小朋友放後面。",
       },
     },
-    starter: { main: [walk(), calc("share", "cookies", "div", "kids"), say("share")] },
-    solution: { main: [walk(), calc("share", "cookies", "div", "kids"), calc("check", "share", "mul", "kids"), say("share"), say("check")] },
+    starter: { main: [shareCookies, handShares, say("share")] },
+    solution: { main: [shareCookies, handShares, multiplyBack, say("share"), say("check")] },
     mistakes: [
-      { main: [walk(), calc("share", "cookies", "sub", "kids"), calc("check", "share", "mul", "kids"), say("share"), say("check")] },
-      { main: [walk(), calc("share", "cookies", "div", "kids"), calc("check", "share", "add", "kids"), say("share"), say("check")] },
-      { main: [walk(), calc("share", "cookies", "div", "kids"), calc("check", "cookies", "mul", 1), say("share"), say("check")] },
+      { main: [calc("share", "cookies", "sub", "kids"), handShares, multiplyBack, say("share"), say("check")] },
+      { main: [shareCookies, handShares, calc("check", "share", "add", "kids"), say("share"), say("check")] },
+      { main: [shareCookies, handShares, calc("check", "cookies", "mul", 1), say("share"), say("check")] },
+      { main: [shareCookies, handShares, multiplyBack, say("check"), say("share")] },
+      { main: [shareCookies, walk(), multiplyBack, say("share"), say("check")] },
     ],
   },
   {
