@@ -7,6 +7,9 @@ export const EXT_OPS = {
   sayVar: { type: "q_var_say", fields: { VAR: "var" } },
   // "📦 legs add 🐰 × 4": MODE is set or add, CALC is + − × ÷ or the remainder.
   calc: { type: "q_var_calc", fields: { VAR: "var", MODE: "mode", A: "a", CALC: "calc", B: "b" } },
+  // Robo fills bags and chests: "repeat 🛍️ bags times", "📥 put down 🤏 each".
+  repeatVar: { type: "q_repeat_var", fields: { TIMES: "times" }, body: true },
+  put: { type: "q_put", fields: { VALUE: "value" } },
   ifCmp: { type: "q_if_cmp", fields: { VAR: "var", CMP: "cmp", VALUE: "value" }, body: true },
   ifElseCmp: { type: "q_ifelse_cmp", fields: { VAR: "var", CMP: "cmp", VALUE: "value" }, body: true, else: true },
   untilCmp: { type: "q_until_cmp", fields: { VAR: "var", CMP: "cmp", VALUE: "value" }, body: true },

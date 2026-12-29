@@ -3,7 +3,7 @@
 import { lang } from "./i18n.js";
 
 const L = (en, zh) => (lang === "zh" ? zh : en);
-const HUE = { data: 330, logic: 190, loop: 42, list: 15, fn: 290 };
+const HUE = { data: 330, logic: 190, loop: 42, list: 15, fn: 290, put: 38 };
 
 export const VAR_LABELS = {
   counter: ["🔢", "counter", "計數器"],
@@ -42,6 +42,28 @@ export const VAR_LABELS = {
   dumplings: ["🥟", "dumplings", "水餃"],
   perPlate: ["🥣", "each", "每盤"],
   plates: ["🍽️", "plates", "盤數"],
+  // Multiplication, division and mixed missions.
+  little: ["👦", "little bro", "弟弟"],
+  times: ["🔁", "times", "幾倍"],
+  big: ["🧑", "big bro", "哥哥"],
+  chests: ["🧰", "chests", "箱數"],
+  perChest: ["💎", "each", "每箱"],
+  bags: ["🛍️", "bags", "袋數"],
+  perBag: ["🤏", "each", "每袋"],
+  candies: ["🍬", "candies", "糖果"],
+  pencils: ["✏️", "pencils", "鉛筆"],
+  perRow: ["➡️", "each row", "每排"],
+  rows: ["⬇️", "rows", "排數"],
+  across: ["👀", "across", "橫著看"],
+  sideways: ["🙃", "sideways", "直著看"],
+  check: ["🔎", "check", "檢查"],
+  boxes: ["🥡", "boxes", "盒數"],
+  perBox: ["🍡", "each", "每盒"],
+  extra: ["🔸", "loose", "零散"],
+  balls: ["🍢", "meatballs", "貢丸"],
+  change: ["🪙", "change", "找回"],
+  price: ["🏷️", "price", "每個"],
+  packs: ["🎁", "packs", "包數"],
 };
 const TOKEN_LABELS = {
   c: ["🔢", "counter", "計數器"],
@@ -94,6 +116,8 @@ const DEFS = {
   q_var_change: () => ({ colour: HUE.data, parts: ["📦", ["VAR", varOptions], L("change by", "改變"), ["VALUE", changeOptions]] }),
   q_var_say: () => ({ colour: HUE.data, parts: [L("💬 say", "💬 說出"), ["VAR", varOptions]] }),
   q_var_calc: () => ({ colour: HUE.data, parts: ["🧮", ["VAR", varOptions], ["MODE", MODES], ["A", valueOptions], ["CALC", ARITH], ["B", valueOptions]] }),
+  q_repeat_var: () => ({ colour: HUE.loop, body: true, parts: [L("repeat", "重複"), ["TIMES", valueOptions], L("times", "次")] }),
+  q_put: () => ({ colour: HUE.put, parts: [L("📥 put down", "📥 放下"), ["VALUE", valueOptions]] }),
   q_if_cmp: () => ({ colour: HUE.logic, body: true, parts: [L("if", "如果"), ["VAR", readableOptions], ["CMP", CMP], ["VALUE", valueOptions]] }),
   q_ifelse_cmp: () => ({ colour: HUE.logic, body: true, elseBody: true,
     parts: [L("if", "如果"), ["VAR", readableOptions], ["CMP", CMP], ["VALUE", valueOptions]] }),
@@ -126,6 +150,8 @@ export const ADVANCED_LABELS = {
   changeVar: () => L("📦 change variable", "📦 變數改變"),
   sayVar: () => L("💬 say variable", "💬 說出變數"),
   calc: () => L("🧮 calculate", "🧮 計算"),
+  repeatVar: () => L("repeat 📦 times", "重複 📦 次"),
+  put: () => L("📥 put down", "📥 放下"),
   ifCmp: () => L("if … compare", "如果 … 比較"),
   ifElseCmp: () => L("if / else … compare", "如果／否則 … 比較"),
   untilCmp: () => L("repeat until … compare", "重複直到 … 比較"),
@@ -145,6 +171,8 @@ const CHIPS = {
   changeVar: ["q_var_change", HUE.data, "📦 change", "📦 改變"],
   sayVar: ["q_var_say", HUE.data, "💬 say", "💬 說出"],
   calc: ["q_var_calc", HUE.data, "🧮 calculate", "🧮 計算"],
+  repeatVar: ["q_repeat_var", HUE.loop, "🔁 repeat 📦 times", "🔁 重複 📦 次"],
+  put: ["q_put", HUE.put, "📥 put down", "📥 放下"],
   ifCmp: ["q_if_cmp", HUE.logic, "⚖️ if", "⚖️ 如果"],
   ifElseCmp: ["q_ifelse_cmp", HUE.logic, "⚖️ if / else", "⚖️ 如果／否則"],
   untilCmp: ["q_until_cmp", HUE.loop, "🔁 until ⚖️", "🔁 直到 ⚖️"],

@@ -28,6 +28,7 @@ export function actionText(row, label) {
   if (row.kind === "start") return t("traceStart");
   if (row.kind === "turn") return t(row.turn === "left" ? "traceLeft" : "traceRight");
   if (row.kind === "say") return t("traceSay", { value: row.value });
+  if (row.kind === "put") return t("tracePut", { value: row.value });
   if (row.kind === "list") return t("traceList", { value: row.list.at(-1) });
   if (row.kind === "counter") {
     const names = [...row.changed].filter((name) => name !== "list");
