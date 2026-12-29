@@ -56,8 +56,8 @@ export const countingTimes = [
       zh: "今天客人好多，一共有 7 盤 🍽️！Robo 一盤一盤走過去，可是走到旗子卻說 7。那是「幾盤」，不是「幾顆」水餃 🥟！把程式修好，讓 Robo 每走到一盤，就加上一整盤。",
     },
     hint: {
-      en: "Find the block that adds +1 and change it to + 🥣. Keep it inside \"if on 🍽️\", because some squares have no plate. Then watch 🥟 grow, one plate at a time!",
-      zh: "找到「+1」那個方塊，改成「+ 🥣 每盤」。要留在「如果 站在 🍽️ 上」裡面，因為有些格子沒有盤子。執行的時候看看 🥟，是不是一盤一盤變多？",
+      en: "Find the block that adds +1 and change it to + 🥣. Keep it inside \"if meet 🍽️\", because some squares have no plate. Then watch 🥟 grow, one plate at a time!",
+      zh: "找到「+1」那個方塊，改成「+ 🥣 每盤」。要留在「如果 遇到 🍽️」裡面，因為有些格子沒有盤子。執行的時候看看 🥟，是不是一盤一盤變多？",
     },
     maps: [
       [">*******G", "         "],
